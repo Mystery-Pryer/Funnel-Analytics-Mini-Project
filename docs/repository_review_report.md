@@ -17,7 +17,7 @@ The project is strongest where it connects dirty data to business risk.
 - pandas preprocessing script for cleaning and profiling.
 - SQL data quality checks.
 - SQL funnel KPI queries.
-- A/B experiment analysis concept.
+- SQL Server-compatible A/B experiment analysis.
 - Dashboard wireframe.
 - Stakeholder update.
 - Interview talking points.
@@ -74,6 +74,10 @@ Polished the checks for SQL Server and clearer investigation language.
 
 Improved the KPI logic by aggregating to one row per visitor before calculating rates. This reduces the risk of inflated counts from one-to-many joins.
 
+### `sql/04_experiment_analysis.sql`
+
+Updated the experiment analysis to SQL Server / T-SQL style and one-row-per-visitor logic. It now filters valid A/B assignments, compares funnel outcomes by variant, and includes a second query for records that should be reviewed before trusting experiment results.
+
 ## Remaining polish items
 
 1. Add one dashboard screenshot.
@@ -94,11 +98,12 @@ Fully demonstrated:
 - KPI reporting.
 - Stakeholder communication.
 - Data quality investigation.
+- Descriptive A/B experiment comparison.
 
 Partially demonstrated:
 
 - Dashboarding, because there is a wireframe but no screenshot yet.
-- A/B testing, because the project has comparison queries but no significance testing.
+- A/B testing, because the project compares variants but does not test statistical significance.
 - AI automation, because prompts exist but no working workflow exists yet.
 
 Missing:
