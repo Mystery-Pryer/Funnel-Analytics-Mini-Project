@@ -1,0 +1,151 @@
+demo_id,visitor_id,demo_scheduled_at,demo_completed_at,demo_status,no_show_flag,demo_status_clean,no_show_flag_clean,is_future_demo,is_duplicate_demo_record
+DEMO00001,VIS00167,2026-03-11 06:27:35,2026-03-11 09:27:35,Completed,False,Completed,False,False,False
+DEMO00002,VIS00477,2026-01-31 06:23:41,2026-01-31 08:23:41,Completed,False,Completed,False,False,False
+DEMO00003,VIS00176,2026-04-07 15:55:30,,completed,True,Completed,False,True,False
+DEMO00004,VIS00646,2026-01-10 08:03:38,2026-01-10 11:03:38,Completed,False,Completed,False,False,False
+DEMO00005,VIS00025,2026-03-21 21:58:39,2026-03-21 22:58:39,Completed,False,Completed,False,False,False
+DEMO00006,VIS00328,2026-02-05 00:11:13,,No Show,False,No Show,True,False,False
+DEMO00007,VIS00478,2026-01-19 18:29:50,,No Show,True,No Show,True,False,False
+DEMO00008,VIS00087,2026-02-26 18:47:10,2026-02-26 21:47:10,Completed,False,Completed,False,False,False
+DEMO00009,VIS00170,2026-01-14 08:16:14,2026-01-14 10:16:14,Completed,False,Completed,False,False,False
+DEMO00010,VIS00403,2026-01-25 11:55:49,2026-01-25 14:55:49,Completed,False,Completed,False,False,False
+DEMO00011,VIS00250,2026-02-13 11:59:11,,No Show,True,No Show,True,False,False
+DEMO00012,VIS00013,2026-02-26 09:38:10,2026-02-26 10:38:10,Completed,False,Completed,False,False,False
+DEMO00013,VIS00634,2026-03-10 19:03:45,2026-03-10 22:03:45,Completed,False,Completed,False,False,False
+DEMO00014,VIS00393,2026-03-31 15:16:23,2026-03-31 18:16:23,Completed,False,Completed,False,False,False
+DEMO00015,VIS00508,2026-03-29 17:40:55,,No Show,True,No Show,True,False,False
+DEMO00016,VIS00412,2026-01-31 20:59:29,2026-01-31 23:59:29,Completed,False,Completed,False,False,False
+DEMO00017,VIS00263,2026-02-21 07:22:25,,No Show,True,No Show,True,False,False
+DEMO00018,VIS00616,2026-02-17 08:14:34,,Cancelled,False,Cancelled,False,False,False
+DEMO00019,VIS00007,2026-03-13 21:47:01,2026-03-13 23:47:01,Completed,False,Completed,False,False,False
+DEMO00020,VIS00108,2026-03-25 05:49:17,2026-03-25 06:49:17,Completed,False,Completed,False,False,False
+DEMO00021,VIS00135,2026-03-20 07:58:51,2026-03-20 10:58:51,Completed,False,Completed,False,False,False
+DEMO00022,VIS00011,2026-02-27 04:31:21,,No Show,True,No Show,True,False,False
+DEMO00023,VIS00472,2026-02-16 03:06:44,2026-02-16 04:06:44,Completed,False,Completed,False,False,False
+DEMO00024,VIS00377,2026-03-10 09:28:43,,No Show,True,No Show,True,False,False
+DEMO00025,VIS00090,2026-02-06 11:16:12,2026-02-06 12:16:12,Completed,False,Completed,False,False,False
+DEMO00026,VIS00138,2026-03-26 01:02:18,2026-03-26 02:02:18,No Show,False,No Show,True,False,False
+DEMO00027,VIS00239,2026-04-04 09:24:07,2026-04-04 12:24:07,Completed,False,Completed,False,True,False
+DEMO00028,VIS00177,2026-02-06 21:03:45,,Cancelled,False,Cancelled,False,False,False
+DEMO00029,VIS00518,2026-02-16 16:00:06,2026-02-16 19:00:06,Completed,False,Completed,False,False,False
+DEMO00030,VIS00207,2026-02-18 11:30:35,,No Show,True,No Show,True,False,False
+DEMO00031,VIS00649,2026-03-26 14:30:14,2026-03-26 17:30:14,Completed,False,Completed,False,False,True
+DEMO00032,VIS00322,2026-01-31 05:15:49,2026-01-31 08:15:49,Completed,True,Completed,False,False,False
+DEMO00033,VIS00173,2026-03-23 12:48:24,2026-03-23 13:48:24,Completed,False,Completed,False,False,False
+DEMO00034,VIS00092,2026-01-14 06:41:08,2026-01-14 09:41:08,No Show,False,No Show,True,False,False
+DEMO00035,VIS00178,2026-04-02 02:12:11,,Cancelled,False,Cancelled,False,True,False
+DEMO00036,VIS00618,2026-03-24 00:37:13,2026-03-24 01:37:13,Completed,False,Completed,False,False,False
+DEMO00037,VIS00298,2026-03-24 23:55:18,2026-03-25 02:55:18,Completed,False,Completed,False,False,False
+DEMO00038,VIS00549,2026-04-05 10:53:10,2026-04-05 11:53:10,completed,False,Completed,False,True,False
+DEMO00039,VIS00161,2026-03-11 19:45:10,2026-03-11 20:45:10,Cancelled,False,Cancelled,False,False,False
+DEMO00040,VIS00468,2026-01-12 14:36:53,,No Show,True,No Show,True,False,False
+DEMO00041,VIS00240,2026-01-20 20:33:57,2026-01-20 22:33:57,Completed,False,Completed,False,False,False
+DEMO00042,VIS00417,2026-01-26 16:14:16,,No Show,True,No Show,True,False,False
+DEMO00043,VIS00596,2026-01-04 18:59:06,2026-01-04 19:59:06,Completed,False,Completed,False,False,False
+DEMO00044,VIS00085,2026-02-21 04:39:39,2026-02-21 05:39:39,Completed,False,Completed,False,False,False
+DEMO00045,VIS00573,2026-09-06 21:59:34,2026-02-12 06:51:33,Completed,False,Completed,False,True,False
+DEMO00046,VIS00509,2026-03-01 12:09:58,,done,False,Completed,False,False,False
+DEMO00047,VIS00009,2026-02-19 07:40:14,2026-02-19 10:40:14,Completed,False,Completed,False,False,False
+DEMO00048,,2026-02-08 10:24:00,,No Show,True,No Show,True,False,False
+DEMO00049,VIS00529,2026-03-14 07:04:19,2026-03-14 09:04:19,Completed,False,Completed,False,False,False
+DEMO00050,VIS00078,2026-02-13 07:38:06,2026-02-13 09:38:06,Completed,False,Completed,False,False,False
+DEMO00051,VIS00597,2026-02-16 02:24:24,,no_show,False,No Show,True,False,False
+DEMO00052,VIS00469,2026-02-25 11:14:53,2026-02-25 14:14:53,Completed,False,Completed,False,False,False
+DEMO00053,VIS00081,2026-02-01 06:32:47,2026-02-01 09:32:47,Completed,False,Completed,False,False,False
+DEMO00054,,2026-02-15 16:27:24,2026-02-15 19:27:24,Completed,False,Completed,False,False,False
+DEMO00055,VIS00643,2026-01-28 00:04:36,2026-01-28 01:04:36,Completed,False,Completed,False,False,False
+DEMO00056,VIS00208,2026-03-27 03:39:59,,No Show,True,No Show,True,False,False
+DEMO00057,VIS00089,2026-02-20 15:36:13,2026-02-20 16:36:13,Completed,False,Completed,False,False,False
+DEMO00058,VIS00454,2026-04-13 21:23:57,,No Show,True,No Show,True,True,False
+DEMO00059,VIS00449,2026-03-06 14:07:16,2026-03-06 15:07:16,no_show,False,No Show,True,False,False
+DEMO00060,VIS00288,2026-03-27 19:28:11,2026-03-27 22:28:11,Completed,False,Completed,False,False,False
+DEMO00061,VIS00614,2026-02-02 17:07:41,2026-02-02 20:07:41,missed,False,No Show,True,False,False
+DEMO00062,VIS00482,2026-04-07 23:03:23,,No Show,True,No Show,True,True,False
+DEMO00063,VIS00620,2026-03-20 19:57:05,2026-03-20 21:57:05,Completed,False,Completed,False,False,False
+DEMO00064,VIS00554,2026-03-01 23:13:33,2026-03-02 01:13:33,Completed,False,Completed,False,False,False
+DEMO00065,VIS00364,2026-04-02 20:32:26,2026-04-02 23:32:26,Completed,False,Completed,False,True,False
+DEMO00066,VIS00054,2026-02-05 02:37:41,2026-02-05 04:37:41,Completed,True,Completed,False,False,False
+DEMO00067,VIS00510,2026-03-26 18:30:47,2026-03-26 19:30:47,No Show,False,No Show,True,False,False
+DEMO00068,VIS00617,2026-02-25 23:40:32,2026-02-26 01:40:32,Completed,False,Completed,False,False,False
+DEMO00069,VIS00070,2026-04-12 08:13:42,2026-04-12 09:13:42,No Show,False,No Show,True,True,False
+DEMO00070,VIS00271,2026-02-20 06:05:20,2026-02-20 07:05:20,No Show,False,No Show,True,False,False
+DEMO00071,VIS00635,2026-01-27 19:21:14,2026-01-27 21:21:14,Completed,False,Completed,False,False,False
+DEMO00072,VIS00131,2026-01-24 23:16:30,2026-01-25 01:16:30,Completed,False,Completed,False,False,False
+DEMO00073,VIS00532,2026-09-09 22:31:43,2026-02-24 13:01:25,Completed,False,Completed,False,True,False
+DEMO00074,VIS00501,2026-01-27 21:01:04,,Cancelled,False,Cancelled,False,False,False
+DEMO00075,VIS00431,2026-03-14 23:50:41,2026-03-15 00:50:41,Completed,False,Completed,False,False,False
+DEMO00076,VIS00033,2026-03-22 13:51:45,2026-03-22 14:51:45,Completed,False,Completed,False,False,False
+DEMO00077,VIS00296,2026-02-05 22:15:58,,Cancelled,False,Cancelled,False,False,False
+DEMO00078,VIS00125,2026-04-03 08:10:11,2026-04-03 11:10:11,Completed,False,Completed,False,True,False
+DEMO00079,VIS00308,2026-03-27 15:36:18,2026-03-27 18:36:18,Completed,False,Completed,False,False,True
+DEMO00080,VIS00437,2026-02-19 07:16:59,,Cancelled,False,Cancelled,False,False,False
+DEMO00081,VIS00253,2026-02-04 05:10:03,2026-02-04 08:10:03,Cancelled,False,Cancelled,False,False,False
+DEMO00082,VIS00564,2026-03-23 07:49:06,2026-03-23 10:49:06,Completed,False,Completed,False,False,False
+DEMO00083,VIS_MISSING_03,2026-02-13 05:47:41,2026-02-13 06:47:41,Completed,False,Completed,False,False,False
+DEMO00084,VIS00152,2026-09-01 22:50:16,,No Show,True,No Show,True,True,False
+DEMO00085,VIS00261,2026-03-17 10:39:54,2026-03-17 12:39:54,Completed,False,Completed,False,False,False
+DEMO00086,VIS00040,2026-02-17 16:56:15,2026-02-17 18:56:15,Completed,False,Completed,False,False,False
+DEMO00087,VIS00120,2026-03-01 05:25:59,,Cancelled,False,Cancelled,False,False,False
+DEMO00088,,2026-03-06 10:37:57,2026-03-06 13:37:57,Completed,False,Completed,False,False,False
+DEMO00089,VIS00400,2026-04-12 10:03:26,,Cancelled,True,Cancelled,False,True,False
+DEMO00090,VIS00137,2026-02-02 01:16:51,2026-02-02 03:16:51,Completed,True,Completed,False,False,False
+DEMO00091,VIS00395,2026-09-06 10:10:40,,Cancelled,False,Cancelled,False,True,False
+DEMO00092,VIS_MISSING_05,2026-02-12 15:40:22,2026-02-12 16:40:22,Completed,False,Completed,False,False,False
+DEMO00093,VIS00287,2026-02-17 15:43:35,,No Show,False,No Show,True,False,False
+DEMO00094,,2026-02-13 14:10:56,2026-02-13 17:10:56,Completed,False,Completed,False,False,False
+DEMO00095,VIS00110,2026-03-20 07:27:53,,Cancelled,False,Cancelled,False,False,False
+DEMO00096,VIS00378,2026-02-04 11:33:45,2026-02-04 13:33:45,Completed,False,Completed,False,False,False
+DEMO00097,VIS00625,2026-01-18 13:13:50,2026-01-18 16:13:50,Completed,False,Completed,False,False,False
+DEMO00098,VIS00624,2026-03-09 19:13:29,2026-03-09 22:13:29,completed,False,Completed,False,False,False
+DEMO00099,VIS00441,2026-03-30 22:49:47,,No Show,True,No Show,True,False,True
+DEMO00100,VIS00225,2026-01-31 14:09:49,2026-01-31 16:09:49,Completed,False,Completed,False,False,False
+DEMO00101,VIS00189,2026-04-07 11:55:13,,Cancelled,False,Cancelled,False,True,False
+DEMO00102,VIS00487,2026-03-19 09:48:13,2026-03-19 12:48:13,Completed,False,Completed,False,False,False
+DEMO00103,VIS00502,2026-03-20 19:22:52,2026-03-20 22:22:52,Completed,False,Completed,False,False,False
+DEMO00104,VIS00204,2026-03-07 20:55:27,2026-03-07 22:55:27,Completed,False,Completed,False,False,False
+DEMO00105,VIS00353,2026-03-07 08:36:32,,Cancelled,False,Cancelled,False,False,False
+DEMO00106,VIS00209,2026-03-31 18:59:51,2026-03-31 21:59:51,Completed,True,Completed,False,False,False
+DEMO00107,VIS_MISSING_01,2026-02-16 08:47:17,2026-02-16 11:47:17,Completed,False,Completed,False,False,False
+DEMO00108,VIS00587,2026-03-30 09:24:49,,No Show,False,No Show,True,False,False
+DEMO00109,,2026-02-09 10:47:27,,no_show,False,No Show,True,False,False
+DEMO00110,VIS00331,2026-02-12 01:32:18,2026-02-12 02:32:18,Completed,False,Completed,False,False,False
+DEMO00111,VIS00642,2026-01-28 23:36:58,2026-01-29 00:36:58,missed,False,No Show,True,False,False
+DEMO00112,VIS00584,2026-03-07 20:29:37,2026-03-07 22:29:37,Completed,False,Completed,False,False,False
+DEMO00113,VIS00324,2026-04-04 12:39:13,2026-04-04 15:39:13,Completed,False,Completed,False,True,False
+DEMO00114,VIS00309,2026-03-26 09:36:47,2026-03-26 11:36:47,Completed,False,Completed,False,False,False
+DEMO00115,VIS00212,2026-02-26 03:43:41,2026-02-26 05:43:41,completed,False,Completed,False,False,False
+DEMO00116,VIS00372,2026-03-07 22:50:01,2026-03-08 00:50:01,Completed,False,Completed,False,False,False
+DEMO00117,VIS00398,2026-01-21 21:28:41,,Cancelled,False,Cancelled,False,False,False
+DEMO00118,VIS00256,2026-03-27 04:08:42,,No Show,True,No Show,True,False,False
+DEMO00119,VIS00544,2026-03-28 12:04:27,,No Show,True,No Show,True,False,False
+DEMO00120,VIS00215,2026-03-10 03:35:54,,No Show,True,No Show,True,False,False
+DEMO00121,VIS00517,2026-01-19 20:03:22,,No Show,True,No Show,True,False,False
+DEMO00122,VIS00585,2026-03-25 14:54:59,,done,False,Completed,False,False,False
+DEMO00123,VIS00056,2026-01-13 22:42:23,,No Show,True,No Show,True,False,False
+DEMO00124,VIS00169,2026-03-06 00:46:28,2026-03-06 02:46:28,Completed,False,Completed,False,False,False
+DEMO00125,VIS00020,2026-01-19 01:50:03,,No Show,True,No Show,True,False,False
+DEMO00126,VIS00019,2026-03-10 20:43:48,2026-03-10 23:43:48,Completed,False,Completed,False,False,False
+DEMO00127,VIS00026,2026-04-04 02:27:19,2026-04-04 05:27:19,Completed,False,Completed,False,True,False
+DEMO00128,,2026-02-16 19:40:48,2026-02-16 21:40:48,no_show,False,No Show,True,False,False
+DEMO00129,VIS_MISSING_06,2026-02-17 20:08:28,2026-02-17 23:08:28,Completed,False,Completed,False,False,False
+DEMO00130,VIS00325,2026-02-01 09:18:56,2026-02-01 10:18:56,Completed,False,Completed,False,False,True
+DEMO00131,VIS00581,2026-01-12 20:04:59,2026-01-12 23:04:59,Completed,False,Completed,False,False,False
+DEMO00132,VIS00436,2026-04-10 17:18:07,2026-04-10 18:18:07,Completed,False,Completed,False,True,False
+DEMO00133,VIS00091,2026-03-23 05:16:43,2026-03-23 06:16:43,Completed,False,Completed,False,False,False
+DEMO00134,VIS00351,2026-03-05 10:07:10,2026-03-05 12:07:10,Completed,False,Completed,False,False,False
+DEMO00135,VIS00195,2026-02-03 20:57:15,2026-02-03 22:57:15,Completed,False,Completed,False,False,False
+DEMO00136,VIS00353,2026-03-01 02:36:32,2026-03-01 03:36:32,Completed,False,Completed,False,False,False
+DEMO00137,VIS00128,2026-03-19 18:06:03,2026-03-19 19:06:03,Completed,False,Completed,False,False,False
+DEMO00138,VIS00489,2026-09-07 04:40:39,2026-03-03 22:05:46,Completed,False,Completed,False,True,False
+DEMO00139,VIS00114,2026-03-21 15:31:26,2026-03-21 16:31:26,Completed,False,Completed,False,False,False
+DEMO00140,VIS00215,2026-03-03 02:35:54,2026-03-03 03:35:54,Completed,False,Completed,False,False,True
+DEMO00141,VIS00637,2026-01-10 02:19:47,2026-01-10 03:19:47,Completed,False,Completed,False,False,False
+DEMO00142,VIS00176,2026-03-26 10:55:30,2026-03-26 11:55:30,Completed,False,Completed,False,False,False
+DEMO00119,VIS00544,2026-03-28 12:04:27,,No Show,False,No Show,True,False,False
+DEMO00057,VIS00089,2026-02-20 15:36:13,2026-02-20 16:36:13,Completed,True,Completed,False,False,False
+DEMO00099,VIS00441,2026-03-30 22:49:47,,No Show,True,No Show,True,False,True
+DEMO00031,VIS00649,2026-03-26 14:30:14,2026-03-26 17:30:14,Completed,False,Completed,False,False,True
+DEMO00140,VIS00215,2026-03-03 02:35:54,2026-03-03 03:35:54,Completed,False,Completed,False,False,True
+DEMO00123,VIS00056,2026-09-09 04:04:53,,No Show,True,No Show,True,True,False
+DEMO00130,VIS00325,2026-02-01 09:18:56,2026-02-01 10:18:56,Completed,False,Completed,False,False,True
+DEMO00079,VIS00308,2026-03-27 15:36:18,2026-03-27 18:36:18,Completed,False,Completed,False,False,True

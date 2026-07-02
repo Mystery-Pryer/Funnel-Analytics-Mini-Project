@@ -1,0 +1,10 @@
+issue_name,dimension,affected_table,issue_count,business_risk,validation_needed
+Missing visitor_id in downstream tables,Completeness,"conversations, demos, deals, experiments",23,"Cannot connect later funnel events back to visitor source, intent, or experiment.","Confirm whether IDs are lost during tracking, form submission, CRM sync, or export."
+Downstream records with no matching visitor,Referential integrity,conversations,6,Funnel rates may count sales activity that cannot be tied to an original visitor.,"Check whether orphan visitors are deleted, delayed, or coming from another source system."
+Invalid or blank country,Validity,visitors,12,Regional performance and routing analysis may be misleading.,Confirm approved country list and source form validation.
+Future visitor or demo dates,Timeliness,"visitors, demos",28,Current-period dashboard may include activity that has not happened yet.,Validate timezone settings and whether test data is mixed with production extracts.
+Duplicate demo records,Uniqueness,demos,10,Demo counts and demo conversion rates may be inflated.,Confirm the business key for one demo event before deduplication.
+Closed won deals with null or negative value,Completeness / validity,deals,9,"Revenue won may be understated, overstated, or impossible to reconcile.","Confirm whether negative values represent refunds, credits, or entry errors."
+Experiment variants outside A/B,Validity,experiments,9,Experiment readout may include invalid treatment groups.,Confirm approved experiment design and exclude non A/B rows until mapped.
+High-intent visitors with no conversation,Completeness,"visitors, conversations",82,Sales may miss qualified buying intent and lose revenue opportunities.,Validate follow-up SLA and check whether conversations are logged in another tool.
+Deals without a matching demo,Referential integrity,"deals, demos",0,Closed revenue may not be explainable through the expected funnel journey.,Confirm whether some deals skip demos or whether demo data is missing.

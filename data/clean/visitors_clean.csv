@@ -1,0 +1,651 @@
+visitor_id,session_id,visit_date,lead_source,country,device_type,page_viewed,intent_score,lead_source_clean,country_clean,is_future_visit,is_high_intent
+VIS00001,SES100001,2026-01-28 00:51:53,Referral,United States,Desktop,/,36,Referral,United States,False,False
+VIS00002,SES100002,2026-02-23 06:47:46,organic search,,Desktop,/ai-agent-builder,70,Organic Search,,False,False
+VIS00003,SES100003,2026-02-19 09:33:47,Organic Search,United Arab Emirates,Desktop,/pricing,77,Organic Search,United Arab Emirates,False,True
+VIS00004,SES100004,2026-02-11 01:33:07,Webinar,United States,Desktop,/ai-agent-builder,93,Webinar,United States,False,True
+VIS00005,SES100005,2026-03-20 13:41:41,Webinar,United States,Desktop,/,26,Webinar,United States,False,False
+VIS00006,SES100006,2026-03-16 11:04:12,Paid Search,United States,Desktop,/pricing,64,Paid Search,United States,False,False
+VIS00007,SES100007,2026-02-28 22:47:01,Organic Search,United States,Desktop,/case-studies,77,Organic Search,United States,False,True
+VIS00008,SES100008,2026-02-07 02:02:56,LinkedIn Ads,United States,Desktop,/,40,LinkedIn Ads,United States,False,False
+VIS00009,SES100009,2026-02-05 10:40:14,Referral,United Arab Emirates,Mobile,/case-studies,48,Referral,United Arab Emirates,False,False
+VIS00010,SES100010,2026-01-29 10:19:22,Organic Search,Germany,Mobile,/pricing,75,Organic Search,Germany,False,True
+VIS00011,SES100011,2026-02-14 08:31:21,Direct,United Arab Emirates,Desktop,/pricing,61,Direct,United Arab Emirates,False,False
+VIS00012,SES100012,2026-01-27 06:06:12,paid search,India,Mobile,/pricing,61,Paid Search,India,False,False
+VIS00013,SES100013,2026-02-22 04:38:10,Organic Search,India,Desktop,/demo,85,Organic Search,India,False,True
+VIS00014,SES100014,2026-03-04 11:18:27,Paid Search,India,Desktop,/docs,18,Paid Search,India,False,False
+VIS00015,SES100015,2026-01-06 18:20:41,Paid Search,United States,Desktop,/ai-agent-builder,47,Paid Search,United States,False,False
+VIS00016,SES100016,2026-01-21 19:37:32,Paid Search,Germany,Desktop,/pricing,60,Paid Search,Germany,False,False
+VIS00017,SES100017,2026-02-18 19:17:35,Webinar,United States,Mobile,/pricing,53,Webinar,United States,False,False
+VIS00018,SES100018,2026-01-25 06:41:01,LinkedIn Ads,India,Desktop,/pricing,72,LinkedIn Ads,India,False,False
+VIS00019,SES100019,2026-02-26 23:43:48,Webinar,United States,Desktop,/demo,69,Webinar,United States,False,False
+VIS00020,SES100020,2026-01-10 03:50:03,Direct,India,Mobile,/demo,62,Direct,India,False,False
+VIS00021,SES100021,2026-03-08 09:38:10,Organic Search,United Kingdom,Desktop,/,50,Organic Search,United Kingdom,False,False
+VIS00022,SES100022,2026-02-21 16:55:32,Paid Search,United States,Desktop,/docs,41,Paid Search,United States,False,False
+VIS00023,SES100023,2026-01-12 10:55:29,Direct,India,Desktop,/ai-agent-builder,72,Direct,India,False,False
+VIS00024,SES100024,2026-01-12 03:56:07,Paid Search,United States,Desktop,/ai-agent-builder,52,Paid Search,United States,False,False
+VIS00025,SES100025,2026-03-12 04:58:39,Organic Search,United States,Desktop,/ai-agent-builder,64,Organic Search,United States,False,False
+VIS00026,SES100026,2026-03-26 20:27:19,Organic Search,United Arab Emirates,Mobile,/case-studies,56,Organic Search,United Arab Emirates,False,False
+VIS00027,SES100027,2026-02-06 15:16:56,LinkedIn Ads,India,Desktop,/pricing,51,LinkedIn Ads,India,False,False
+VIS00028,SES100028,2026-01-01 09:19:57,Webinar,United Arab Emirates,Desktop,/demo,87,Webinar,United Arab Emirates,False,True
+VIS00029,SES100029,2026-03-23 01:55:16,Organic Search,Canada,Desktop,/pricing,59,Organic Search,Canada,False,False
+VIS00030,SES100030,2026-01-08 23:31:02,Organic Search,United States,Desktop,/demo,77,Organic Search,United States,False,True
+VIS00031,SES100031,2026-03-16 16:31:24,Organic Search,United States,Mobile,/ai-agent-builder,63,Organic Search,United States,False,False
+VIS00032,SES100032,2026-02-21 13:34:08,Direct,Canada,Desktop,/,55,Direct,Canada,False,False
+VIS00033,SES100033,2026-03-13 04:51:45,Organic Search,India,Mobile,/demo,81,Organic Search,India,False,True
+VIS00034,SES100034,2026-02-06 14:07:58,Paid Search,United Kingdom,Desktop,/ai-agent-builder,57,Paid Search,United Kingdom,False,False
+VIS00035,SES100035,2026-02-03 03:47:47,Organic Search,United States,Desktop,/pricing,79,Organic Search,United States,False,True
+VIS00036,SES100036,2026-03-11 01:23:20,Referral,United Arab Emirates,Desktop,/,12,Referral,United Arab Emirates,False,False
+VIS00037,SES100037,2026-01-08 05:06:34,Direct,United Kingdom,Desktop,/case-studies,57,Direct,United Kingdom,False,False
+VIS00038,SES100038,2026-03-12 13:32:01,LinkedIn Ads,Germany,Desktop,/demo,54,LinkedIn Ads,Germany,False,False
+VIS00039,SES100039,2026-03-20 17:36:15,LinkedIn Ads,United States,Desktop,/ai-agent-builder,53,LinkedIn Ads,United States,False,False
+VIS00040,SES100040,2026-02-10 05:56:15,Referral,United Kingdom,Mobile,/pricing,70,Referral,United Kingdom,False,False
+VIS00041,SES100041,2026-01-10 21:19:48,Referral,United States,Mobile,/docs,55,Referral,United States,False,False
+VIS00042,SES100042,2026-01-19 22:26:14,Webinar,United States,Desktop,/,32,Webinar,United States,False,False
+VIS00043,SES100043,2026-01-25 14:05:28,Paid Search,Canada,Desktop,/pricing,66,Paid Search,Canada,False,False
+VIS00044,SES100044,2026-01-10 20:08:37,Webinar,United States,Tablet,/case-studies,50,Webinar,United States,False,False
+VIS00045,SES100045,2026-03-15 11:56:05,Webinar,Canada,Desktop,/docs,24,Webinar,Canada,False,False
+VIS00046,SES100046,2026-02-09 06:29:29,LinkedIn Ads,Germany,Desktop,/pricing,57,LinkedIn Ads,Germany,False,False
+VIS00047,SES100047,2026-03-18 11:01:00,Organic Search,India,Desktop,/pricing,61,Organic Search,India,False,False
+VIS00048,SES100048,2026-03-18 09:21:52,Referral,United Kingdom,Mobile,/ai-agent-builder,86,Referral,United Kingdom,False,True
+VIS00049,SES100049,2026-01-07 00:16:33,Organic Search,United Arab Emirates,Desktop,/pricing,72,Organic Search,United Arab Emirates,False,False
+VIS00050,SES100050,2026-02-27 01:13:56,paid search,United Kingdom,Mobile,/,5,Paid Search,United Kingdom,False,False
+VIS00051,SES100051,2026-02-19 15:19:34,LinkedIn Ads,United States,Desktop,/,34,LinkedIn Ads,United States,False,False
+VIS00052,SES100052,2026-01-24 04:03:53,Referral,United States,Tablet,/ai-agent-builder,66,Referral,United States,False,False
+VIS00053,SES100053,2026-01-05 04:36:17,Referral,United Arab Emirates,Desktop,/demo,72,Referral,United Arab Emirates,False,False
+VIS00054,SES100054,2026-01-26 15:37:41,Referral,United States,Mobile,/demo,90,Referral,United States,False,True
+VIS00055,SES100055,2026-03-07 13:09:05,Organic Search,United Arab Emirates,Desktop,/pricing,82,Organic Search,United Arab Emirates,False,True
+VIS00056,SES100056,2026-01-02 05:42:23,Direct,United Kingdom,Tablet,/docs,58,Direct,United Kingdom,False,False
+VIS00057,SES100057,2026-01-22 00:41:07,Direct,United Kingdom,Desktop,/,18,Direct,United Kingdom,False,False
+VIS00058,SES100058,2026-01-25 01:13:26,Paid Search,United States,Desktop,/,25,Paid Search,United States,False,False
+VIS00059,SES100059,2026-03-01 17:18:44,Webinar,Germany,Mobile,/ai-agent-builder,76,Webinar,Germany,False,True
+VIS00060,SES100060,2026-02-24 04:19:01,LinkedIn Ads,United States,Mobile,/ai-agent-builder,85,LinkedIn Ads,United States,False,True
+VIS00061,SES100061,2026-01-12 12:58:05,Direct,Canada,Mobile,/,23,Direct,Canada,False,False
+VIS00062,SES100062,2026-01-21 18:48:09,Organic Search,India,Desktop,/pricing,65,Organic Search,India,False,False
+VIS00063,SES100063,2026-02-17 18:21:42,Referral,United States,Mobile,/pricing,52,Referral,United States,False,False
+VIS00064,SES100064,2026-03-22 20:31:16,Organic Search,United States,Desktop,/demo,65,Organic Search,United States,False,False
+VIS00065,SES100065,2026-01-26 18:24:00,Webinar,United States,Desktop,/demo,93,Webinar,United States,False,True
+VIS00066,SES100066,2026-01-12 04:41:06,Webinar,United States,Mobile,/demo,100,Webinar,United States,False,True
+VIS00067,SES100067,2026-03-23 08:44:50,Direct,United States,Desktop,/demo,80,Direct,United States,False,True
+VIS00068,SES100068,2026-02-05 17:41:58,Paid Search,Canada,Mobile,/,44,Paid Search,Canada,False,False
+VIS00069,SES100069,2026-01-21 17:30:49,Direct,India,Mobile,/case-studies,60,Direct,India,False,False
+VIS00070,SES100070,2026-03-27 06:13:42,PAID SEARCH,United States,Mobile,/demo,72,Paid Search,United States,False,False
+VIS00071,SES100071,2026-03-26 06:40:38,Organic Search,United States,Mobile,/docs,50,Organic Search,United States,False,False
+VIS00072,SES100072,2026-01-18 17:56:26,Organic Search,India,Desktop,/pricing,89,Organic Search,India,False,True
+VIS00073,SES100073,2026-03-26 05:24:54,Direct,India,Desktop,/case-studies,54,Direct,India,False,False
+VIS00074,SES100074,2026-02-07 11:23:12,Organic Search,Canada,Mobile,/ai-agent-builder,93,Organic Search,Canada,False,True
+VIS00075,SES100075,2026-02-15 00:35:03,Organic Search,United States,Mobile,/case-studies,18,Organic Search,United States,False,False
+VIS00076,SES100076,2026-03-06 09:59:19,Direct,United States,Desktop,/pricing,79,Direct,United States,False,True
+VIS00077,SES100077,2026-08-01 18:03:17,Direct,United States,Desktop,/docs,46,Direct,United States,True,False
+VIS00078,SES100078,2026-02-02 11:38:06,Referral,Germany,Desktop,/case-studies,50,Referral,Germany,False,False
+VIS00079,SES100079,2026-01-27 02:34:53,Direct,United States,Desktop,/,31,Direct,United States,False,False
+VIS00080,SES100080,2026-02-12 16:52:17,Paid Search,United Arab Emirates,Desktop,/ai-agent-builder,44,Paid Search,United Arab Emirates,False,False
+VIS00081,SES100081,2026-01-26 01:32:47,Paid Search,United States,Desktop,/demo,78,Paid Search,United States,False,True
+VIS00082,SES100082,2026-03-09 00:29:35,LinkedIn Ads,India,Mobile,/case-studies,59,LinkedIn Ads,India,False,False
+VIS00083,SES100083,2026-01-08 03:03:02,Referral,Germany,Mobile,/pricing,88,Referral,Germany,False,True
+VIS00084,SES100084,2026-01-13 10:23:52,Referral,India,Desktop,/ai-agent-builder,64,Referral,India,False,False
+VIS00085,SES100085,2026-02-09 09:39:39,Paid Search,India,Desktop,/pricing,56,Paid Search,India,False,False
+VIS00086,SES100086,2026-02-07 03:28:21,Organic Search,United Arab Emirates,Mobile,/ai-agent-builder,64,Organic Search,United Arab Emirates,False,False
+VIS00087,SES100087,2026-02-23 12:47:10,Referral,Canada,Desktop,/pricing,80,Referral,Canada,False,True
+VIS00088,SES100088,2026-03-01 05:37:26,Organic Search,United Arab Emirates,Desktop,/ai-agent-builder,76,Organic Search,United Arab Emirates,False,True
+VIS00089,SES100089,2026-02-16 06:36:13,LinkedIn Ads,India,Tablet,/pricing,60,LinkedIn Ads,India,False,False
+VIS00090,SES100090,2026-01-28 21:16:12,Webinar,United Kingdom,Mobile,/ai-agent-builder,79,Webinar,United Kingdom,False,True
+VIS00091,SES100091,2026-03-15 06:16:43,organic search,United States,Desktop,/case-studies,56,Organic Search,United States,False,False
+VIS00092,SES100092,2026-01-05 19:41:08,Webinar,United States,Desktop,/,43,Webinar,United States,False,False
+VIS00093,SES100093,2026-02-10 13:43:03,Direct,Canada,Desktop,/,20,Direct,Canada,False,False
+VIS00094,SES100094,2026-02-09 03:15:31,Webinar,United States,Mobile,/pricing,63,Webinar,United States,False,False
+VIS00095,SES100095,2026-03-17 02:20:15,Organic Search,Canada,Mobile,/ai-agent-builder,66,Organic Search,Canada,False,False
+VIS00096,SES100096,2026-08-16 20:46:12,Organic Search,United Kingdom,Desktop,/case-studies,34,Organic Search,United Kingdom,True,False
+VIS00097,SES100097,2026-02-14 15:37:59,Organic Search,United States,Desktop,/case-studies,59,Organic Search,United States,False,False
+VIS00098,SES100098,2026-02-01 03:21:28,LinkedIn Ads,Germany,Mobile,/demo,85,LinkedIn Ads,Germany,False,True
+VIS00099,SES100099,2026-02-19 08:13:06,Referral,United Kingdom,Mobile,/ai-agent-builder,72,Referral,United Kingdom,False,False
+VIS00100,SES100100,2026-03-25 23:25:43,LinkedIn Ads,United Kingdom,Desktop,/,26,LinkedIn Ads,United Kingdom,False,False
+VIS00101,SES100101,2026-03-16 16:28:30,Organic Search,India,Desktop,/demo,62,Organic Search,India,False,False
+VIS00102,SES100102,2026-03-11 14:40:48,Organic Search,United States,Desktop,/demo,76,Organic Search,United States,False,True
+VIS00103,SES100103,2026-01-14 18:26:05,Paid Search,United States,Desktop,/demo,77,Paid Search,United States,False,True
+VIS00104,SES100104,2026-02-10 14:42:44,Organic Search,United States,Desktop,/pricing,56,Organic Search,United States,False,False
+VIS00105,SES100105,2026-02-11 03:00:19,Paid Search,United States,Mobile,/pricing,65,Paid Search,United States,False,False
+VIS00106,SES100106,2026-03-27 20:04:43,Direct,India,Desktop,/,35,Direct,India,False,False
+VIS00107,SES100107,2026-03-15 11:43:27,Organic Search,United States,Mobile,/pricing,94,Organic Search,United States,False,True
+VIS00108,SES100108,2026-03-13 15:49:17,Webinar,United Kingdom,Desktop,/demo,84,Webinar,United Kingdom,False,True
+VIS00109,SES100109,2026-02-12 15:34:17,Organic Search,United Kingdom,Desktop,/pricing,71,Organic Search,United Kingdom,False,False
+VIS00110,SES100110,2026-03-12 15:27:53,Referral,United States,Desktop,/ai-agent-builder,70,Referral,United States,False,False
+VIS00111,SES100111,2026-01-03 22:50:10,paid search,Germany,Desktop,/demo,55,Paid Search,Germany,False,False
+VIS00112,SES100112,2026-02-11 22:44:24,Referral,United States,Desktop,/,29,Referral,United States,False,False
+VIS00113,SES100113,2026-01-21 21:12:15,Organic Search,United Kingdom,Desktop,/pricing,68,Organic Search,United Kingdom,False,False
+VIS00114,SES100114,2026-03-23 02:31:26,Direct,United Kingdom,Mobile,/pricing,100,Direct,United Kingdom,False,True
+VIS00115,SES100115,2026-01-06 09:22:05,LinkedIn Ads,Germany,Desktop,/ai-agent-builder,69,LinkedIn Ads,Germany,False,False
+VIS00116,SES100116,2026-03-05 14:41:54,Referral,United States,Desktop,/ai-agent-builder,76,Referral,United States,False,True
+VIS00117,SES100117,2026-03-02 15:49:01,Organic Search,United States,Desktop,/case-studies,54,Organic Search,United States,False,False
+VIS00118,SES100118,2026-01-22 11:53:39,Referral,United Kingdom,Desktop,/demo,65,Referral,United Kingdom,False,False
+VIS00119,SES100119,2026-03-14 22:47:35,Paid Search,India,Mobile,/demo,97,Paid Search,India,False,True
+VIS00120,SES100120,2026-02-26 12:25:59,Organic Search,United States,Desktop,/pricing,78,Organic Search,United States,False,True
+VIS00121,SES100121,2026-02-08 20:16:18,Referral,Germany,Desktop,/docs,56,Referral,Germany,False,False
+VIS00122,SES100122,2026-01-24 21:52:48,Referral,United States,Mobile,/case-studies,42,Referral,United States,False,False
+VIS00123,SES100123,2026-01-13 02:04:43,Direct,India,Desktop,/demo,100,Direct,India,False,True
+VIS00124,SES100124,2026-03-06 13:27:23,Organic Search,United States,Desktop,/demo,62,Organic Search,United States,False,False
+VIS00125,SES100125,2026-03-22 04:10:11,Paid Search,United Kingdom,Desktop,/case-studies,63,Paid Search,United Kingdom,False,False
+VIS00126,SES100126,2026-02-14 23:16:13,Paid Search,India,Desktop,/case-studies,85,Paid Search,India,False,True
+VIS00127,SES100127,2026-01-27 13:20:15,Webinar,United Arab Emirates,Mobile,/docs,31,Webinar,United Arab Emirates,False,False
+VIS00128,SES100128,2026-03-22 12:06:03,Webinar,India,Desktop,/demo,74,Webinar,India,False,False
+VIS00129,SES100129,2026-01-09 17:56:21,Direct,United States,Desktop,/case-studies,56,Direct,United States,False,False
+VIS00130,SES100130,2026-03-07 04:59:31,Webinar,United States,Desktop,/demo,74,Webinar,United States,False,False
+VIS00131,SES100131,2026-01-21 22:16:30,Direct,,Desktop,/pricing,46,Direct,,False,False
+VIS00132,SES100132,2026-03-27 18:47:55,Paid Search,United States,Desktop,/demo,82,Paid Search,United States,False,True
+VIS00133,SES100133,2026-03-12 05:53:44,Direct,United States,Desktop,/,15,Direct,United States,False,False
+VIS00134,SES100134,2026-03-11 10:42:46,Organic Search,United Kingdom,Mobile,/demo,88,Organic Search,United Kingdom,False,True
+VIS00135,SES100135,2026-03-09 11:58:51,Organic Search,United States,Mobile,/pricing,55,Organic Search,United States,False,False
+VIS00136,SES100136,2026-02-03 17:00:46,Paid Search,United Kingdom,Mobile,/demo,100,Paid Search,United Kingdom,False,True
+VIS00137,SES100137,2026-01-27 15:16:51,Paid Search,United States,Desktop,/ai-agent-builder,61,Paid Search,United States,False,False
+VIS00138,SES100138,2026-03-14 11:02:18,Webinar,United Kingdom,Mobile,/pricing,63,Webinar,United Kingdom,False,False
+VIS00139,SES100139,2026-02-17 08:15:52,Organic Search,United States,Desktop,/pricing,79,Organic Search,United States,False,True
+VIS00140,SES100140,2026-01-11 02:14:34,Webinar,Canada,Desktop,/demo,64,Webinar,Canada,False,False
+VIS00141,SES100141,2026-03-11 01:48:09,Paid Search,United Kingdom,Desktop,/pricing,71,Paid Search,United Kingdom,False,False
+VIS00142,SES100142,2026-03-10 01:06:01,Direct,Germany,Mobile,/demo,100,Direct,Germany,False,True
+VIS00143,SES100143,2026-01-02 12:34:49,Webinar,United Arab Emirates,Desktop,/,7,Webinar,United Arab Emirates,False,False
+VIS00144,SES100144,2026-01-06 07:42:59,LinkedIn Ads,United States,Mobile,/pricing,70,LinkedIn Ads,United States,False,False
+VIS00145,SES100145,2026-02-18 01:51:09,Organic Search,United States,Mobile,/,33,Organic Search,United States,False,False
+VIS00146,SES100146,2026-02-24 23:30:40,Organic Search,Germany,Desktop,/,40,Organic Search,Germany,False,False
+VIS00147,SES100147,2026-02-10 17:45:20,Organic Search,United Arab Emirates,Mobile,/demo,64,Organic Search,United Arab Emirates,False,False
+VIS00148,SES100148,2026-02-14 01:46:29,Organic Search,Germany,Desktop,/demo,63,Organic Search,Germany,False,False
+VIS00149,SES100149,2026-02-25 13:00:09,Referral,United Arab Emirates,Desktop,/demo,89,Referral,United Arab Emirates,False,True
+VIS00150,SES100150,2026-01-21 12:10:51,Webinar,United Arab Emirates,Desktop,/docs,49,Webinar,United Arab Emirates,False,False
+VIS00151,SES100151,2026-02-23 22:14:06,Organic Search,United States,Desktop,/pricing,71,Organic Search,United States,False,False
+VIS00152,SES100152,2026-01-29 14:41:00,LinkedIn Ads,United States,Desktop,/demo,86,LinkedIn Ads,United States,False,True
+VIS00153,SES100153,2026-01-08 05:51:39,Paid Search,India,Mobile,/case-studies,45,Paid Search,India,False,False
+VIS00154,SES100154,2026-03-06 12:40:05,Webinar,Canada,Desktop,/demo,85,Webinar,Canada,False,True
+VIS00155,SES100155,2026-01-15 19:10:13,Organic Search,Germany,Mobile,/pricing,72,Organic Search,Germany,False,False
+VIS00156,SES100156,2026-01-31 04:47:14,Organic Search,United Arab Emirates,Mobile,/,19,Organic Search,United Arab Emirates,False,False
+VIS00157,SES100157,2026-02-15 20:08:43,Direct,India,Mobile,/demo,100,Direct,India,False,True
+VIS00158,SES100158,2026-02-18 06:37:34,Direct,United Kingdom,Desktop,/demo,88,Direct,United Kingdom,False,True
+VIS00159,SES100159,2026-02-28 22:45:17,Direct,United States,Desktop,/ai-agent-builder,55,Direct,United States,False,False
+VIS00160,SES100160,2026-02-26 04:18:39,Direct,United Arab Emirates,Desktop,/case-studies,64,Direct,United Arab Emirates,False,False
+VIS00161,SES100161,2026-02-26 06:45:10,Webinar,United States,Mobile,/case-studies,41,Webinar,United States,False,False
+VIS00162,SES100162,2026-03-31 06:36:15,LinkedIn Ads,United States,Tablet,/ai-agent-builder,83,LinkedIn Ads,United States,False,True
+VIS00163,SES100163,2026-01-10 04:36:36,LinkedIn Ads,United Kingdom,Desktop,/case-studies,71,LinkedIn Ads,United Kingdom,False,False
+VIS00164,SES100164,2026-01-16 22:44:56,Paid Search,United States,Mobile,/,18,Paid Search,United States,False,False
+VIS00165,SES100165,2026-08-18 02:24:13,Paid Search,India,Desktop,/docs,58,Paid Search,India,True,False
+VIS00166,SES100166,2026-01-12 14:07:00,Organic Search,Germany,Desktop,/pricing,73,Organic Search,Germany,False,False
+VIS00167,SES100167,2026-03-06 04:27:35,LinkedIn Ads,Canada,Desktop,/docs,56,LinkedIn Ads,Canada,False,False
+VIS00168,SES100168,2026-03-02 18:50:31,Organic Search,India,Mobile,/demo,100,Organic Search,India,False,True
+VIS00169,SES100169,2026-02-23 15:46:28,Webinar,United States,Desktop,/pricing,64,Webinar,United States,False,False
+VIS00170,SES100170,2026-01-04 03:16:14,Direct,Germany,Desktop,/demo,71,Direct,Germany,False,False
+VIS00171,SES100171,2026-02-23 19:32:52,paid search,United States,Desktop,/,17,Paid Search,United States,False,False
+VIS00172,SES100172,2026-01-12 08:23:00,Linkedin Ads,United Kingdom,Desktop,/case-studies,43,LinkedIn Ads,United Kingdom,False,False
+VIS00173,SES100173,2026-03-11 21:48:24,Webinar,United States,Mobile,/demo,80,Webinar,United States,False,True
+VIS00174,SES100174,2026-02-16 04:21:06,Paid Search,United States,Desktop,/demo,86,Paid Search,United States,False,True
+VIS00175,SES100175,2026-08-15 21:28:26,Paid Search,India,Desktop,/docs,48,Paid Search,India,True,False
+VIS00176,SES100176,2026-03-25 06:55:30,Organic Search,United States,Tablet,/ai-agent-builder,83,Organic Search,United States,False,True
+VIS00177,SES100177,2026-01-28 19:03:45,LinkedIn Ads,India,Mobile,/case-studies,55,LinkedIn Ads,India,False,False
+VIS00178,SES100178,2026-03-26 08:12:11,Referral,United States,Desktop,/ai-agent-builder,92,Referral,United States,False,True
+VIS00179,SES100179,2026-02-23 02:17:01,Paid Search,United States,Tablet,/demo,78,Paid Search,United States,False,True
+VIS00180,SES100180,2026-01-24 12:27:26,Direct,,Desktop,/docs,83,Direct,,False,True
+VIS00181,SES100181,2026-03-14 15:17:19,Webinar,United Kingdom,Mobile,/,38,Webinar,United Kingdom,False,False
+VIS00182,SES100182,2026-03-19 06:24:39,Paid Search,Atlantis,Tablet,/docs,32,Paid Search,,False,False
+VIS00183,SES100183,2026-02-19 02:25:23,LinkedIn Ads,Germany,Desktop,/,15,LinkedIn Ads,Germany,False,False
+VIS00184,SES100184,2026-01-11 00:20:42,Organic Search,United Kingdom,Desktop,/case-studies,61,Organic Search,United Kingdom,False,False
+VIS00185,SES100185,2026-03-05 21:45:03,Webinar,Germany,Desktop,/pricing,64,Webinar,Germany,False,False
+VIS00186,SES100186,2026-03-02 20:17:58,Webinar,India,Mobile,/pricing,77,Webinar,India,False,True
+VIS00187,SES100187,2026-03-25 18:24:44,Direct,United Kingdom,Tablet,/case-studies,61,Direct,United Kingdom,False,False
+VIS00188,SES100188,2026-02-17 17:00:00,Referral,Canada,Desktop,/case-studies,53,Referral,Canada,False,False
+VIS00189,SES100189,2026-03-31 17:55:13,Organic Search,United States,Desktop,/demo,70,Organic Search,United States,False,False
+VIS00190,SES100190,2026-03-16 03:47:23,Organic Search,United Arab Emirates,Mobile,/docs,23,Organic Search,United Arab Emirates,False,False
+VIS00191,SES100191,2026-03-30 01:07:50,LinkedIn Ads,United States,Desktop,/ai-agent-builder,65,LinkedIn Ads,United States,False,False
+VIS00192,SES100192,2026-02-12 03:34:22,Organic Search,United States,Desktop,/pricing,79,Organic Search,United States,False,True
+VIS00193,SES100193,2026-01-17 20:05:26,Referral,United States,Desktop,/ai-agent-builder,74,Referral,United States,False,False
+VIS00194,SES100194,2026-02-18 15:38:55,Paid Search,Germany,Desktop,/ai-agent-builder,54,Paid Search,Germany,False,False
+VIS00195,SES100195,2026-01-26 02:57:15,LinkedIn Ads,United Arab Emirates,Mobile,/pricing,70,LinkedIn Ads,United Arab Emirates,False,False
+VIS00196,SES100196,2026-02-23 09:39:57,LinkedIn Ads,United States,Desktop,/pricing,73,LinkedIn Ads,United States,False,False
+VIS00197,SES100197,2026-03-04 08:50:06,Paid Search,Germany,Mobile,/demo,69,Paid Search,Germany,False,False
+VIS00198,SES100198,2026-02-07 16:24:00,LinkedIn Ads,Canada,Desktop,/pricing,70,LinkedIn Ads,Canada,False,False
+VIS00199,SES100199,2026-01-30 01:25:57,Paid Search,Germany,Desktop,/pricing,68,Paid Search,Germany,False,False
+VIS00200,SES100200,2026-01-27 23:35:08,Direct,United States,Mobile,/ai-agent-builder,55,Direct,United States,False,False
+VIS00201,SES100201,2026-03-30 17:53:28,Webinar,United Arab Emirates,Desktop,/docs,50,Webinar,United Arab Emirates,False,False
+VIS00202,SES100202,2026-03-19 21:28:44,Direct,United States,Mobile,/pricing,75,Direct,United States,False,True
+VIS00203,SES100203,2026-01-25 16:00:09,Organic Search,United Arab Emirates,Mobile,/pricing,83,Organic Search,United Arab Emirates,False,True
+VIS00204,SES100204,2026-03-03 07:55:27,Referral,United States,Mobile,/case-studies,69,Referral,United States,False,False
+VIS00205,SES100205,2026-01-04 13:44:41,Organic Search,United Arab Emirates,Mobile,/ai-agent-builder,52,Organic Search,United Arab Emirates,False,False
+VIS00206,SES100206,2026-03-14 21:45:23,Organic Search,United States,Desktop,/pricing,54,Organic Search,United States,False,False
+VIS00207,SES100207,2026-02-05 20:30:35,Webinar,United Kingdom,Mobile,/case-studies,62,Webinar,United Kingdom,False,False
+VIS00208,SES100208,2026-03-22 09:39:59,Webinar,Germany,Tablet,/pricing,75,Webinar,Germany,False,True
+VIS00209,SES100209,2026-03-20 09:59:51,Paid Search,United States,Tablet,/case-studies,62,Paid Search,United States,False,False
+VIS00210,SES100210,2026-03-25 20:16:22,Organic Search,United Arab Emirates,Mobile,/docs,98,Organic Search,United Arab Emirates,False,True
+VIS00211,SES100211,2026-02-24 10:37:57,Paid Search,United States,Mobile,/case-studies,62,Paid Search,United States,False,False
+VIS00212,SES100212,2026-02-14 11:43:41,Organic Search,United States,Mobile,/demo,97,Organic Search,United States,False,True
+VIS00213,SES100213,2026-03-04 07:55:39,Paid Search,Germany,Desktop,/pricing,81,Paid Search,Germany,False,True
+VIS00214,SES100214,2026-03-28 04:24:59,Organic Search,Germany,Desktop,/,39,Organic Search,Germany,False,False
+VIS00215,SES100215,2026-03-04 00:35:54, referral ,Canada,Mobile,/ai-agent-builder,67,Referral,Canada,False,False
+VIS00216,SES100216,2026-01-14 21:42:14,Paid Search,United States,Desktop,/pricing,78,Paid Search,United States,False,True
+VIS00217,SES100217,2026-01-24 03:07:25,Direct,Canada,Desktop,/,19,Direct,Canada,False,False
+VIS00218,SES100218,2026-03-14 11:38:31,LinkedIn Ads,India,Desktop,/ai-agent-builder,68,LinkedIn Ads,India,False,False
+VIS00219,SES100219,2026-03-28 07:09:49,Referral,United States,Desktop,/ai-agent-builder,65,Referral,United States,False,False
+VIS00220,SES100220,2026-01-28 11:50:30,LinkedIn Ads,United States,Desktop,/pricing,69,LinkedIn Ads,United States,False,False
+VIS00221,SES100221,2026-03-25 09:20:36,LinkedIn Ads,United States,Tablet,/docs,77,LinkedIn Ads,United States,False,True
+VIS00222,SES100222,2026-03-04 22:33:19,Paid Search,United States,Desktop,/case-studies,28,Paid Search,United States,False,False
+VIS00223,SES100223,2026-03-24 16:03:37,Organic Search,Canada,Desktop,/,39,Organic Search,Canada,False,False
+VIS00224,SES100224,2026-01-03 09:45:59,Organic Search,United States,Desktop,/demo,59,Organic Search,United States,False,False
+VIS00225,SES100225,2026-01-21 06:09:49,Direct,United States,Mobile,/ai-agent-builder,65,Direct,United States,False,False
+VIS00226,SES100226,2026-03-26 18:32:14,Organic Search,United States,Mobile,/pricing,83,Organic Search,United States,False,True
+VIS00227,SES100227,2026-01-28 06:05:49,Webinar,Canada,Desktop,/demo,82,Webinar,Canada,False,True
+VIS00228,SES100228,2026-01-18 06:36:27,Organic Search,United States,Mobile,/pricing,52,Organic Search,United States,False,False
+VIS00229,SES100229,2026-03-18 21:10:43,Organic Search,,Desktop,/pricing,57,Organic Search,,False,False
+VIS00230,SES100230,2026-03-14 08:19:42,Organic Search,United Kingdom,Desktop,/,39,Organic Search,United Kingdom,False,False
+VIS00231,SES100231,2026-02-05 11:36:43,Organic Search,United Kingdom,Desktop,/demo,71,Organic Search,United Kingdom,False,False
+VIS00232,SES100232,2026-01-05 13:02:52,LinkedIn Ads,India,Mobile,/docs,48,LinkedIn Ads,India,False,False
+VIS00233,SES100233,2026-03-04 19:05:32,Referral,Germany,Desktop,/pricing,68,Referral,Germany,False,False
+VIS00234,SES100234,2026-03-08 22:43:22,LinkedIn Ads,United States,Mobile,/pricing,58,LinkedIn Ads,United States,False,False
+VIS00235,SES100235,2026-02-01 14:34:29,LinkedIn Ads,United Arab Emirates,Desktop,/case-studies,85,LinkedIn Ads,United Arab Emirates,False,True
+VIS00236,SES100236,2026-02-23 13:45:47,Paid Search,India,Desktop,/demo,90,Paid Search,India,False,True
+VIS00237,SES100237,2026-02-19 10:01:09,Referral,United Arab Emirates,Desktop,/pricing,39,Referral,United Arab Emirates,False,False
+VIS00238,SES100238,2026-03-05 12:44:44,Webinar,Canada,Desktop,/case-studies,57,Webinar,Canada,False,False
+VIS00239,SES100239,2026-03-28 13:24:07,Direct,United States,Desktop,/demo,72,Direct,United States,False,False
+VIS00240,SES100240,2026-01-10 13:33:57,LinkedIn Ads,United States,Desktop,/pricing,79,LinkedIn Ads,United States,False,True
+VIS00241,SES100241,2026-03-09 00:24:32,Paid Search,Germany,Desktop,/docs,33,Paid Search,Germany,False,False
+VIS00242,SES100242,2026-01-10 17:00:41,Webinar,India,Desktop,/,28,Webinar,India,False,False
+VIS00243,SES100243,2026-02-24 20:35:28,Organic Search,United Arab Emirates,Mobile,/,37,Organic Search,United Arab Emirates,False,False
+VIS00244,SES100244,2026-03-15 04:17:20,Paid Search,United Kingdom,Mobile,/case-studies,67,Paid Search,United Kingdom,False,False
+VIS00245,SES100245,2026-01-31 16:03:31,Organic Search,United States,Desktop,/pricing,51,Organic Search,United States,False,False
+VIS00246,SES100246,2026-01-23 02:31:42,Organic Search,Canada,Desktop,/ai-agent-builder,67,Organic Search,Canada,False,False
+VIS00247,SES100247,2026-01-28 09:06:39,Referral,United Arab Emirates,Mobile,/,23,Referral,United Arab Emirates,False,False
+VIS00248,SES100248,2026-03-21 19:04:22,Direct,United Arab Emirates,Mobile,/docs,35,Direct,United Arab Emirates,False,False
+VIS00249,SES100249,2026-03-06 04:51:28,Referral,Canada,Desktop,/demo,100,Referral,Canada,False,True
+VIS00250,SES100250,2026-01-31 07:59:11,Organic Search,Germany,Desktop,/ai-agent-builder,77,Organic Search,Germany,False,True
+VIS00251,SES100251,2026-03-06 03:43:26,Organic Search,United States,Desktop,/,12,Organic Search,United States,False,False
+VIS00252,SES100252,2026-03-14 18:33:59,Referral,United Kingdom,Desktop,/,42,Referral,United Kingdom,False,False
+VIS00253,SES100253,2026-01-31 14:10:03,LinkedIn Ads,India,Mobile,/,59,LinkedIn Ads,India,False,False
+VIS00254,SES100254,2026-01-06 10:35:14,Referral,United States,Mobile,/,44,Referral,United States,False,False
+VIS00255,SES100255,2026-02-13 08:31:41,Organic Search,United Arab Emirates,Desktop,/,8,Organic Search,United Arab Emirates,False,False
+VIS00256,SES100256,2026-03-15 15:08:42,PAID SEARCH,United Kingdom,Desktop,/pricing,61,Paid Search,United Kingdom,False,False
+VIS00257,SES100257,2026-02-27 22:06:10,Organic Search,United Kingdom,Mobile,/ai-agent-builder,89,Organic Search,United Kingdom,False,True
+VIS00258,SES100258,2026-02-28 12:31:42,Organic Search,United States,Desktop,/pricing,58,Organic Search,United States,False,False
+VIS00259,SES100259,2026-03-16 12:37:26,Direct,United States,Desktop,/ai-agent-builder,78,Direct,United States,False,True
+VIS00260,SES100260,2026-01-18 09:23:54,Organic Search,United States,Desktop,/ai-agent-builder,82,Organic Search,United States,False,True
+VIS00261,SES100261,2026-03-07 04:39:54,Organic Search,Canada,Desktop,/demo,69,Organic Search,Canada,False,False
+VIS00262,SES100262,2026-01-03 03:40:15,Direct,United Kingdom,Desktop,/,29,Direct,United Kingdom,False,False
+VIS00263,SES100263,2026-02-09 14:22:25,paid search,India,Desktop,/demo,36,Paid Search,India,False,False
+VIS00264,SES100264,2026-02-01 20:45:52,Organic Search,United States,Tablet,/,15,Organic Search,United States,False,False
+VIS00265,SES100265,2026-02-05 11:10:40,LinkedIn Ads,United States,Mobile,/ai-agent-builder,68,LinkedIn Ads,United States,False,False
+VIS00266,SES100266,2026-02-21 04:55:16,Organic Search,United States,Mobile,/demo,64,Organic Search,United States,False,False
+VIS00267,SES100267,2026-03-17 23:28:34,Webinar,United States,Desktop,/pricing,90,Webinar,United States,False,True
+VIS00268,SES100268,2026-03-30 06:57:10,Organic Search,India,Desktop,/demo,61,Organic Search,India,False,False
+VIS00269,SES100269,2026-01-15 16:08:32,Direct,United States,Desktop,/ai-agent-builder,65,Direct,United States,False,False
+VIS00270,SES100270,2026-03-16 03:25:48,Organic Search,India,Desktop,/demo,83,Organic Search,India,False,True
+VIS00271,SES100271,2026-02-15 09:05:20,Direct,India,Mobile,/demo,100,Direct,India,False,True
+VIS00272,SES100272,2026-02-25 03:21:40,Linkedin Ads,United Arab Emirates,Tablet,/docs,24,LinkedIn Ads,United Arab Emirates,False,False
+VIS00273,SES100273,2026-02-01 00:39:25,Paid Search,United States,Desktop,/docs,61,Paid Search,United States,False,False
+VIS00274,SES100274,2026-01-28 00:02:09,LinkedIn Ads,United Arab Emirates,Desktop,/pricing,68,LinkedIn Ads,United Arab Emirates,False,False
+VIS00275,SES100275,2026-01-04 23:37:52,Organic Search,United States,Mobile,/demo,68,Organic Search,United States,False,False
+VIS00276,SES100276,2026-03-25 08:58:40,Organic Search,United States,Desktop,/case-studies,61,Organic Search,United States,False,False
+VIS00277,SES100277,2026-03-19 05:04:09,Paid Search,India,Desktop,/demo,84,Paid Search,India,False,True
+VIS00278,SES100278,2026-01-19 14:37:47,Direct,United States,Desktop,/demo,73,Direct,United States,False,False
+VIS00279,SES100279,2026-01-11 09:10:36,Organic Search,Canada,Mobile,/,30,Organic Search,Canada,False,False
+VIS00280,SES100280,2026-03-05 01:35:06,Direct,United States,Desktop,/,24,Direct,United States,False,False
+VIS00281,SES100281,2026-02-21 02:05:28,LinkedIn Ads,United Arab Emirates,Desktop,/demo,83,LinkedIn Ads,United Arab Emirates,False,True
+VIS00282,SES100282,2026-03-17 12:38:01,Direct,United States,Desktop,/pricing,77,Direct,United States,False,True
+VIS00283,SES100283,2026-01-07 17:35:08,Webinar,United States,Desktop,/ai-agent-builder,94,Webinar,United States,False,True
+VIS00284,SES100284,2026-03-25 00:17:35,Paid Search,United Arab Emirates,Mobile,/pricing,50,Paid Search,United Arab Emirates,False,False
+VIS00285,SES100285,2026-02-26 21:52:53,Direct,United Arab Emirates,Mobile,/pricing,97,Direct,United Arab Emirates,False,True
+VIS00286,SES100286,2026-03-06 14:53:12,Paid Search,United States,Desktop,/ai-agent-builder,44,Paid Search,United States,False,False
+VIS00287,SES100287,2026-02-06 21:43:35,Direct,United Arab Emirates,Desktop,/pricing,65,Direct,United Arab Emirates,False,False
+VIS00288,SES100288,2026-03-14 01:28:11,Organic Search,Germany,Mobile,/ai-agent-builder,80,Organic Search,Germany,False,True
+VIS00289,SES100289,2026-02-19 16:51:50,Organic Search,United States,Desktop,/ai-agent-builder,75,Organic Search,United States,False,True
+VIS00290,SES100290,2026-03-16 17:16:24,Organic Search,United Kingdom,Desktop,/pricing,59,Organic Search,United Kingdom,False,False
+VIS00291,SES100291,2026-03-24 07:39:38,Organic Search,India,Desktop,/,27,Organic Search,India,False,False
+VIS00292,SES100292,2026-02-21 10:54:27,LinkedIn Ads,United States,Desktop,/ai-agent-builder,65,LinkedIn Ads,United States,False,False
+VIS00293,SES100293,2026-02-06 21:49:15,Webinar,United States,Desktop,/,21,Webinar,United States,False,False
+VIS00294,SES100294,2026-03-29 23:20:27,Referral,United States,Desktop,/demo,93,Referral,United States,False,True
+VIS00295,SES100295,2026-01-24 09:29:07,Paid Search,Germany,Desktop,/ai-agent-builder,76,Paid Search,Germany,False,True
+VIS00296,SES100296,2026-01-24 01:15:58,Webinar,United Kingdom,Desktop,/ai-agent-builder,62,Webinar,United Kingdom,False,False
+VIS00297,SES100297,2026-03-23 09:57:18,Webinar,United States,Mobile,/demo,94,Webinar,United States,False,True
+VIS00298,SES100298,2026-03-17 00:55:18,Referral,United States,Desktop,/demo,86,Referral,United States,False,True
+VIS00299,SES100299,2026-03-21 15:29:40,LinkedIn Ads,United States,Desktop,/docs,56,LinkedIn Ads,United States,False,False
+VIS00300,SES100300,2026-02-16 23:51:26,Direct,Canada,Desktop,/,38,Direct,Canada,False,False
+VIS00301,SES100301,2026-03-24 23:21:38,Organic Search,United States,Desktop,/case-studies,43,Organic Search,United States,False,False
+VIS00302,SES100302,2026-02-20 04:11:54,Organic Search,,Desktop,/demo,74,Organic Search,,False,False
+VIS00303,SES100303,2026-02-14 03:12:15,Direct,Canada,Tablet,/pricing,78,Direct,Canada,False,True
+VIS00304,SES100304,2026-02-06 15:23:36,Paid Search,United States,Tablet,/pricing,76,Paid Search,United States,False,True
+VIS00305,SES100305,2026-01-10 22:52:49,Paid Search,Canada,Mobile,/,29,Paid Search,Canada,False,False
+VIS00306,SES100306,2026-01-29 04:28:38,Webinar,Germany,Desktop,/,31,Webinar,Germany,False,False
+VIS00307,SES100307,2026-02-15 21:06:20,Webinar,United Kingdom,Desktop,/ai-agent-builder,89,Webinar,United Kingdom,False,True
+VIS00308,SES100308,2026-03-23 09:36:18,Organic Search,United States,Tablet,/pricing,59,Organic Search,United States,False,False
+VIS00309,SES100309,2026-03-17 16:36:47,Referral,United States,Desktop,/demo,89,Referral,United States,False,True
+VIS00310,SES100310,2026-03-19 09:55:08,Organic Search,United Arab Emirates,Desktop,/pricing,65,Organic Search,United Arab Emirates,False,False
+VIS00311,SES100311,2026-02-22 09:05:45,Webinar,United States,Desktop,/demo,78,Webinar,United States,False,True
+VIS00312,SES100312,2026-02-12 00:11:56,Organic Search,United States,Desktop,/,45,Organic Search,United States,False,False
+VIS00313,SES100313,2026-03-07 05:03:12,Referral,United States,Tablet,/pricing,79,Referral,United States,False,True
+VIS00314,SES100314,2026-02-19 14:09:33,Organic Search,India,Desktop,/demo,93,Organic Search,India,False,True
+VIS00315,SES100315,2026-01-05 13:26:33,Organic Search, ,Tablet,/case-studies,73,Organic Search,,False,False
+VIS00316,SES100316,2026-03-18 21:23:05,Paid Search,United States,Desktop,/,30,Paid Search,United States,False,False
+VIS00317,SES100317,2026-02-26 19:55:58,Referral,India,Desktop,/,39,Referral,India,False,False
+VIS00318,SES100318,2026-03-21 07:36:46,Organic Search,United Arab Emirates,Mobile,/demo,77,Organic Search,United Arab Emirates,False,True
+VIS00319,SES100319,2026-02-16 19:03:30,Referral,United Arab Emirates,Mobile,/docs,49,Referral,United Arab Emirates,False,False
+VIS00320,SES100320,2026-02-14 18:28:14,Organic Search,United States,Desktop,/ai-agent-builder,70,Organic Search,United States,False,False
+VIS00321,SES100321,2026-01-31 23:23:29,Webinar,Germany,Desktop,/case-studies,56,Webinar,Germany,False,False
+VIS00322,SES100322,2026-01-25 22:15:49,Direct,United States,Mobile,/demo,90,Direct,United States,False,True
+VIS00323,SES100323,2026-01-05 23:23:29,Paid Search,Canada,Desktop,/case-studies,43,Paid Search,Canada,False,False
+VIS00324,SES100324,2026-03-28 16:39:13,Organic Search,United States,Desktop,/pricing,97,Organic Search,United States,False,True
+VIS00325,SES100325,2026-01-19 11:18:56,Direct,United Kingdom,Desktop,/pricing,53,Direct,United Kingdom,False,False
+VIS00326,SES100326,2026-03-20 02:48:37,Direct,United States,Desktop,/demo,65,Direct,United States,False,False
+VIS00327,SES100327,2026-01-18 20:29:38,LinkedIn Ads,United Kingdom,Desktop,/docs,61,LinkedIn Ads,United Kingdom,False,False
+VIS00328,SES100328,2026-01-31 02:11:13,Linkedin Ads,United Kingdom,Mobile,/ai-agent-builder,83,LinkedIn Ads,United Kingdom,False,True
+VIS00329,SES100329,2026-02-13 17:53:15,Organic Search,United States,Mobile,/demo,90,Organic Search,United States,False,True
+VIS00330,SES100330,2026-01-27 23:45:37,Paid Search,United Arab Emirates,Mobile,/docs,53,Paid Search,United Arab Emirates,False,False
+VIS00331,SES100331,2026-02-09 18:32:18,Organic Search,United States,Mobile,/ai-agent-builder,71,Organic Search,United States,False,False
+VIS00332,SES100332,2026-01-15 04:42:00,Referral,Canada,Mobile,/docs,32,Referral,Canada,False,False
+VIS00333,SES100333,2026-01-24 05:54:32,LinkedIn Ads,India,Desktop,/,31,LinkedIn Ads,India,False,False
+VIS00334,SES100334,2026-03-01 01:58:23,Paid Search,United States,Desktop,/demo,72,Paid Search,United States,False,False
+VIS00335,SES100335,2026-01-08 19:09:21,Paid Search,United Arab Emirates,Desktop,/demo,95,Paid Search,United Arab Emirates,False,True
+VIS00336,SES100336,2026-01-25 13:38:14,Paid Search,Germany,Desktop,/ai-agent-builder,69,Paid Search,Germany,False,False
+VIS00337,SES100337,2026-03-31 00:42:29,Organic Search,United Arab Emirates,Desktop,/demo,70,Organic Search,United Arab Emirates,False,False
+VIS00338,SES100338,2026-03-01 17:46:37,Paid Search,United States,Mobile,/demo,77,Paid Search,United States,False,True
+VIS00339,SES100339,2026-03-25 03:13:45,LinkedIn Ads,United States,Desktop,/,35,LinkedIn Ads,United States,False,False
+VIS00340,SES100340,2026-03-21 00:37:57,Webinar,India,Mobile,/docs,37,Webinar,India,False,False
+VIS00341,SES100341,2026-01-07 15:19:08,Paid Search,United Kingdom,Desktop,/pricing,56,Paid Search,United Kingdom,False,False
+VIS00342,SES100342,2026-03-11 05:24:12,Paid Search,Germany,Mobile,/,33,Paid Search,Germany,False,False
+VIS00343,SES100343,2026-01-13 02:47:42,Webinar,Germany,Mobile,/demo,85,Webinar,Germany,False,True
+VIS00344,SES100344,2026-02-05 08:56:59, referral ,United Kingdom,Desktop,/demo,74,Referral,United Kingdom,False,False
+VIS00345,SES100345,2026-03-01 17:56:34,Webinar,Canada,Desktop,/demo,75,Webinar,Canada,False,True
+VIS00346,SES100346,2026-02-16 19:22:13,Paid Search,United Kingdom,Mobile,/ai-agent-builder,75,Paid Search,United Kingdom,False,True
+VIS00347,SES100347,2026-08-05 00:07:04,Webinar,United Arab Emirates,Desktop,/,9,Webinar,United Arab Emirates,True,False
+VIS00348,SES100348,2026-03-27 13:47:43,Referral,Canada,Desktop,/pricing,48,Referral,Canada,False,False
+VIS00349,SES100349,2026-01-13 20:40:06,Referral,United Kingdom,Mobile,/ai-agent-builder,61,Referral,United Kingdom,False,False
+VIS00350,SES100350,2026-01-16 04:33:06,Organic Search,United States,Desktop,/,27,Organic Search,United States,False,False
+VIS00351,SES100351,2026-02-20 17:07:10,Direct,Canada,Mobile,/pricing,72,Direct,Canada,False,False
+VIS00352,SES100352,2026-02-23 19:33:12,Paid Search,United States,Mobile,/demo,100,Paid Search,United States,False,True
+VIS00353,SES100353,2026-03-04 13:36:32,Referral,United States,Tablet,/,42,Referral,United States,False,False
+VIS00354,SES100354,2026-03-12 07:11:45,Organic Search,Germany,Desktop,/ai-agent-builder,69,Organic Search,Germany,False,False
+VIS00355,SES100355,2026-03-26 04:45:21,Direct,United States,Desktop,/,29,Direct,United States,False,False
+VIS00356,SES100356,2026-03-05 13:14:34,Referral,United States,Desktop,/demo,67,Referral,United States,False,False
+VIS00357,SES100357,2026-03-28 15:30:46,Referral,United Arab Emirates,Desktop,/,29,Referral,United Arab Emirates,False,False
+VIS00358,SES100358,2026-03-20 11:03:33,Direct,Canada,Desktop,/demo,77,Direct,Canada,False,True
+VIS00359,SES100359,2026-01-16 16:21:14,Linkedin Ads,United Kingdom,Desktop,/ai-agent-builder,76,LinkedIn Ads,United Kingdom,False,True
+VIS00360,SES100360,2026-01-31 16:22:12,Organic Search,Canada,Desktop,/demo,70,Organic Search,Canada,False,False
+VIS00361,SES100361,2026-02-09 01:04:37,Direct,United States,Desktop,/pricing,75,Direct,United States,False,True
+VIS00362,SES100362,2026-02-15 14:57:35,Referral,United States,Desktop,/pricing,89,Referral,United States,False,True
+VIS00363,SES100363,2026-02-07 15:08:02,Organic Search,Canada,Desktop,/,28,Organic Search,Canada,False,False
+VIS00364,SES100364,2026-03-21 07:32:26,Direct,United States,Desktop,/case-studies,60,Direct,United States,False,False
+VIS00365,SES100365,2026-02-18 17:02:34,Paid Search,Germany,Desktop,/ai-agent-builder,81,Paid Search,Germany,False,True
+VIS00366,SES100366,2026-01-10 01:49:46,Direct,Atlantis,Desktop,/demo,76,Direct,,False,True
+VIS00367,SES100367,2026-02-04 14:18:18,Direct,United States,Desktop,/pricing,71,Direct,United States,False,False
+VIS00368,SES100368,2026-03-07 15:05:11,Referral,United Kingdom,Desktop,/case-studies,55,Referral,United Kingdom,False,False
+VIS00369,SES100369,2026-03-28 00:16:15,Direct,United States,Desktop,/demo,83,Direct,United States,False,True
+VIS00370,SES100370,2026-01-06 07:12:21,Paid Search,United Arab Emirates,Desktop,/,19,Paid Search,United Arab Emirates,False,False
+VIS00371,SES100371,2026-02-19 07:00:01,Referral,United Kingdom,Desktop,/,30,Referral,United Kingdom,False,False
+VIS00372,SES100372,2026-03-01 15:50:01,Webinar,United States,Tablet,/demo,88,Webinar,United States,False,True
+VIS00373,SES100373,2026-02-03 06:07:33,Paid Search,United Kingdom,Desktop,/ai-agent-builder,92,Paid Search,United Kingdom,False,True
+VIS00374,SES100374,2026-02-09 07:17:58,Organic Search,United Kingdom,Desktop,/demo,95,Organic Search,United Kingdom,False,True
+VIS00375,SES100375,2026-02-16 07:54:13,Organic Search,United Kingdom,Desktop,/pricing,98,Organic Search,United Kingdom,False,True
+VIS00376,SES100376,2026-03-01 20:33:08,Direct,United States,Desktop,/,19,Direct,United States,False,False
+VIS00377,SES100377,2026-02-27 23:28:43,Referral,United States,Mobile,/case-studies,67,Referral,United States,False,False
+VIS00378,SES100378,2026-01-30 10:33:45,LinkedIn Ads,United Kingdom,Desktop,/ai-agent-builder,74,LinkedIn Ads,United Kingdom,False,False
+VIS00379,SES100379,2026-02-10 18:36:33,Paid Search,United Arab Emirates,Mobile,/,60,Paid Search,United Arab Emirates,False,False
+VIS00380,SES100380,2026-01-03 22:05:32,Webinar,United Arab Emirates,Desktop,/ai-agent-builder,60,Webinar,United Arab Emirates,False,False
+VIS00381,SES100381,2026-02-26 11:56:34,Referral,United Arab Emirates,Mobile,/docs,33,Referral,United Arab Emirates,False,False
+VIS00382,SES100382,2026-03-03 09:44:06,Referral,India,Mobile,/,21,Referral,India,False,False
+VIS00383,SES100383,2026-01-24 20:21:32,Paid Search,United States,Tablet,/case-studies,25,Paid Search,United States,False,False
+VIS00384,SES100384,2026-01-31 18:57:23,Organic Search,United States,Desktop,/,22,Organic Search,United States,False,False
+VIS00385,SES100385,2026-08-12 17:12:52,Organic Search,Germany,Mobile,/demo,71,Organic Search,Germany,True,False
+VIS00386,SES100386,2026-01-14 17:45:19,Webinar,United Kingdom,Desktop,/,32,Webinar,United Kingdom,False,False
+VIS00387,SES100387,2026-02-06 22:03:55,Direct,United States,Desktop,/demo,86,Direct,United States,False,True
+VIS00388,SES100388,2026-02-04 17:32:54,Direct,Atlantis,Mobile,/pricing,94,Direct,,False,True
+VIS00389,SES100389,2026-01-27 00:00:30,Referral,United Arab Emirates,Desktop,/case-studies,68,Referral,United Arab Emirates,False,False
+VIS00390,SES100390,2026-01-23 03:58:41,Organic Search,Germany,Tablet,/demo,73,Organic Search,Germany,False,False
+VIS00391,SES100391,2026-03-09 08:22:32,Webinar,India,Desktop,/ai-agent-builder,59,Webinar,India,False,False
+VIS00392,SES100392,2026-03-19 13:25:43,Paid Search,India,Desktop,/docs,51,Paid Search,India,False,False
+VIS00393,SES100393,2026-03-29 07:16:23,Referral,Germany,Mobile,/demo,63,Referral,Germany,False,False
+VIS00394,SES100394,2026-01-29 12:48:13,Direct,United States,Tablet,/case-studies,80,Direct,United States,False,True
+VIS00395,SES100395,2026-03-06 00:31:32,Organic Search,United States,Desktop,/docs,61,Organic Search,United States,False,False
+VIS00396,SES100396,2026-02-24 21:35:48,organic search,India,Desktop,/demo,75,Organic Search,India,False,True
+VIS00397,SES100397,2026-01-24 20:58:05,Referral,United States,Mobile,/demo,58,Referral,United States,False,False
+VIS00398,SES100398,2026-01-11 01:28:41,Organic Search,United States,Mobile,/pricing,86,Organic Search,United States,False,True
+VIS00399,SES100399,2026-01-01 20:04:25,Organic Search,Germany,Tablet,/ai-agent-builder,70,Organic Search,Germany,False,False
+VIS00400,SES100400,2026-03-27 20:03:26,Organic Search,Canada,Desktop,/ai-agent-builder,89,Organic Search,Canada,False,True
+VIS00401,SES100401,2026-02-01 12:22:29,Organic Search,United States,Desktop,/docs,22,Organic Search,United States,False,False
+VIS00402,SES100402,2026-01-23 21:06:44,Webinar,United Kingdom,Mobile,/ai-agent-builder,63,Webinar,United Kingdom,False,False
+VIS00403,SES100403,2026-01-18 07:55:49,Direct,United States,Mobile,/case-studies,55,Direct,United States,False,False
+VIS00404,SES100404,2026-03-23 12:29:40,Direct,United States,Desktop,/,30,Direct,United States,False,False
+VIS00405,SES100405,2026-01-29 10:30:24,Direct,Canada,Desktop,/docs,38,Direct,Canada,False,False
+VIS00406,SES100406,2026-02-02 20:42:16,Referral,United States,Tablet,/,38,Referral,United States,False,False
+VIS00407,SES100407,2026-01-14 08:42:30,LinkedIn Ads,Canada,Desktop,/demo,67,LinkedIn Ads,Canada,False,False
+VIS00408,SES100408,2026-01-17 02:38:20,Organic Search,India,Mobile,/,28,Organic Search,India,False,False
+VIS00409,SES100409,2026-02-03 01:31:41,Webinar,India,Desktop,/,31,Webinar,India,False,False
+VIS00410,SES100410,2026-03-25 10:57:57,Webinar,United Arab Emirates,Desktop,/,37,Webinar,United Arab Emirates,False,False
+VIS00411,SES100411,2026-02-09 06:00:32,Paid Search,United Arab Emirates,Desktop,/pricing,77,Paid Search,United Arab Emirates,False,True
+VIS00412,SES100412,2026-01-25 09:59:29,Organic Search,United States,Desktop,/pricing,52,Organic Search,United States,False,False
+VIS00413,SES100413,2026-02-02 08:04:57,LinkedIn Ads,United States,Mobile,/pricing,46,LinkedIn Ads,United States,False,False
+VIS00414,SES100414,2026-03-09 14:16:04,Organic Search,United States,Mobile,/ai-agent-builder,89,Organic Search,United States,False,True
+VIS00415,SES100415,2026-03-08 22:40:02,LinkedIn Ads,United Kingdom,Mobile,/,34,LinkedIn Ads,United Kingdom,False,False
+VIS00416,SES100416,2026-01-12 17:35:54,Webinar,United Arab Emirates,Tablet,/pricing,57,Webinar,United Arab Emirates,False,False
+VIS00417,SES100417,2026-01-14 07:14:16,Paid Search,United Kingdom,Desktop,/pricing,89,Paid Search,United Kingdom,False,True
+VIS00418,SES100418,2026-03-10 11:38:25,Direct,United Kingdom,Desktop,/pricing,69,Direct,United Kingdom,False,False
+VIS00419,SES100419,2026-01-22 12:56:09,LinkedIn Ads,India,Mobile,/ai-agent-builder,88,LinkedIn Ads,India,False,True
+VIS00420,SES100420,2026-02-21 08:31:09,Referral,United Kingdom,Mobile,/ai-agent-builder,72,Referral,United Kingdom,False,False
+VIS00421,SES100421,2026-01-07 07:54:24,Organic Search,Canada,Mobile,/demo,100,Organic Search,Canada,False,True
+VIS00422,SES100422,2026-01-17 07:23:57,Organic Search,United States,Desktop,/demo,100,Organic Search,United States,False,True
+VIS00423,SES100423,2026-02-26 22:49:57,Organic Search,United Kingdom,Mobile,/pricing,64,Organic Search,United Kingdom,False,False
+VIS00424,SES100424,2026-01-14 03:27:09,organic search,United Kingdom,Desktop,/,43,Organic Search,United Kingdom,False,False
+VIS00425,SES100425,2026-03-20 16:14:56,Organic Search,United States,Desktop,/demo,91,Organic Search,United States,False,True
+VIS00426,SES100426,2026-01-22 11:44:48,Paid Search,United Arab Emirates,Desktop,/,49,Paid Search,United Arab Emirates,False,False
+VIS00427,SES100427,2026-01-07 04:24:20,Paid Search,Germany,Desktop,/,16,Paid Search,Germany,False,False
+VIS00428,SES100428,2026-02-10 00:43:44,Direct,United States,Desktop,/,39,Direct,United States,False,False
+VIS00429,SES100429,2026-02-11 03:30:51,Referral,United States,Mobile,/ai-agent-builder,86,Referral,United States,False,True
+VIS00430,SES100430,2026-02-06 23:37:48,paid search,United States,Mobile,/case-studies,30,Paid Search,United States,False,False
+VIS00431,SES100431,2026-03-05 18:50:41,Referral,Canada,Desktop,/demo,65,Referral,Canada,False,False
+VIS00432,SES100432,2026-01-13 16:44:24,Direct,India,Desktop,/pricing,39,Direct,India,False,False
+VIS00433,SES100433,2026-01-30 07:14:10,Organic Search,United Kingdom,Mobile,/,26,Organic Search,United Kingdom,False,False
+VIS00434,SES100434,2026-01-23 15:09:21,Paid Search,United States,Desktop,/pricing,78,Paid Search,United States,False,True
+VIS00435,SES100435,2026-03-12 17:25:41,Paid Search,India,Desktop,/docs,66,Paid Search,India,False,False
+VIS00436,SES100436,2026-03-28 03:18:07,Referral,Canada,Desktop,/demo,83,Referral,Canada,False,True
+VIS00437,SES100437,2026-02-13 16:16:59,Organic Search,United Arab Emirates,Mobile,/demo,100,Organic Search,United Arab Emirates,False,True
+VIS00438,SES100438,2026-02-09 09:20:46,Organic Search,United Kingdom,Desktop,/ai-agent-builder,52,Organic Search,United Kingdom,False,False
+VIS00439,SES100439,2026-01-14 22:32:22,Webinar,United Kingdom,Desktop,/ai-agent-builder,48,Webinar,United Kingdom,False,False
+VIS00440,SES100440,2026-02-01 07:05:58,Webinar,United Arab Emirates,Mobile,/ai-agent-builder,71,Webinar,United Arab Emirates,False,False
+VIS00441,SES100441,2026-03-27 09:49:47,Webinar,United States,Mobile,/pricing,73,Webinar,United States,False,False
+VIS00442,SES100442,2026-01-07 06:02:29,Organic Search,United Kingdom,Desktop,/pricing,67,Organic Search,United Kingdom,False,False
+VIS00443,SES100443,2026-03-08 05:36:08,Webinar,United Kingdom,Desktop,/,1,Webinar,United Kingdom,False,False
+VIS00444,SES100444,2026-03-07 12:20:29,Direct,United States,Desktop,/docs,43,Direct,United States,False,False
+VIS00445,SES100445,2026-01-30 10:47:27,Referral,United States,Mobile,/pricing,49,Referral,United States,False,False
+VIS00446,SES100446,2026-01-30 12:45:59,LinkedIn Ads,Canada,Desktop,/case-studies,64,LinkedIn Ads,Canada,False,False
+VIS00447,SES100447,2026-02-10 09:36:29,LinkedIn Ads,Germany,Desktop,/,35,LinkedIn Ads,Germany,False,False
+VIS00448,SES100448,2026-01-21 01:48:32,Organic Search,United States,Desktop,/pricing,54,Organic Search,United States,False,False
+VIS00449,SES100449,2026-02-22 08:07:16,organic search,India,Desktop,/pricing,60,Organic Search,India,False,False
+VIS00450,SES100450,2026-02-28 20:54:36,Paid Search,United States,Desktop,/ai-agent-builder,57,Paid Search,United States,False,False
+VIS00451,SES100451,2026-03-07 12:35:35,Webinar,United Kingdom,Desktop,/demo,81,Webinar,United Kingdom,False,True
+VIS00452,SES100452,2026-03-30 14:06:35,Direct,United States,Tablet,/pricing,81,Direct,United States,False,True
+VIS00453,SES100453,2026-03-15 13:43:04,Direct,United Kingdom,Desktop,/,16,Direct,United Kingdom,False,False
+VIS00454,SES100454,2026-03-31 04:23:57,Referral,United States,Desktop,/pricing,75,Referral,United States,False,True
+VIS00455,SES100455,2026-03-05 07:37:49,Paid Search,United States,Desktop,/demo,74,Paid Search,United States,False,False
+VIS00456,SES100456,2026-01-10 21:46:25,LinkedIn Ads,Canada,Mobile,/demo,70,LinkedIn Ads,Canada,False,False
+VIS00457,SES100457,2026-01-21 01:19:16,Webinar,United States,Desktop,/pricing,66,Webinar,United States,False,False
+VIS00458,SES100458,2026-01-15 12:01:28,Linkedin Ads,United States,Desktop,/pricing,53,LinkedIn Ads,United States,False,False
+VIS00459,SES100459,2026-01-29 23:50:52,Referral,United States,Desktop,/ai-agent-builder,64,Referral,United States,False,False
+VIS00460,SES100460,2026-02-18 19:27:24,Paid Search,United Kingdom,Tablet,/case-studies,38,Paid Search,United Kingdom,False,False
+VIS00461,SES100461,2026-02-17 18:34:10,Paid Search,Germany,Mobile,/ai-agent-builder,99,Paid Search,Germany,False,True
+VIS00462,SES100462,2026-03-19 12:25:37,LinkedIn Ads,United States,Desktop,/,30,LinkedIn Ads,United States,False,False
+VIS00463,SES100463,2026-03-28 16:22:10,LinkedIn Ads,United Kingdom,Mobile,/pricing,58,LinkedIn Ads,United Kingdom,False,False
+VIS00464,SES100464,2026-03-24 12:56:52,Organic Search,United States,Mobile,/,32,Organic Search,United States,False,False
+VIS00465,SES100465,2026-01-14 16:22:42,Organic Search,Canada,Desktop,/,28,Organic Search,Canada,False,False
+VIS00466,SES100466,2026-02-19 10:26:35,Webinar,United Kingdom,Desktop,/,26,Webinar,United Kingdom,False,False
+VIS00467,SES100467,2026-03-30 22:51:54,Referral,United Kingdom,Desktop,/docs,53,Referral,United Kingdom,False,False
+VIS00468,SES100468,2026-01-02 11:36:53,Organic Search,United States,Mobile,/demo,92,Organic Search,United States,False,True
+VIS00469,SES100469,2026-02-19 02:14:53,LinkedIn Ads,Canada,Mobile,/pricing,60,LinkedIn Ads,Canada,False,False
+VIS00470,SES100470,2026-01-11 17:21:58,Webinar,Germany,Desktop,/case-studies,46,Webinar,Germany,False,False
+VIS00471,SES100471,2026-01-25 20:10:37,Organic Search,Canada,Desktop,/demo,78,Organic Search,Canada,False,True
+VIS00472,SES100472,2026-02-09 18:06:44,Paid Search,United Kingdom,Desktop,/pricing,35,Paid Search,United Kingdom,False,False
+VIS00473,SES100473,2026-03-22 17:31:28,Referral,Canada,Mobile,/pricing,46,Referral,Canada,False,False
+VIS00474,SES100474,2026-01-10 09:52:19,Direct,United States,Desktop,/ai-agent-builder,91,Direct,United States,False,True
+VIS00475,SES100475,2026-03-10 13:44:52,LinkedIn Ads,United States,Desktop,/demo,100,LinkedIn Ads,United States,False,True
+VIS00476,SES100476,2026-02-25 06:32:29,LinkedIn Ads,Germany,Tablet,/ai-agent-builder,68,LinkedIn Ads,Germany,False,False
+VIS00477,SES100477,2026-01-23 15:23:41,Direct,United States,Mobile,/case-studies,63,Direct,United States,False,False
+VIS00478,SES100478,2026-01-05 20:29:50,Direct,Germany,Mobile,/demo,86,Direct,Germany,False,True
+VIS00479,SES100479,2026-03-06 05:30:20,Paid Search,United States,Mobile,/demo,100,Paid Search,United States,False,True
+VIS00480,SES100480,2026-02-27 07:53:35,Paid Search,United States,Mobile,/docs,60,Paid Search,United States,False,False
+VIS00481,SES100481,2026-01-30 09:21:56,Webinar,United States,Desktop,/docs,43,Webinar,United States,False,False
+VIS00482,SES100482,2026-03-29 09:03:23,Webinar,United Kingdom,Desktop,/pricing,54,Webinar,United Kingdom,False,False
+VIS00483,SES100483,2026-03-09 06:12:35,Webinar,India,Desktop,/ai-agent-builder,49,Webinar,India,False,False
+VIS00484,SES100484,2026-02-12 18:29:22,Direct,United States,Desktop,/,32,Direct,United States,False,False
+VIS00485,SES100485,2026-02-28 03:52:07,Referral,United States,Mobile,/demo,71,Referral,United States,False,False
+VIS00486,SES100486,2026-02-14 01:51:28,Organic Search,United Kingdom,Desktop,/pricing,48,Organic Search,United Kingdom,False,False
+VIS00487,SES100487,2026-03-08 07:48:13,Direct,United Arab Emirates,Desktop,/demo,72,Direct,United Arab Emirates,False,False
+VIS00488,SES100488,2026-01-25 06:16:10,Webinar,India,Desktop,/pricing,52,Webinar,India,False,False
+VIS00489,SES100489,2026-03-03 21:05:46,Organic Search,United States,Desktop,/ai-agent-builder,95,Organic Search,United States,False,True
+VIS00490,SES100490,2026-01-31 06:18:54,Paid Search,United Kingdom,Mobile,/,42,Paid Search,United Kingdom,False,False
+VIS00491,SES100491,2026-02-12 04:15:18,Organic Search,United Kingdom,Desktop,/,29,Organic Search,United Kingdom,False,False
+VIS00492,SES100492,2026-02-04 16:40:48,Paid Search,United Kingdom,Desktop,/,50,Paid Search,United Kingdom,False,False
+VIS00493,SES100493,2026-01-02 12:45:20,Webinar,United States,Desktop,/case-studies,56,Webinar,United States,False,False
+VIS00494,SES100494,2026-03-30 05:17:11,Organic Search,Germany,Desktop,/case-studies,42,Organic Search,Germany,False,False
+VIS00495,SES100495,2026-01-17 18:58:03,LinkedIn Ads,United States,Desktop,/ai-agent-builder,93,LinkedIn Ads,United States,False,True
+VIS00496,SES100496,2026-02-12 12:52:08,LinkedIn Ads,United States,Desktop,/,37,LinkedIn Ads,United States,False,False
+VIS00497,SES100497,2026-01-25 06:35:47,Webinar,India,Desktop,/pricing,53,Webinar,India,False,False
+VIS00498,SES100498,2026-01-14 11:42:48,Referral,United States,Tablet,/demo,79,Referral,United States,False,True
+VIS00499,SES100499,2026-03-20 09:38:02,Paid Search,Canada,Desktop,/demo,69,Paid Search,Canada,False,False
+VIS00500,SES100500,2026-03-05 13:01:32,LinkedIn Ads,Germany,Desktop,/case-studies,35,LinkedIn Ads,Germany,False,False
+VIS00501,SES100501,2026-01-20 20:01:04,Paid Search,United Kingdom,Desktop,/docs,57,Paid Search,United Kingdom,False,False
+VIS00502,SES100502,2026-03-13 16:22:52,Paid Search,India,Desktop,/pricing,94,Paid Search,India,False,True
+VIS00503,SES100503,2026-02-06 20:16:20,Referral,United States,Mobile,/pricing,48,Referral,United States,False,False
+VIS00504,SES100504,2026-01-20 17:34:04,Paid Search,United Arab Emirates,Desktop,/docs,52,Paid Search,United Arab Emirates,False,False
+VIS00505,SES100505,2026-03-12 22:31:47,Referral,United Kingdom,Mobile,/demo,72,Referral,United Kingdom,False,False
+VIS00506,SES100506,2026-03-09 14:25:23,LinkedIn Ads,United States,Mobile,/pricing,61,LinkedIn Ads,United States,False,False
+VIS00507,SES100507,2026-01-14 20:18:39,Webinar,United Arab Emirates,Desktop,/ai-agent-builder,63,Webinar,United Arab Emirates,False,False
+VIS00508,SES100508,2026-03-18 22:40:55,Referral,United States,Desktop,/ai-agent-builder,59,Referral,United States,False,False
+VIS00509,SES100509,2026-02-22 05:09:58,Referral,United Kingdom,Mobile,/demo,82,Referral,United Kingdom,False,True
+VIS00510,SES100510,2026-03-19 02:30:47,Referral,Germany,Mobile,/demo,70,Referral,Germany,False,False
+VIS00511,SES100511,2026-03-31 02:42:33,Webinar,United States,Mobile,/demo,85,Webinar,United States,False,True
+VIS00512,SES100512,2026-03-05 03:37:08,Referral,United Arab Emirates,Desktop,/pricing,67,Referral,United Arab Emirates,False,False
+VIS00513,SES100513,2026-03-15 09:52:40,Referral,United States,Mobile,/ai-agent-builder,68,Referral,United States,False,False
+VIS00514,SES100514,2026-01-22 21:18:00,Organic Search,United Kingdom,Desktop,/,17,Organic Search,United Kingdom,False,False
+VIS00515,SES100515,2026-02-13 14:44:21,Referral,United States,Desktop,/demo,73,Referral,United States,False,False
+VIS00516,SES100516,2026-01-15 23:15:40,Referral,United States,Desktop,/ai-agent-builder,82,Referral,United States,False,True
+VIS00517,SES100517,2026-01-09 16:03:22,Organic Search,United States,Tablet,/pricing,75,Organic Search,United States,False,True
+VIS00518,SES100518,2026-02-14 13:00:06,Organic Search,India,Desktop,/pricing,54,Organic Search,India,False,False
+VIS00519,SES100519,2026-03-12 10:22:04,Paid Search,India,Desktop,/,31,Paid Search,India,False,False
+VIS00520,SES100520,2026-01-12 12:10:05,Paid Search,United States,Desktop,/case-studies,65,Paid Search,United States,False,False
+VIS00521,SES100521,2026-03-14 05:27:56,Organic Search,United States,Desktop,/case-studies,31,Organic Search,United States,False,False
+VIS00522,SES100522,2026-02-15 04:39:51,Organic Search,United States,Desktop,/demo,89,Organic Search,United States,False,True
+VIS00523,SES100523,2026-02-12 06:56:46,Organic Search,United States,Mobile,/ai-agent-builder,62,Organic Search,United States,False,False
+VIS00524,SES100524,2026-02-12 00:55:50,Direct,United States,Mobile,/demo,89,Direct,United States,False,True
+VIS00525,SES100525,2026-03-20 20:28:37,Organic Search,India,Desktop,/ai-agent-builder,61,Organic Search,India,False,False
+VIS00526,SES100526,2026-02-05 20:21:34,Webinar,United States,Desktop,/demo,56,Webinar,United States,False,False
+VIS00527,SES100527,2026-02-21 13:39:54,Paid Search,Germany,Desktop,/case-studies,32,Paid Search,Germany,False,False
+VIS00528,SES100528,2026-01-12 10:10:48,Paid Search,United States,Mobile,/pricing,68,Paid Search,United States,False,False
+VIS00529,SES100529,2026-03-10 21:04:19,Referral,Canada,Mobile,/case-studies,58,Referral,Canada,False,False
+VIS00530,SES100530,2026-01-31 17:46:32,Referral,United States,Desktop,/ai-agent-builder,59,Referral,United States,False,False
+VIS00531,SES100531,2026-02-19 22:18:29,Organic Search,United States,Desktop,/ai-agent-builder,80,Organic Search,United States,False,True
+VIS00532,SES100532,2026-02-17 14:01:25,Referral,United Arab Emirates,Mobile,/demo,58,Referral,United Arab Emirates,False,False
+VIS00533,SES100533,2026-02-24 05:02:24,Referral,United States,Desktop,/docs,44,Referral,United States,False,False
+VIS00534,SES100534,2026-03-02 11:19:47,Organic Search,United States,Desktop,/case-studies,38,Organic Search,United States,False,False
+VIS00535,SES100535,2026-03-21 11:35:26,Organic Search,United States,Desktop,/,20,Organic Search,United States,False,False
+VIS00536,SES100536,2026-02-18 01:48:15,Referral,United States,Mobile,/pricing,68,Referral,United States,False,False
+VIS00537,SES100537,2026-01-04 07:54:38,LinkedIn Ads,India,Desktop,/,17,LinkedIn Ads,India,False,False
+VIS00538,SES100538,2026-01-29 08:39:02,Organic Search,United States,Desktop,/pricing,62,Organic Search,United States,False,False
+VIS00539,SES100539,2026-02-23 16:57:17,Webinar,United Kingdom,Desktop,/ai-agent-builder,86,Webinar,United Kingdom,False,True
+VIS00540,SES100540,2026-02-05 22:50:59,Paid Search,United Kingdom,Mobile,/demo,73,Paid Search,United Kingdom,False,False
+VIS00541,SES100541,2026-01-22 13:14:22,Webinar,Germany,Desktop,/demo,93,Webinar,Germany,False,True
+VIS00542,SES100542,2026-01-30 05:42:43,Webinar,Canada,Desktop,/ai-agent-builder,56,Webinar,Canada,False,False
+VIS00543,SES100543,2026-01-09 18:41:06,Paid Search,United Kingdom,Tablet,/case-studies,62,Paid Search,United Kingdom,False,False
+VIS00544,SES100544,2026-03-21 01:04:27,Webinar,India,Mobile,/pricing,88,Webinar,India,False,True
+VIS00545,SES100545,2026-02-11 21:42:05,Direct,United States,Desktop,/demo,47,Direct,United States,False,False
+VIS00546,SES100546,2026-01-07 02:18:49,Organic Search,United Arab Emirates,Desktop,/pricing,56,Organic Search,United Arab Emirates,False,False
+VIS00547,SES100547,2026-03-10 16:33:51,Referral,United States,Desktop,/,38,Referral,United States,False,False
+VIS00548,SES100548,2026-03-29 17:30:49,Direct,United Arab Emirates,Desktop,/demo,79,Direct,United Arab Emirates,False,True
+VIS00549,SES100549,2026-03-31 12:53:10,Direct,United States,Desktop,/ai-agent-builder,77,Direct,United States,False,True
+VIS00550,SES100550,2026-01-14 05:11:31,Referral,United States,Mobile,/ai-agent-builder,63,Referral,United States,False,False
+VIS00551,SES100551,2026-03-07 23:44:26,Webinar,United States,Desktop,/ai-agent-builder,73,Webinar,United States,False,False
+VIS00552,SES100552,2026-02-06 18:12:53,Referral,United Kingdom,Mobile,/demo,79,Referral,United Kingdom,False,True
+VIS00553,SES100553,2026-02-20 09:27:59,Direct,India,Mobile,/,46,Direct,India,False,False
+VIS00554,SES100554,2026-02-17 17:13:33,Direct,United States,Desktop,/demo,85,Direct,United States,False,True
+VIS00555,SES100555,2026-03-13 07:11:41,Webinar,Germany,Mobile,/ai-agent-builder,76,Webinar,Germany,False,True
+VIS00556,SES100556,2026-03-19 14:03:50,Referral,United Kingdom,Desktop,/case-studies,49,Referral,United Kingdom,False,False
+VIS00557,SES100557,2026-01-27 09:44:10,Paid Search,United States,Desktop,/pricing,61,Paid Search,United States,False,False
+VIS00558,SES100558,2026-03-25 02:17:18,LinkedIn Ads,United Kingdom,Desktop,/,23,LinkedIn Ads,United Kingdom,False,False
+VIS00559,SES100559,2026-01-11 00:01:33,Referral,United Arab Emirates,Mobile,/,35,Referral,United Arab Emirates,False,False
+VIS00560,SES100560,2026-01-16 16:07:41,Organic Search,United Kingdom,Desktop,/docs,39,Organic Search,United Kingdom,False,False
+VIS00561,SES100561,2026-08-11 11:15:50,Direct,Germany,Mobile,/pricing,72,Direct,Germany,True,False
+VIS00562,SES100562,2026-03-27 10:36:52,Paid Search,United States,Mobile,/case-studies,84,Paid Search,United States,False,True
+VIS00563,SES100563,2026-03-30 02:00:26,Paid Search,United Arab Emirates,Desktop,/pricing,80,Paid Search,United Arab Emirates,False,True
+VIS00564,SES100564,2026-03-15 15:49:06,Referral,United States,Mobile,/ai-agent-builder,67,Referral,United States,False,False
+VIS00565,SES100565,2026-02-16 15:02:24,Webinar,United States,Desktop,/,46,Webinar,United States,False,False
+VIS00566,SES100566,2026-01-02 02:47:13,LinkedIn Ads,India,Mobile,/demo,76,LinkedIn Ads,India,False,True
+VIS00567,SES100567,2026-01-14 03:59:25,Direct,United Kingdom,Desktop,/demo,53,Direct,United Kingdom,False,False
+VIS00568,SES100568,2026-01-11 08:28:37,Organic Search,United States,Mobile,/case-studies,40,Organic Search,United States,False,False
+VIS00569,SES100569,2026-03-15 10:59:05,Organic Search,Canada,Mobile,/ai-agent-builder,45,Organic Search,Canada,False,False
+VIS00570,SES100570,2026-02-25 00:33:49,Referral,United States,Mobile,/,25,Referral,United States,False,False
+VIS00571,SES100571,2026-03-03 07:31:57,LinkedIn Ads,India,Mobile,/ai-agent-builder,72,LinkedIn Ads,India,False,False
+VIS00572,SES100572,2026-01-22 10:13:00,Referral,United States,Desktop,/demo,100,Referral,United States,False,True
+VIS00573,SES100573,2026-02-07 14:51:33,Webinar,United States,Desktop,/demo,86,Webinar,United States,False,True
+VIS00574,SES100574,2026-03-04 22:04:29,Webinar,United States,Desktop,/pricing,64,Webinar,United States,False,False
+VIS00575,SES100575,2026-03-17 23:07:51,Referral,Germany,Desktop,/demo,93,Referral,Germany,False,True
+VIS00576,SES100576,2026-01-21 06:43:23,Direct,United Kingdom,Desktop,/case-studies,24,Direct,United Kingdom,False,False
+VIS00577,SES100577,2026-01-06 15:09:19,Webinar,India,Mobile,/pricing,71,Webinar,India,False,False
+VIS00578,SES100578,2026-01-24 17:45:40,Organic Search,United Kingdom,Desktop,/pricing,78,Organic Search,United Kingdom,False,True
+VIS00579,SES100579,2026-02-05 09:25:11,LinkedIn Ads,Germany,Desktop,/docs,24,LinkedIn Ads,Germany,False,False
+VIS00580,SES100580,2026-02-05 19:28:21,Direct,United Kingdom,Desktop,/demo,98,Direct,United Kingdom,False,True
+VIS00581,SES100581,2026-01-08 10:04:59,LinkedIn Ads,United States,Desktop,/docs,49,LinkedIn Ads,United States,False,False
+VIS00582,SES100582,2026-01-07 04:54:09,Paid Search,Germany,Desktop,/,24,Paid Search,Germany,False,False
+VIS00583,SES100583,2026-03-16 19:29:45,Paid Search,United States,Mobile,/ai-agent-builder,80,Paid Search,United States,False,True
+VIS00584,SES100584,2026-03-02 03:29:37,Organic Search,United States,Desktop,/demo,100,Organic Search,United States,False,True
+VIS00585,SES100585,2026-03-20 18:54:59,Organic Search,United States,Desktop,/docs,47,Organic Search,United States,False,False
+VIS00586,SES100586,2026-03-05 10:14:09,Referral,India,Desktop,/ai-agent-builder,75,Referral,India,False,True
+VIS00587,SES100587,2026-03-24 12:24:49,Referral,,Desktop,/ai-agent-builder,65,Referral,,False,False
+VIS00588,SES100588,2026-03-01 18:45:17,Direct,United Arab Emirates,Desktop,/,18,Direct,United Arab Emirates,False,False
+VIS00589,SES100589,2026-01-12 22:19:20,Webinar,United States,Desktop,/ai-agent-builder,83,Webinar,United States,False,True
+VIS00590,SES100590,2026-02-03 23:52:53,Organic Search,United Kingdom,Mobile,/demo,70,Organic Search,United Kingdom,False,False
+VIS00591,SES100591,2026-01-13 15:46:11,Webinar,India,Mobile,/,31,Webinar,India,False,False
+VIS00592,SES100592,2026-03-29 16:54:46,Webinar,United States,Mobile,/,23,Webinar,United States,False,False
+VIS00593,SES100593,2026-03-11 11:50:00,Paid Search,Germany,Mobile,/,36,Paid Search,Germany,False,False
+VIS00594,SES100594,2026-01-06 17:10:56,LinkedIn Ads,United Kingdom,Desktop,/demo,86,LinkedIn Ads,United Kingdom,False,True
+VIS00595,SES100595,2026-01-11 07:47:08,Paid Search,Canada,Mobile,/pricing,82,Paid Search,Canada,False,True
+VIS00596,SES100596,2026-01-01 13:59:06,Organic Search,United States,Mobile,/ai-agent-builder,64,Organic Search,United States,False,False
+VIS00597,SES100597,2026-02-07 12:24:24,Organic Search,Germany,Desktop,/demo,78,Organic Search,Germany,False,True
+VIS00598,SES100598,2026-03-20 07:23:40,Direct,Germany,Mobile,/,16,Direct,Germany,False,False
+VIS00599,SES100599,2026-02-10 17:56:53,Paid Search,Germany,Desktop,/pricing,61,Paid Search,Germany,False,False
+VIS00600,SES100600,2026-01-12 22:13:27,Webinar,United Kingdom,Mobile,/demo,87,Webinar,United Kingdom,False,True
+VIS00601,SES100601,2026-01-05 19:01:16,Organic Search,Germany,Desktop,/case-studies,65,Organic Search,Germany,False,False
+VIS00602,SES100602,2026-03-24 08:38:06,LinkedIn Ads,United States,Desktop,/pricing,55,LinkedIn Ads,United States,False,False
+VIS00603,SES100603,2026-01-29 15:27:56,LinkedIn Ads,United Arab Emirates,Desktop,/pricing,80,LinkedIn Ads,United Arab Emirates,False,True
+VIS00604,SES100604,2026-02-27 18:44:23,Referral,,Tablet,/demo,100,Referral,,False,True
+VIS00605,SES100605,2026-02-23 09:34:31,Webinar,India,Desktop,/ai-agent-builder,77,Webinar,India,False,True
+VIS00606,SES100606,2026-01-23 22:55:26,Organic Search,United Kingdom,Mobile,/pricing,94,Organic Search,United Kingdom,False,True
+VIS00607,SES100607,2026-02-02 20:38:49,Referral,United States,Mobile,/,19,Referral,United States,False,False
+VIS00608,SES100608,2026-01-11 10:13:07,Direct,United States,Tablet,/ai-agent-builder,54,Direct,United States,False,False
+VIS00609,SES100609,2026-08-15 17:47:17,Paid Search,India,Desktop,/docs,20,Paid Search,India,True,False
+VIS00610,SES100610,2026-02-20 19:07:36,Direct,United States,Mobile,/case-studies,75,Direct,United States,False,True
+VIS00611,SES100611,2026-02-26 17:17:37,LinkedIn Ads,United States,Desktop,/ai-agent-builder,81,LinkedIn Ads,United States,False,True
+VIS00612,SES100612,2026-02-25 11:07:05,Webinar,United States,Mobile,/,29,Webinar,United States,False,False
+VIS00613,SES100613,2026-03-24 22:46:21,Organic Search,United States,Mobile,/pricing,71,Organic Search,United States,False,False
+VIS00614,SES100614,2026-02-01 05:07:41,Webinar,United Kingdom,Desktop,/ai-agent-builder,56,Webinar,United Kingdom,False,False
+VIS00615,SES100615,2026-03-17 02:34:18,Direct,United Arab Emirates,Desktop,/,64,Direct,United Arab Emirates,False,False
+VIS00616,SES100616,2026-02-09 19:14:34,Organic Search,United States,Desktop,/demo,83,Organic Search,United States,False,True
+VIS00617,SES100617,2026-02-15 07:40:32,Webinar,United States,Desktop,/demo,83,Webinar,United States,False,True
+VIS00618,SES100618,2026-03-22 13:37:13,Organic Search,India,Desktop,/ai-agent-builder,82,Organic Search,India,False,True
+VIS00619,SES100619,2026-01-15 17:37:10,Organic Search,United States,Desktop,/case-studies,61,Organic Search,United States,False,False
+VIS00620,SES100620,2026-03-08 01:57:05,Paid Search,United States,Mobile,/demo,85,Paid Search,United States,False,True
+VIS00621,SES100621,2026-03-25 07:21:55,Organic Search,United Kingdom,Mobile,/docs,33,Organic Search,United Kingdom,False,False
+VIS00622,SES100622,2026-03-20 09:12:54,Organic Search,India,Desktop,/demo,88,Organic Search,India,False,True
+VIS00623,SES100623,2026-01-22 21:58:08,Organic Search,United States,Mobile,/ai-agent-builder,98,Organic Search,United States,False,True
+VIS00624,SES100624,2026-03-04 22:13:29,Paid Search,United States,Desktop,/demo,100,Paid Search,United States,False,True
+VIS00625,SES100625,2026-01-07 14:13:50,Direct,United States,Mobile,/,52,Direct,United States,False,False
+VIS00626,SES100626,2026-03-24 14:17:41,Webinar,Canada,Desktop,/,22,Webinar,Canada,False,False
+VIS00627,SES100627,2026-01-17 15:26:35,Organic Search,Germany,Desktop,/demo,68,Organic Search,Germany,False,False
+VIS00628,SES100628,2026-02-07 11:49:27,Webinar,India,Desktop,/demo,80,Webinar,India,False,True
+VIS00629,SES100629,2026-01-28 12:06:30,Organic Search, ,Desktop,/pricing,68,Organic Search,,False,False
+VIS00630,SES100630,2026-03-05 04:16:04,Referral,United States,Desktop,/demo,97,Referral,United States,False,True
+VIS00631,SES100631,2026-01-28 11:55:31,Referral,United States,Desktop,/,6,Referral,United States,False,False
+VIS00632,SES100632,2026-01-25 12:33:22,Referral,United Arab Emirates,Mobile,/ai-agent-builder,93,Referral,United Arab Emirates,False,True
+VIS00633,SES100633,2026-03-18 05:59:44,Webinar,India,Desktop,/docs,42,Webinar,India,False,False
+VIS00634,SES100634,2026-02-25 06:03:45,Webinar,United Kingdom,Desktop,/pricing,62,Webinar,United Kingdom,False,False
+VIS00635,SES100635,2026-01-22 14:21:14,Organic Search,United States,Mobile,/pricing,53,Organic Search,United States,False,False
+VIS00636,SES100636,2026-02-16 03:06:15,Paid Search,United Kingdom,Mobile,/case-studies,31,Paid Search,United Kingdom,False,False
+VIS00637,SES100637,2026-01-11 01:19:47,Direct,United States,Desktop,/docs,56,Direct,United States,False,False
+VIS00638,SES100638,2026-03-13 21:28:28,LinkedIn Ads,United States,Tablet,/ai-agent-builder,73,LinkedIn Ads,United States,False,False
+VIS00639,SES100639,2026-03-19 18:03:17,Organic Search,United States,Tablet,/case-studies,36,Organic Search,United States,False,False
+VIS00640,SES100640,2026-01-24 07:12:14,Direct,United Arab Emirates,Mobile,/,11,Direct,United Arab Emirates,False,False
+VIS00641,SES100641,2026-01-04 01:43:33,Referral,India,Desktop,/case-studies,50,Referral,India,False,False
+VIS00642,SES100642,2026-01-19 14:36:58,Referral,Canada,Mobile,/,53,Referral,Canada,False,False
+VIS00643,SES100643,2026-01-18 09:04:36,Direct,United Kingdom,Desktop,/demo,78,Direct,United Kingdom,False,True
+VIS00644,SES100644,2026-02-21 10:42:50,Organic Search,United Kingdom,Desktop,/pricing,46,Organic Search,United Kingdom,False,False
+VIS00645,SES100645,2026-02-03 10:01:34,Referral,India,Mobile,/case-studies,51,Referral,India,False,False
+VIS00646,SES100646,2026-01-03 11:03:38,Direct,United States,Mobile,/pricing,64,Direct,United States,False,False
+VIS00647,SES100647,2026-02-21 10:21:21,Organic Search,Canada,Tablet,/,1,Organic Search,Canada,False,False
+VIS00648,SES100648,2026-02-08 17:48:16,Paid Search,United Arab Emirates,Desktop,/docs,44,Paid Search,United Arab Emirates,False,False
+VIS00649,SES100649,2026-03-13 10:30:14,Paid Search,Germany,Mobile,/docs,41,Paid Search,Germany,False,False
+VIS00650,SES100650,2026-01-18 05:55:17,Direct,India,Desktop,/ai-agent-builder,81,Direct,India,False,True
