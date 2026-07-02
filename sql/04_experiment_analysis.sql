@@ -1,62 +1,104 @@
 /*
-Simple A/B experiment analysis.
+Simple A/B experiment analysis for Visitor -> Conversation -> Demo -> Close.
 
-Experiment: homepage_demo_cta_test
-Question: Did variant B improve demo scheduling and closed-won revenue?
-Important DQ guardrail: exclude variants outside A/B and records with missing visitor_id.
+SQL dialect: SQL Server / T-SQL.
+
+This is descriptive analysis only. It compares observed outcomes by variant,
+but it does not prove statistical significance or causality.
+
+Invalid assignment records should be excluded or reviewed before trusting
+experiment results.
 */
 
+-- Experiment outcome comparison by variant.
+-- Mental model: create one row per assigned visitor first, then calculate rates.
 WITH valid_assignments AS (
-    SELECT
-        experiment_id,
-        visitor_id,
-        variant,
-        experiment_name,
-        assigned_at
-    FROM experiments
-    WHERE variant IN ('A', 'B')
+    SELECT DISTINCT
+        LTRIM(RTRIM(visitor_id)) AS visitor_id,
+        LTRIM(RTRIM(variant)) AS variant
+    FROM dbo.experiments
+    WHERE variant IS NOT NULL
+      AND LTRIM(RTRIM(variant)) IN (N'A', N'B')
       AND visitor_id IS NOT NULL
+      AND LTRIM(RTRIM(visitor_id)) <> N''
+),
+conversation_by_visitor AS (
+    SELECT
+        LTRIM(RTRIM(visitor_id)) AS visitor_id,
+        1 AS has_conversation
+    FROM dbo.conversations
+    WHERE visitor_id IS NOT NULL
+      AND LTRIM(RTRIM(visitor_id)) <> N''
+    GROUP BY LTRIM(RTRIM(visitor_id))
+),
+demo_by_visitor AS (
+    SELECT
+        LTRIM(RTRIM(visitor_id)) AS visitor_id,
+        1 AS has_demo
+    FROM dbo.demos
+    WHERE visitor_id IS NOT NULL
+      AND LTRIM(RTRIM(visitor_id)) <> N''
+    GROUP BY LTRIM(RTRIM(visitor_id))
+),
+deal_by_visitor AS (
+    SELECT
+        LTRIM(RTRIM(visitor_id)) AS visitor_id,
+        MAX(CASE WHEN deal_status = N'Closed Won' THEN 1 ELSE 0 END) AS is_closed_won,
+        SUM(CASE WHEN deal_status = N'Closed Won' AND deal_value > 0 THEN deal_value ELSE 0 END) AS won_revenue
+    FROM dbo.deals
+    WHERE visitor_id IS NOT NULL
+      AND LTRIM(RTRIM(visitor_id)) <> N''
+    GROUP BY LTRIM(RTRIM(visitor_id))
 ),
 visitor_outcomes AS (
     SELECT
-        e.variant,
-        e.visitor_id,
-        MAX(CASE WHEN c.visitor_id IS NOT NULL THEN 1 ELSE 0 END) AS had_conversation,
-        MAX(CASE WHEN d.visitor_id IS NOT NULL THEN 1 ELSE 0 END) AS had_demo,
-        MAX(CASE WHEN de.deal_status = 'Closed Won' THEN 1 ELSE 0 END) AS closed_won,
-        SUM(CASE WHEN de.deal_status = 'Closed Won' AND de.deal_value > 0 THEN de.deal_value ELSE 0 END) AS won_revenue
-    FROM valid_assignments e
-    LEFT JOIN conversations c
-        ON e.visitor_id = c.visitor_id
-    LEFT JOIN demos d
-        ON e.visitor_id = d.visitor_id
-    LEFT JOIN deals de
-        ON e.visitor_id = de.visitor_id
-    GROUP BY e.variant, e.visitor_id
+        a.variant,
+        a.visitor_id,
+        ISNULL(c.has_conversation, 0) AS has_conversation,
+        ISNULL(d.has_demo, 0) AS has_demo,
+        ISNULL(de.is_closed_won, 0) AS is_closed_won,
+        ISNULL(de.won_revenue, 0) AS won_revenue
+    FROM valid_assignments a
+    LEFT JOIN conversation_by_visitor c
+        ON a.visitor_id = c.visitor_id
+    LEFT JOIN demo_by_visitor d
+        ON a.visitor_id = d.visitor_id
+    LEFT JOIN deal_by_visitor de
+        ON a.visitor_id = de.visitor_id
 )
 SELECT
     variant,
     COUNT(*) AS assigned_visitors,
-    SUM(had_conversation) AS conversations,
-    SUM(had_demo) AS demos,
-    SUM(closed_won) AS closed_won_deals,
+    SUM(has_conversation) AS visitors_with_conversation,
+    SUM(has_demo) AS visitors_with_demo,
+    SUM(is_closed_won) AS closed_won_deals,
     SUM(won_revenue) AS won_revenue,
-    ROUND(1.0 * SUM(had_conversation) / NULLIF(COUNT(*), 0), 4) AS conversation_rate,
-    ROUND(1.0 * SUM(had_demo) / NULLIF(COUNT(*), 0), 4) AS demo_rate,
-    ROUND(1.0 * SUM(closed_won) / NULLIF(COUNT(*), 0), 4) AS win_rate,
+    ROUND(1.0 * SUM(has_conversation) / NULLIF(COUNT(*), 0), 4) AS conversation_rate,
+    ROUND(1.0 * SUM(has_demo) / NULLIF(COUNT(*), 0), 4) AS demo_rate,
+    ROUND(1.0 * SUM(is_closed_won) / NULLIF(COUNT(*), 0), 4) AS win_rate,
     ROUND(1.0 * SUM(won_revenue) / NULLIF(COUNT(*), 0), 2) AS revenue_per_assigned_visitor
 FROM visitor_outcomes
 GROUP BY variant
 ORDER BY variant;
 
--- Data quality evidence for experiment exclusions.
+-- Experiment assignment records to review before trusting the A/B results.
+-- These records have invalid variants, missing variants, or missing visitor IDs.
 SELECT
+    experiment_id,
+    experiment_name,
+    visitor_id,
     variant,
-    COUNT(*) AS records_to_review
-FROM experiments
-WHERE variant NOT IN ('A', 'B')
+    assigned_at,
+    CASE
+        WHEN visitor_id IS NULL OR LTRIM(RTRIM(visitor_id)) = N'' THEN N'Missing visitor_id'
+        WHEN variant IS NULL OR LTRIM(RTRIM(variant)) = N'' THEN N'Missing variant'
+        WHEN LTRIM(RTRIM(variant)) NOT IN (N'A', N'B') THEN N'Invalid variant'
+        ELSE N'Review'
+    END AS review_reason
+FROM dbo.experiments
+WHERE visitor_id IS NULL
+   OR LTRIM(RTRIM(visitor_id)) = N''
    OR variant IS NULL
-   OR TRIM(variant) = ''
-   OR visitor_id IS NULL
-GROUP BY variant
-ORDER BY records_to_review DESC;
+   OR LTRIM(RTRIM(variant)) = N''
+   OR LTRIM(RTRIM(variant)) NOT IN (N'A', N'B')
+ORDER BY review_reason, assigned_at, experiment_id;
