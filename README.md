@@ -26,7 +26,7 @@ rule -> scope -> defect -> SQL evidence -> interpretation -> business risk -> va
 - Python
 - pandas
 - NumPy
-- SQL
+- SQL Server / T-SQL
 - CSV files
 - Markdown documentation
 - Git and GitHub
@@ -100,6 +100,37 @@ The synthetic data includes realistic issues such as:
 - High-intent visitors without follow-up
 - A/B test demo and win rates
 
+## Current Generated Findings
+
+These results come from the current generated synthetic dataset in `data/outputs/`.
+
+### Funnel snapshot
+
+| Metric | Value |
+|---|---:|
+| Valid visitors | 642 |
+| Visitors with conversation | 302 |
+| Visitors with demo scheduled | 125 |
+| Visitors with demo completed | 80 |
+| Closed-won deals | 27 |
+| Clean won revenue | 204,000 |
+| Visitor-to-conversation rate | 47.04% |
+| Conversation-to-demo rate | 41.39% |
+| Demo completion rate | 64.00% |
+| Demo-to-close-won rate | 33.75% |
+
+### Top data quality / business issues
+
+| Issue | Count | Why it matters |
+|---|---:|---|
+| High-intent visitors with no conversation | 82 | Possible missed revenue-ready visitors. |
+| Future visitor or demo dates | 28 | Current-period dashboard may include activity that has not happened yet. |
+| Missing `visitor_id` in downstream tables | 23 | Later funnel events cannot be tied back to visitor source, intent, or experiment. |
+| Invalid or blank country | 12 | Regional performance and routing analysis may be misleading. |
+| Duplicate demo records | 10 | Demo counts and conversion rates may be inflated. |
+| Closed-won deals with null or negative value | 9 | Revenue reporting may be understated, overstated, or hard to reconcile. |
+| Experiment variants outside A/B | 9 | A/B test readout may include invalid treatment groups. |
+
 ## Project Workflow
 
 1. Generate synthetic raw funnel data.
@@ -143,12 +174,22 @@ This project demonstrates beginner-friendly, portfolio-ready practice in:
 
 - Building synthetic business data safely
 - Data profiling and cleaning with pandas
-- Writing SQL data quality checks
+- Writing SQL Server / T-SQL data quality checks
 - Translating data defects into business risks
 - Calculating funnel metrics
 - Preparing dashboard requirements
 - Using AI prompts as analysis support, not as a replacement for validation
 - Explaining findings in a revenue-focused way
+
+## Portfolio Review Status
+
+This repository is a strong match for a beginner Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, dashboard planning, and AI-assisted analysis prompts.
+
+Next recommended polish items:
+
+1. Add a Power BI / Looker Studio / Excel dashboard screenshot.
+2. Run the SQL scripts in a SQL Server tool and save a result screenshot.
+3. Add one small automation demo later using n8n, Zapier, Make, or Power Automate.
 
 ## Status
 
