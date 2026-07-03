@@ -133,24 +133,28 @@ These results come from the current generated synthetic dataset in `data/outputs
 
 ## Project Workflow
 
-1. Generate synthetic raw funnel data.
+1. Generate synthetic raw funnel data with Python.
 2. Profile raw data for missing, invalid, duplicated, and inconsistent records.
 3. Clean and standardize common fields with pandas.
-4. Write SQL checks that turn business rules into evidence.
-5. Calculate funnel KPIs and A/B experiment metrics.
-6. Create stakeholder-ready findings and weekly recommendations.
-7. Document talking points for internship interviews.
+4. Create the saved CSV outputs in `data/clean/` and `data/outputs/` with Python.
+5. Use SQL scripts as a companion investigation and validation layer.
+6. Calculate funnel KPIs and A/B experiment metrics.
+7. Create stakeholder-ready findings and weekly recommendations.
+8. Document talking points for internship interviews.
 
 ## Workflow Documentation
 
 For a deeper explanation of how the project moves from raw CSVs to profiling, cleaning, SQL checks, KPI outputs, and dashboard planning, see:
 
+- [Result lineage](docs/result_lineage.md)
 - [End-to-end workflow](docs/end_to_end_workflow.md)
 - [Data generation](docs/workflows/01_data_generation.md)
 - [EDA and profiling](docs/workflows/02_eda_and_profiling.md)
 - [Cleaning and transformation](docs/workflows/03_cleaning_and_transformation.md)
 - [SQL data quality investigation](docs/workflows/04_sql_data_quality_investigation.md)
 - [KPI reporting and dashboard](docs/workflows/05_kpi_reporting_and_dashboard.md)
+
+SQL reconciliation for the Python-generated outputs is available in [`sql/05_reconcile_python_outputs.sql`](sql/05_reconcile_python_outputs.sql).
 
 ## Dashboard Plan
 
