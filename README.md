@@ -189,7 +189,7 @@ Review generated outputs:
 
 ## What This Project Demonstrates
 
-This project demonstrates beginner-friendly, portfolio-ready practice in:
+This project demonstrates portfolio-ready practice in:
 
 - Building synthetic business data safely
 - Data profiling and cleaning with pandas
@@ -202,7 +202,7 @@ This project demonstrates beginner-friendly, portfolio-ready practice in:
 
 ## Portfolio Review Status
 
-This repository is a strong match for a beginner Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, dashboard planning, and AI-assisted analysis prompts.
+This repository is a strong match for a Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, dashboard planning, and AI-assisted analysis prompts.
 
 Next recommended polish items:
 
