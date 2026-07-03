@@ -61,6 +61,48 @@ Important fields:
 - `page_viewed`: main page visited.
 - `intent_score`: synthetic score estimating buying intent.
 
+### How `intent_score` is generated
+
+The project uses a simple synthetic scoring idea:
+
+```text
+page viewed -> base intent score -> random variation -> final intent_score
+```
+
+The page viewed gives the visitor a starting level of intent. For example:
+
+| Page viewed | Base intent idea |
+|---|---|
+| `/` | Low intent |
+| `/docs` | Research intent |
+| `/case-studies` | Medium intent |
+| `/pricing` | High commercial intent |
+| `/demo` | Very high demo intent |
+| `/ai-agent-builder` | High product interest |
+
+Then the generator adds random variation so not every visitor on the same page receives the same score.
+
+This score is not a real predictive model. It is a safe, understandable simulation so the project can practice a business rule:
+
+```text
+High-intent visitors should receive sales follow-up.
+```
+
+In preprocessing, visitors with `intent_score >= 75` are flagged as high-intent.
+
+This distinction matters:
+
+```text
+intent_score = estimated interest before follow-up
+conversation record = evidence that follow-up happened
+```
+
+That is why the project can investigate:
+
+```text
+High-intent visitors with no conversation
+```
+
 ### `conversations`
 
 Sales/chat interactions after visitors show interest.
@@ -149,5 +191,5 @@ Confirm that the CSV files were generated.
 Use this explanation:
 
 ```text
-I generated synthetic SaaS funnel data so I could practice realistic data quality investigation without using private company data. The generator creates visitors, conversations, demos, deals, experiments, and reference tables, then intentionally injects defects such as missing IDs, inconsistent statuses, duplicate demos, invalid variants, and bad revenue values.
+I generated synthetic SaaS funnel data so I could practice realistic data quality investigation without using private company data. The generator creates visitors, conversations, demos, deals, experiments, and reference tables, then intentionally injects defects such as missing IDs, inconsistent statuses, duplicate demos, invalid variants, and bad revenue values. The intent score is simulated from page behavior: high-value pages like demo and pricing receive higher base scores, then random variation makes the dataset more realistic.
 ```
