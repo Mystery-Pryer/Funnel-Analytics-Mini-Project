@@ -6,11 +6,37 @@ This note explains how the project turns cleaned evidence into business-facing m
 
 The goal is not only to show numbers. The goal is to show whether the funnel is working and whether the data behind the funnel can be trusted.
 
-## Main SQL file
+## Important lineage note
+
+The saved KPI CSV output is produced by Python, not by SQL.
+
+```text
+data/outputs/funnel_kpis.csv
+```
+
+is produced by:
+
+```text
+scripts/preprocess_funnel_data.py
+build_funnel_kpis()
+```
+
+The SQL KPI files are still useful, but they are companion investigation and validation scripts. They help practice and validate the logic in SQL Server style.
+
+## Main result-producing file
+
+```text
+scripts/preprocess_funnel_data.py
+```
+
+## Main SQL validation files
 
 ```text
 sql/03_funnel_kpis.sql
+sql/05_reconcile_python_outputs.sql
 ```
+
+Use `sql/05_reconcile_python_outputs.sql` when you want SQL to mirror the exact Python output rules more closely.
 
 ## Main output files
 
@@ -69,11 +95,14 @@ Closed Won + positive deal value
 
 ## Important technical idea
 
-The KPI SQL uses a one-row-per-visitor pattern before calculating rates.
+The saved Python KPI output applies these rules before calculating rates:
 
-Why?
+- Exclude future visitors from the main KPI snapshot.
+- Keep only conversations, demos, and deals linked to valid visitors.
+- Exclude duplicate demo records from scheduled/completed demo counts.
+- Count clean won revenue only when the deal is Closed Won and has positive deal value.
 
-If a visitor has multiple demos or multiple deal rows, a direct join can inflate counts. Aggregating each table to visitor level first makes the funnel metrics safer.
+A SQL query must use the same rules if it wants to reproduce the saved KPI output.
 
 ## Dashboard design
 
@@ -162,5 +191,5 @@ DQ checks first -> KPI calculation second -> dashboard third
 Use this explanation:
 
 ```text
-I created funnel KPIs to show how visitors move from website activity to sales conversation, demo, and closed-won revenue. Before trusting the dashboard, I also created DQ checks and an issue register so the business can see which metrics may be affected by missing IDs, duplicate demos, invalid statuses, or bad deal values.
+The saved KPI CSV is produced by the Python preprocessing script. SQL is used as a companion validation layer to test the same funnel logic and business rules. The dashboard should start from the output files first because those files already apply the current project cleaning and KPI rules.
 ```
