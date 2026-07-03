@@ -56,6 +56,8 @@ Visitor -> Conversation -> Demo -> Close
 - Demo: a scheduled product demo with completion/no-show status.
 - Close: a sales deal with status and deal value.
 
+`intent_score` is a synthetic page-based score used to flag high-intent visitors before checking whether a sales conversation occurred.
+
 ## Data Quality Dimensions
 
 This project includes checks for:
