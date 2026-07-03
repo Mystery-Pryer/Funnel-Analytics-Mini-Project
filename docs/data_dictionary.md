@@ -13,6 +13,48 @@
 | page_viewed | Main page viewed during the session |
 | intent_score | Synthetic score from 1 to 100 estimating buying intent |
 
+### Intent score logic
+
+`intent_score` is a synthetic score from 1 to 100 that estimates how interested a visitor appears to be.
+
+It is not a machine learning model and it is not based on real customer behavior. It is a simulated scoring rule for this portfolio project.
+
+The generator starts with the page the visitor viewed. Higher-value pages receive higher base intent scores:
+
+| Page viewed | Base intent idea | Business interpretation |
+|---|---|---|
+| `/` | Low intent | General browsing |
+| `/docs` | Research intent | Learning or technical exploration |
+| `/case-studies` | Medium intent | Looking for proof or examples |
+| `/pricing` | High commercial intent | Evaluating cost or buying fit |
+| `/demo` | Very high demo intent | Strong interest in seeing the product |
+| `/ai-agent-builder` | High product interest | Exploring a core product capability |
+
+After assigning a base score, the generator adds random variation so the dataset feels more realistic. The final value is clipped between 1 and 100.
+
+In preprocessing, a visitor is flagged as high-intent when:
+
+```text
+intent_score >= 75
+```
+
+Business meaning:
+
+A high-intent visitor is someone who appears likely to be interested before checking whether sales actually followed up. This allows the project to identify high-intent visitors with no conversation.
+
+Important distinction:
+
+```text
+High-intent visitor = visitor appears interested based on behavior/score.
+Visitor with conversation = sales/chat follow-up actually happened.
+```
+
+Interview-safe explanation:
+
+```text
+Because this is synthetic data, I simulated intent score using page behavior. Higher-value pages like demo and pricing receive higher base scores, then random variation makes the dataset more realistic. In preprocessing, visitors with intent_score >= 75 are classified as high-intent so I can check whether those visitors received a sales conversation.
+```
+
 ## conversations
 
 | Column | Meaning |
