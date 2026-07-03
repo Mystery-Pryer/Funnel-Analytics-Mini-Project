@@ -2,7 +2,7 @@
 
 ## Business Context
 
-This beginner portfolio project simulates a SaaS sales funnel where website visitors can start a conversation, schedule a demo, and eventually become closed-won customers.
+This portfolio project simulates a SaaS sales funnel where website visitors can start a conversation, schedule a demo, and eventually become closed-won customers.
 
 The project uses synthetic data only. It is not real company data and does not contain credentials, private customer records, or production exports.
 
@@ -140,6 +140,21 @@ These results come from the current generated synthetic dataset in `data/outputs
 5. Calculate funnel KPIs and A/B experiment metrics.
 6. Create stakeholder-ready findings and weekly recommendations.
 7. Document talking points for internship interviews.
+
+## Workflow Documentation
+
+For a deeper explanation of how the project moves from raw CSVs to profiling, cleaning, SQL checks, KPI outputs, and dashboard planning, see:
+
+- [End-to-end workflow](docs/end_to_end_workflow.md)
+- [Data generation](docs/workflows/01_data_generation.md)
+- [EDA and profiling](docs/workflows/02_eda_and_profiling.md)
+- [Cleaning and transformation](docs/workflows/03_cleaning_and_transformation.md)
+- [SQL data quality investigation](docs/workflows/04_sql_data_quality_investigation.md)
+- [KPI reporting and dashboard](docs/workflows/05_kpi_reporting_and_dashboard.md)
+
+## Dashboard Plan
+
+The dashboard design is documented in [docs/dashboard_wireframe.md](docs/dashboard_wireframe.md). A dashboard screenshot will be added later after building the Power BI, Looker Studio, or Excel view.
 
 ## How To Run
 
