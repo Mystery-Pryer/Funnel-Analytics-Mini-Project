@@ -1,6 +1,6 @@
 # End-to-End Project Workflow
 
-## Purpose of this document
+## Purpose
 
 This document explains how the project moves from synthetic data creation to business findings.
 
@@ -10,17 +10,51 @@ It answers one question:
 How did the project get from raw CSV files to data quality findings, funnel KPIs, and dashboard-ready outputs?
 ```
 
-## Simple mental model
+## Most important clarification
+
+The current saved output files in `data/outputs/` are produced by Python, not by SQL.
+
+The SQL files are companion investigation and validation scripts. They help test the same business rules in SQL Server style, but they are not the current producer of the committed output CSV files.
+
+For exact file-by-file lineage, see:
 
 ```text
-Generate raw data
--> Inspect and profile
--> Clean and standardize
--> Create evidence outputs
--> Run SQL investigations
--> Calculate KPIs
--> Prepare dashboard and stakeholder findings
+docs/result_lineage.md
 ```
+
+## Actual result-producing workflow
+
+```text
+scripts/generate_funnel_data.py
+        |
+        v
+data/raw/*.csv
+        |
+        v
+scripts/preprocess_funnel_data.py
+        |
+        +--> data/clean/*.csv
+        +--> data/outputs/data_profile_summary.csv
+        +--> data/outputs/dq_issue_register.csv
+        +--> data/outputs/funnel_kpis.csv
+        +--> data/outputs/weekly_recommendations.csv
+```
+
+## Supporting SQL workflow
+
+```text
+sql/01_create_tables.sql
+        |
+        v
+SQL Server tables loaded from CSV
+        |
+        +--> sql/02_data_quality_checks.sql
+        +--> sql/03_funnel_kpis.sql
+        +--> sql/04_experiment_analysis.sql
+        +--> sql/05_reconcile_python_outputs.sql
+```
+
+Use the SQL files to investigate, validate, and practice the same business rules. Use `sql/05_reconcile_python_outputs.sql` when you want SQL to mirror the Python output logic more closely.
 
 ## 1. Data acquisition / data creation
 
@@ -52,13 +86,9 @@ Main raw tables:
 - `sales_reps.csv`
 - `lead_sources.csv`
 
-### Why synthetic data?
-
-Synthetic data allows the project to show realistic data quality problems without exposing private customer data, real company exports, or credentials.
-
 ## 2. Intentional dirty data injection
 
-The generator intentionally adds dirty records so the analyst has something realistic to investigate.
+The generator intentionally adds dirty records so the analyst has realistic issues to investigate.
 
 Examples:
 
@@ -71,10 +101,6 @@ Examples:
 - Invalid experiment variants.
 - Closed-won deals with missing or negative values.
 - High-intent visitors with no conversation.
-
-### Why add dirty data?
-
-Real business data is rarely perfect. The goal is not only to make a clean dataset. The goal is to practice finding which problems affect business trust, reporting, and revenue decisions.
 
 ## 3. Raw data layer
 
@@ -186,12 +212,12 @@ This is the main data quality findings table.
 
 It includes:
 
-- Issue name
-- Data quality dimension
-- Affected table
-- Issue count
-- Business risk
-- Validation needed
+- Issue name.
+- Data quality dimension.
+- Affected table.
+- Issue count.
+- Business risk.
+- Validation needed.
 
 This file is important because it turns technical defects into business language.
 
@@ -204,7 +230,54 @@ Missing visitor_id
 -> conversion and revenue reporting become unreliable
 ```
 
-## 8. SQL table layer
+## 8. Funnel KPI output
+
+The saved KPI output is:
+
+```text
+data/outputs/funnel_kpis.csv
+```
+
+It is produced by:
+
+```text
+scripts/preprocess_funnel_data.py
+build_funnel_kpis()
+```
+
+The saved KPI output applies these Python rules:
+
+- Exclude future visitors from the main KPI snapshot.
+- Keep only conversations, demos, and deals linked to valid visitors.
+- Exclude duplicate demo records from scheduled/completed demo counts.
+- Count clean won revenue only when the deal is Closed Won and has positive deal value.
+
+Current generated KPI snapshot:
+
+| Metric | Value |
+|---|---:|
+| Valid visitors | 642 |
+| Visitors with conversation | 302 |
+| Visitors with demo scheduled | 125 |
+| Visitors with demo completed | 80 |
+| Closed-won deals | 27 |
+| Clean won revenue | 204,000 |
+| Visitor-to-conversation rate | 47.04% |
+| Conversation-to-demo rate | 41.39% |
+| Demo completion rate | 64.00% |
+| Demo-to-close-won rate | 33.75% |
+
+## 9. Weekly recommendations output
+
+The project creates:
+
+```text
+data/outputs/weekly_recommendations.csv
+```
+
+This file supports revenue-focused weekly reporting. It highlights weekly high-intent follow-up gaps and adds a recommendation.
+
+## 10. SQL table layer
 
 SQL table definitions are in:
 
@@ -212,11 +285,9 @@ SQL table definitions are in:
 sql/01_create_tables.sql
 ```
 
-This file creates SQL Server tables for the project.
+This file creates SQL Server tables for loading the CSV files.
 
-It is useful when loading the CSV files into SQL Server or DBeaver for SQL practice.
-
-## 9. SQL data quality investigations
+## 11. SQL data quality investigations
 
 Data quality checks are in:
 
@@ -241,32 +312,23 @@ The SQL checks investigate issues such as:
 - Invalid experiment variants.
 - High-intent visitors without conversation.
 
-## 10. SQL KPI calculations
+## 12. SQL KPI and reconciliation scripts
 
-Funnel KPI queries are in:
+General SQL KPI queries are in:
 
 ```text
 sql/03_funnel_kpis.sql
 ```
 
-This file calculates business metrics such as:
+SQL reconciliation for the Python output layer is in:
 
-- Visitors
-- Visitors with conversation
-- Visitors with demo
-- Visitors with completed demo
-- Closed-won deals
-- Won revenue
-- Visitor-to-conversation rate
-- Conversation-to-demo rate
-- Demo completion rate
-- Demo-to-close-won rate
+```text
+sql/05_reconcile_python_outputs.sql
+```
 
-Important logic:
+Use `sql/05_reconcile_python_outputs.sql` when the goal is to mirror the saved Python KPI and DQ issue logic.
 
-The KPI file uses a one-row-per-visitor pattern before calculating rates. This avoids inflated counts from joining tables with multiple records per visitor.
-
-## 11. SQL experiment analysis
+## 13. SQL experiment analysis
 
 Experiment analysis is in:
 
@@ -284,38 +346,21 @@ Did variant A or variant B show better funnel outcomes?
 
 It compares:
 
-- Assigned visitors
-- Visitors with conversation
-- Visitors with demo
-- Closed-won deals
-- Won revenue
-- Conversation rate
-- Demo rate
-- Win rate
-- Revenue per assigned visitor
+- Assigned visitors.
+- Visitors with conversation.
+- Visitors with demo.
+- Closed-won deals.
+- Won revenue.
+- Conversation rate.
+- Demo rate.
+- Win rate.
+- Revenue per assigned visitor.
 
 Important limitation:
 
 This is descriptive analysis only. It compares observed rates. It does not prove statistical significance.
 
-## 12. Output layer
-
-Final generated outputs live in:
-
-```text
-data/outputs/
-```
-
-Key files:
-
-- `data_profile_summary.csv`
-- `dq_issue_register.csv`
-- `funnel_kpis.csv`
-- `weekly_recommendations.csv`
-
-These outputs are used for documentation, dashboard planning, and interview discussion.
-
-## 13. Dashboard planning layer
+## 14. Dashboard planning layer
 
 Dashboard planning is documented in:
 
@@ -323,25 +368,25 @@ Dashboard planning is documented in:
 docs/dashboard_wireframe.md
 ```
 
+Recommended first reporting data sources:
+
+```text
+data/outputs/funnel_kpis.csv
+data/outputs/dq_issue_register.csv
+data/outputs/weekly_recommendations.csv
+```
+
 The planned dashboard includes:
 
-- Top KPI row
-- Funnel view
-- Data Quality Health Panel
-- Lead Source Performance
-- High-Intent Follow-Up Gap
-- A/B Experiment Readout
-- Recommendation Box
+- Top KPI row.
+- Funnel view.
+- Data Quality Health Panel.
+- Lead Source Performance.
+- High-Intent Follow-Up Gap.
+- A/B Experiment Readout.
+- Recommendation Box.
 
-Recommended reporting data source:
-
-Start Power BI with the output files first, especially:
-
-- `funnel_kpis.csv`
-- `dq_issue_register.csv`
-- `weekly_recommendations.csv`
-
-## 14. Stakeholder communication layer
+## 15. Stakeholder communication layer
 
 Business communication is documented in:
 
@@ -351,23 +396,22 @@ docs/stakeholder_update.md
 
 This file turns findings into:
 
-- Summary
-- Key findings
-- Business risk
-- Recommendations
-- Validation questions
+- Summary.
+- Key findings.
+- Business risk.
+- Recommendations.
+- Validation questions.
 
-This is what shows that the analyst can communicate beyond code.
-
-## 15. Interview explanation layer
+## 16. Interview explanation layer
 
 Interview preparation is documented in:
 
 ```text
 docs/interview_talking_points.md
+docs/workflows/06_interview_defense.md
 ```
 
-Use this file to practice explaining:
+Use these files to practice explaining:
 
 - Why the project exists.
 - What problem it solves.
@@ -376,56 +420,10 @@ Use this file to practice explaining:
 - What the business risk is.
 - What you would improve next.
 
-## Full workflow diagram
+## Correct explanation
+
+Use this explanation:
 
 ```text
-scripts/generate_funnel_data.py
-        |
-        v
-data/raw/*.csv
-        |
-        v
-scripts/preprocess_funnel_data.py
-        |
-        +--> data/clean/*.csv
-        |
-        +--> data/outputs/data_profile_summary.csv
-        +--> data/outputs/dq_issue_register.csv
-        +--> data/outputs/funnel_kpis.csv
-        +--> data/outputs/weekly_recommendations.csv
-
-sql/01_create_tables.sql
-        |
-        v
-SQL Server tables
-        |
-        +--> sql/02_data_quality_checks.sql
-        +--> sql/03_funnel_kpis.sql
-        +--> sql/04_experiment_analysis.sql
-
-docs/dashboard_wireframe.md
-        |
-        v
-Power BI / dashboard screenshot later
-
-docs/stakeholder_update.md
-        |
-        v
-Business-ready findings
+Python generates the raw synthetic SaaS funnel CSVs. Python preprocessing creates the cleaned files, profile summary, DQ issue register, funnel KPI output, and weekly recommendations. SQL is used as a companion investigation and validation layer to test the same business rules and explain the analysis in SQL Server style.
 ```
-
-## What a recruiter should understand
-
-This project shows that I can:
-
-- Build a safe synthetic dataset.
-- Profile and clean data using pandas.
-- Preserve raw evidence while creating clean analytical fields.
-- Write SQL checks based on business rules.
-- Calculate funnel KPIs.
-- Connect data defects to business risk.
-- Prepare dashboard requirements and stakeholder updates.
-
-## What is still missing
-
-The main missing piece is a dashboard screenshot. The project already has the data and the dashboard plan, but a visual screenshot would make the portfolio easier for recruiters to understand quickly.
