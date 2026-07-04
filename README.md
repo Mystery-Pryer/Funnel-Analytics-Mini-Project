@@ -160,6 +160,7 @@ For a deeper explanation of how the project moves from raw CSVs to profiling, cl
 - [SQL data quality investigation](docs/workflows/04_sql_data_quality_investigation.md)
 - [KPI reporting and dashboard](docs/workflows/05_kpi_reporting_and_dashboard.md)
 - [Automation demo](docs/automation_demo.md)
+- [Job alignment note](docs/job_alignment_data_analytics_ai_intern.md)
 
 SQL reconciliation for the Python-generated outputs is available in [`sql/05_reconcile_python_outputs.sql`](sql/05_reconcile_python_outputs.sql).
 
