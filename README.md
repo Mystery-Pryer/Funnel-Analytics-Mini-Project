@@ -14,6 +14,7 @@ Sales and growth teams rely on funnel dashboards to answer revenue questions:
 - Where do high-intent visitors drop off?
 - Are demos and closed-won revenue being reported accurately?
 - Can an A/B test be trusted if the underlying tracking data is messy?
+- Can analytics findings be turned into a simple operational follow-up alert?
 
 This project investigates those questions from a Data Quality / Data Wrangling Analyst point of view. The core mindset is:
 
@@ -27,6 +28,7 @@ rule -> scope -> defect -> SQL evidence -> interpretation -> business risk -> va
 - pandas
 - NumPy
 - SQL Server / T-SQL
+- Power BI
 - CSV files
 - Markdown documentation
 - Git and GitHub
@@ -142,7 +144,9 @@ These results come from the current generated synthetic dataset in `data/outputs
 5. Use SQL scripts as a companion investigation and validation layer.
 6. Calculate funnel KPIs and A/B experiment metrics.
 7. Create stakeholder-ready findings and weekly recommendations.
-8. Document talking points for internship interviews.
+8. Build a Power BI dashboard from the generated CSV outputs.
+9. Generate a lightweight follow-up alert output from the weekly recommendations.
+10. Document talking points for internship interviews.
 
 ## Workflow Documentation
 
@@ -155,12 +159,58 @@ For a deeper explanation of how the project moves from raw CSVs to profiling, cl
 - [Cleaning and transformation](docs/workflows/03_cleaning_and_transformation.md)
 - [SQL data quality investigation](docs/workflows/04_sql_data_quality_investigation.md)
 - [KPI reporting and dashboard](docs/workflows/05_kpi_reporting_and_dashboard.md)
+- [Automation demo](docs/automation_demo.md)
 
 SQL reconciliation for the Python-generated outputs is available in [`sql/05_reconcile_python_outputs.sql`](sql/05_reconcile_python_outputs.sql).
 
-## Dashboard Plan
+## Power BI Dashboard
 
-The dashboard design is documented in [docs/dashboard_wireframe.md](docs/dashboard_wireframe.md). A dashboard screenshot will be added later after building the Power BI, Looker Studio, or Excel view.
+The Power BI dashboard was built manually from the Python-generated output files:
+
+- `data/outputs/funnel_kpis.csv`
+- `data/outputs/dq_issue_register.csv`
+- `data/outputs/weekly_recommendations.csv`
+
+Recommended dashboard artifact locations:
+
+```text
+powerbi/Funnel_Analytics_Dashboard.pbix
+docs/images/dashboard_overview.png
+```
+
+The screenshot belongs in `docs/images/` because it is documentation evidence. The `.pbix` belongs in `powerbi/` because it is the editable dashboard source file.
+
+The dashboard design is documented in [docs/dashboard_wireframe.md](docs/dashboard_wireframe.md).
+
+## Automation Demo
+
+The automation demo turns the weekly recommendation output into an operational follow-up alert.
+
+Input:
+
+```text
+data/outputs/weekly_recommendations.csv
+```
+
+Script:
+
+```text
+scripts/generate_followup_alerts.py
+```
+
+Output:
+
+```text
+data/outputs/followup_alerts.csv
+```
+
+Business rule:
+
+```text
+high_intent_no_followup > 0
+```
+
+Business meaning: high-intent visitors with no conversation may represent missed sales follow-up. The automation converts that analytics finding into a simple alert/recommendation file for weekly review.
 
 ## How To Run
 
@@ -182,12 +232,19 @@ Clean and profile the data:
 python scripts/preprocess_funnel_data.py
 ```
 
+Generate follow-up alerts:
+
+```bash
+python scripts/generate_followup_alerts.py
+```
+
 Review generated outputs:
 
 - `data/outputs/data_profile_summary.csv`
 - `data/outputs/dq_issue_register.csv`
 - `data/outputs/funnel_kpis.csv`
 - `data/outputs/weekly_recommendations.csv`
+- `data/outputs/followup_alerts.csv`
 
 ## What This Project Demonstrates
 
@@ -198,19 +255,31 @@ This project demonstrates portfolio-ready practice in:
 - Writing SQL Server / T-SQL data quality checks
 - Translating data defects into business risks
 - Calculating funnel metrics
+- Building a Power BI dashboard from generated analytics outputs
+- Creating a lightweight automation prototype from analytics findings
 - Preparing dashboard requirements
 - Using AI prompts as analysis support, not as a replacement for validation
 - Explaining findings in a revenue-focused way
 
+## Interview Framing
+
+**Question:** Why did you add the automation demo?
+
+**Strong answer:** I added it to show that the project does not stop at dashboard reporting. The dashboard identifies a business risk: high-intent visitors with no follow-up. The automation turns that finding into an alert file that a team could review before a weekly pipeline meeting. It is intentionally lightweight for a portfolio project, but it shows how analytics can support action.
+
+**Question:** Why did you include both a Power BI file and a dashboard screenshot?
+
+**Strong answer:** The `.pbix` is the working Power BI artifact, but GitHub cannot preview it directly. The screenshot lets reviewers immediately see the reporting layer, while the `.pbix` allows deeper inspection if someone wants to open the dashboard in Power BI Desktop.
+
 ## Portfolio Review Status
 
-This repository is a strong match for a Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, dashboard planning, and AI-assisted analysis prompts.
+This repository is a strong match for a Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, Power BI dashboarding, lightweight automation, and AI-assisted analysis prompts.
 
 Next recommended polish items:
 
-1. Add a Power BI / Looker Studio / Excel dashboard screenshot.
-2. Run the SQL scripts in a SQL Server tool and save a result screenshot.
-3. Add one small automation demo later using n8n, Zapier, Make, or Power Automate.
+1. Add the local Power BI `.pbix` file to `powerbi/Funnel_Analytics_Dashboard.pbix`.
+2. Add the dashboard screenshot to `docs/images/dashboard_overview.png`.
+3. Run the SQL scripts in a SQL Server tool and save a result screenshot.
 
 ## Status
 
