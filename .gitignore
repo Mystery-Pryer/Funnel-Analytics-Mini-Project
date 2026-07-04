@@ -12,6 +12,11 @@ env/
 .DS_Store
 Thumbs.db
 
+# Local assistant/workspace files
+.agents/
+codex/
+applications/
+
 # Power BI local project/cache files
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
