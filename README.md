@@ -58,7 +58,7 @@ Visitor -> Conversation -> Demo -> Close
 - Demo: a scheduled product demo with completion/no-show status.
 - Close: a sales deal with status and deal value.
 
-`intent_score` is a synthetic page-based score used to flag high-intent visitors before checking whether a sales conversation occurred.
+`intent_score` is a synthetic page-based score used to flag high-intent visitors before checking whether a sales conversation occurred. It is not a machine learning model; it is a transparent simulation rule for this portfolio dataset. More detail is available in the [data dictionary](docs/data_dictionary.md).
 
 ## Data Quality Dimensions
 
@@ -152,6 +152,7 @@ These results come from the current generated synthetic dataset in `data/outputs
 
 For a deeper explanation of how the project moves from raw CSVs to profiling, cleaning, SQL checks, KPI outputs, dashboarding, and automation, see:
 
+- [Data dictionary](docs/data_dictionary.md)
 - [Result lineage](docs/result_lineage.md)
 - [End-to-end workflow](docs/end_to_end_workflow.md)
 - [Data generation](docs/workflows/01_data_generation.md)
