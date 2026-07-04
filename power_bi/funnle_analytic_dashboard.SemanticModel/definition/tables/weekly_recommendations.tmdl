@@ -1,0 +1,149 @@
+table weekly_recommendations
+	lineageTag: 7497ead1-6482-4ed4-8e2c-652fd0478d9f
+
+	column week_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4b8426ad-6ab4-41c5-b1ef-fd09f589e467
+		summarizeBy: none
+		sourceColumn: week_start
+
+		variation Variation
+			isDefault
+			relationship: 0d9a360f-66c5-43dc-9f7c-28b44023d99b
+			defaultHierarchy: LocalDateTable_e84207ee-01c7-4527-b3cf-4d9219efb263.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column week_end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59666e93-7200-4e30-8e40-47d773dabe90
+		summarizeBy: none
+		sourceColumn: week_end
+
+		variation Variation
+			isDefault
+			relationship: a5797f66-15da-4342-a40d-f32dc1737005
+			defaultHierarchy: LocalDateTable_b03f4c9e-8f21-4897-bd72-83ccdf6ae734.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column visitors
+		dataType: int64
+		formatString: 0
+		lineageTag: 7be5e7ca-cb53-4464-992b-fbdd4c306a5b
+		summarizeBy: sum
+		sourceColumn: visitors
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_intent_visitors
+		dataType: int64
+		formatString: 0
+		lineageTag: a60c992e-0826-4654-81b7-617b39881593
+		summarizeBy: sum
+		sourceColumn: high_intent_visitors
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_intent_with_conversation
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d9e1a2d-1136-4954-8e38-73752adfc65b
+		summarizeBy: sum
+		sourceColumn: high_intent_with_conversation
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_intent_no_followup
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bf6fe6f-214c-4b1a-887e-2d590054ce60
+		summarizeBy: sum
+		sourceColumn: high_intent_no_followup
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversations
+		dataType: int64
+		formatString: 0
+		lineageTag: 351a9481-8b44-41c0-8387-97e66181ed35
+		summarizeBy: sum
+		sourceColumn: conversations
+
+		annotation SummarizationSetBy = Automatic
+
+	column demos
+		dataType: int64
+		formatString: 0
+		lineageTag: fc7e35a4-66d8-47a0-8535-609b80837f55
+		summarizeBy: sum
+		sourceColumn: demos
+
+		annotation SummarizationSetBy = Automatic
+
+	column wins
+		dataType: int64
+		formatString: 0
+		lineageTag: be162e35-2152-42b3-a366-47d02766607b
+		summarizeBy: sum
+		sourceColumn: wins
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: f98eeeb1-2fd0-4a15-8af7-48bc177dd0dd
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommendation
+		dataType: string
+		lineageTag: 6c128d5b-6ce3-4c2a-a9d2-315e7038c78c
+		summarizeBy: none
+		sourceColumn: recommendation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Label' =
+			
+			FORMAT ( 'weekly_recommendations'[week_start], "MMM d" )
+		lineageTag: 4a9492c7-2cd8-4f6b-983f-e8928aef6191
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Axis' =
+			
+			FORMAT ( 'weekly_recommendations'[week_start], "yyyy-MM-dd" )
+		lineageTag: a2d6d57f-fc18-4c00-ac77-f8791ff9d0ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition weekly_recommendations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Grit\Documents\GitHub\Funnel-Analytics-Mini-Project\data\outputs\weekly_recommendations.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"visit_week", type text}, {"visitors", Int64.Type}, {"high_intent_visitors", Int64.Type}, {"high_intent_with_conversation", Int64.Type}, {"high_intent_no_followup", Int64.Type}, {"conversations", Int64.Type}, {"demos", Int64.Type}, {"wins", Int64.Type}, {"revenue", Int64.Type}, {"recommendation", type text}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Changed Type", "visit_week", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"visit_week.1", "visit_week.2"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"visit_week.1", type date}, {"visit_week.2", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"visit_week.1", "week_start"}, {"visit_week.2", "week_end"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [week_start] < #date(2026, 7, 3) or [week_start] = #date(2026, 7, 3))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

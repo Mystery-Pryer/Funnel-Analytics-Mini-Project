@@ -1,0 +1,66 @@
+table dq_issue_register
+	lineageTag: 31eb2287-69b4-4dda-994a-7e57c8275602
+
+	column issue_name
+		dataType: string
+		lineageTag: 0ed03122-13c4-455e-8b7c-58fe147a54c1
+		summarizeBy: none
+		sourceColumn: issue_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimension
+		dataType: string
+		lineageTag: 1cc81c70-605a-4d09-8627-c87e3422331a
+		summarizeBy: none
+		sourceColumn: dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_table
+		dataType: string
+		lineageTag: e9e92152-a52c-4d96-ba96-c97482c2e06e
+		summarizeBy: none
+		sourceColumn: affected_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_count
+		dataType: int64
+		formatString: 0
+		lineageTag: c2bbd1c0-62eb-44bb-a262-fbf3b4a606f8
+		summarizeBy: sum
+		sourceColumn: issue_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_risk
+		dataType: string
+		lineageTag: 0e4e6d95-6fd9-44a2-b644-049caf11c456
+		summarizeBy: none
+		sourceColumn: business_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column validation_needed
+		dataType: string
+		lineageTag: d4face9b-dba6-4b6f-96dc-871dc90beace
+		summarizeBy: none
+		sourceColumn: validation_needed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_issue_register = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Grit\Documents\GitHub\Funnel-Analytics-Mini-Project\data\outputs\dq_issue_register.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"issue_name", type text}, {"dimension", type text}, {"affected_table", type text}, {"issue_count", Int64.Type}, {"business_risk", type text}, {"validation_needed", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

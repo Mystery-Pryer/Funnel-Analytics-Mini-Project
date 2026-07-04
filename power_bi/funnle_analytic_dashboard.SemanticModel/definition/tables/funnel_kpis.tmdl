@@ -1,0 +1,120 @@
+table funnel_kpis
+	lineageTag: a99ced95-4a94-4d34-8d61-761d694ff8e2
+
+	measure Visitors =
+			
+			CALCULATE (
+			    MAX ( 'funnel_kpis'[value] ),
+			    'funnel_kpis'[metric] = "Visitors"
+			)
+		formatString: 0
+		lineageTag: 18548658-cbdd-4575-9f98-cc28ac709ff6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Conversations =
+			
+			CALCULATE (
+			    MAX ( 'funnel_kpis'[value] ),
+			    'funnel_kpis'[metric] = "Visitors with conversation"
+			)
+		formatString: 0
+		lineageTag: afe85444-4364-4412-83c6-46be3424e272
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Demos Scheduled' =
+			
+			CALCULATE (
+			    MAX ( 'funnel_kpis'[value] ),
+			    'funnel_kpis'[metric] = "Visitors with demo scheduled"
+			)
+		formatString: 0
+		lineageTag: c44dbd0c-f17e-4e2a-a24c-4147bf7afb39
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Demos Completed' =
+			
+			CALCULATE (
+			    MAX ( 'funnel_kpis'[value] ),
+			    'funnel_kpis'[metric] = "Visitors with demo completed"
+			)
+		formatString: 0
+		lineageTag: cb7a6cca-9583-4aed-ad4d-016ecc9e1f01
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Closed Won' =
+			
+			CALCULATE (
+			    MAX ( 'funnel_kpis'[value] ),
+			    'funnel_kpis'[metric] = "Closed won deals"
+			)
+		formatString: 0
+		lineageTag: 75396f1c-15c4-4ccc-8990-4e939be9a325
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Clean Revenue' =
+			
+			CALCULATE (
+			    MAX ( 'funnel_kpis'[value] ),
+			    'funnel_kpis'[metric] = "Clean won revenue"
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 2d218163-f147-464d-9972-853f99d85c4e
+
+	column metric
+		dataType: string
+		lineageTag: ffe07037-bb09-409e-b68c-d2cd4758c5b6
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: 9cc8be85-ea8b-4e5d-92ec-f9971d301d33
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column metric_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 35ad3519-7f75-4298-b6d2-4f3880e1bbc5
+		summarizeBy: sum
+		sourceColumn: metric_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition funnel_kpis = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Grit\Documents\GitHub\Funnel-Analytics-Mini-Project\data\outputs\funnel_kpis.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"metric", type text}, {"value", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "metric_sort", each if [metric] = "Visitors" then 1
+				else if [metric] = "Visitors with conversation" then 2
+				else if [metric] = "Visitors with demo scheduled" then 3
+				else if [metric] = "Visitors with demo completed" then 4
+				else if [metric] = "Closed won deals" then 5
+				else if [metric] = "Clean won revenue" then 6
+				else if [metric] = "Visitor to conversation rate" then 7
+				else if [metric] = "Conversation to demo rate" then 8
+				else if [metric] = "Demo completion rate" then 9
+				else if [metric] = "Demo to close won rate" then 10
+				else 99),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"metric_sort", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

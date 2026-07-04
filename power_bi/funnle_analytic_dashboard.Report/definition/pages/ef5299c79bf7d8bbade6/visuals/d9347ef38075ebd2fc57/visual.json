@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "d9347ef38075ebd2fc57",
+  "position": {
+    "x": 32,
+    "y": 104,
+    "width": 186,
+    "height": 96,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "funnel_kpis"
+                    }
+                  },
+                  "Property": "Visitors"
+                }
+              },
+              "queryRef": "funnel_kpis.Visitors",
+              "nativeQueryRef": "Visitors"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "funnel_kpis"
+                  }
+                },
+                "Property": "Visitors"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e964549811ee16ee2890",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "funnel_kpis"
+              }
+            },
+            "Property": "Visitors"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

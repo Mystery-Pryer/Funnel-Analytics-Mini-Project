@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "8c2a5356b713ded7a1e1",
+  "position": {
+    "x": 234,
+    "y": 104,
+    "width": 186,
+    "height": 96,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "funnel_kpis"
+                    }
+                  },
+                  "Property": "Conversations"
+                }
+              },
+              "queryRef": "funnel_kpis.Conversations",
+              "nativeQueryRef": "Conversations"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "funnel_kpis"
+                  }
+                },
+                "Property": "Conversations"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c7dff4cfebe9fc54846f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "funnel_kpis"
+              }
+            },
+            "Property": "Conversations"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

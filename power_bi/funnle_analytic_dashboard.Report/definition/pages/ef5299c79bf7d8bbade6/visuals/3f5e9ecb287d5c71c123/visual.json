@@ -1,0 +1,325 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "3f5e9ecb287d5c71c123",
+  "position": {
+    "x": 452,
+    "y": 224,
+    "width": 420,
+    "height": 214,
+    "z": 10000,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_recommendations"
+                    }
+                  },
+                  "Property": "Week Axis"
+                }
+              },
+              "queryRef": "weekly_recommendations.Week Axis",
+              "nativeQueryRef": "Week Axis",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "high_intent_visitors"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.high_intent_visitors)",
+              "nativeQueryRef": "Sum of high_intent_visitors"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "high_intent_with_conversation"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.high_intent_with_conversation)",
+              "nativeQueryRef": "Sum of high_intent_with_conversation"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "conversations"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.conversations)",
+              "nativeQueryRef": "Sum of conversations"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "revenue"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.revenue)",
+              "nativeQueryRef": "Sum of revenue"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "recommendation"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(weekly_recommendations.recommendation)",
+              "nativeQueryRef": "First recommendation"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "high_intent_no_followup"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.high_intent_no_followup)",
+              "nativeQueryRef": "Sum of high_intent_no_followup"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "Week Axis"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Weekly High-Intent Follow-Up Gap'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "80f220c720b50df35c06",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "high_intent_no_followup"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fb61b1b6d3850cc76eb5",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "high_intent_visitors"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "093c5e1587529ab0a4e5",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "high_intent_with_conversation"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2931b4df7f6c2f1666a3",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "conversations"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "36f151c30b6fb8832c4b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "revenue"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "370807a1c3ef9da38018",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "recommendation"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "17d5d43328c3193d0f4f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "weekly_recommendations"
+              }
+            },
+            "Property": "Week Axis"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

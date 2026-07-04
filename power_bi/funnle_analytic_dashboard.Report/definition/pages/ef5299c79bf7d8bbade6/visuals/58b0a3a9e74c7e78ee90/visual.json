@@ -1,0 +1,290 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "58b0a3a9e74c7e78ee90",
+  "position": {
+    "x": 32,
+    "y": 462,
+    "width": 1216,
+    "height": 246,
+    "z": 10001,
+    "tabOrder": 10001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_recommendations"
+                    }
+                  },
+                  "Property": "Week Axis"
+                }
+              },
+              "queryRef": "weekly_recommendations.Week Axis",
+              "nativeQueryRef": "Week Axis"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "high_intent_no_followup"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.high_intent_no_followup)",
+              "nativeQueryRef": "Sum of high_intent_no_followup"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "demos"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.demos)",
+              "nativeQueryRef": "Sum of demos"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "wins"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.wins)",
+              "nativeQueryRef": "Sum of wins"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_recommendations"
+                        }
+                      },
+                      "Property": "revenue"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_recommendations.revenue)",
+              "nativeQueryRef": "Sum of revenue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_recommendations"
+                    }
+                  },
+                  "Property": "recommendation"
+                }
+              },
+              "queryRef": "weekly_recommendations.recommendation",
+              "nativeQueryRef": "recommendation"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "recommendation"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Weekly Recommendations'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9045fd13e13ddd813e66",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "high_intent_no_followup"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "10d78e63479c25e70dc6",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "demos"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6c558d131fe872d05964",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "wins"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e646d7c19f03d2bdf154",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_recommendations"
+                  }
+                },
+                "Property": "revenue"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e697fbb0ae8469150397",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "weekly_recommendations"
+              }
+            },
+            "Property": "recommendation"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9d47e295ad0dd28cb3cd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "weekly_recommendations"
+              }
+            },
+            "Property": "Week Axis"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

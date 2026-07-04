@@ -1,0 +1,10 @@
+relationship 0d9a360f-66c5-43dc-9f7c-28b44023d99b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: weekly_recommendations.week_start
+	toColumn: LocalDateTable_e84207ee-01c7-4527-b3cf-4d9219efb263.Date
+
+relationship a5797f66-15da-4342-a40d-f32dc1737005
+	joinOnDateBehavior: datePartOnly
+	fromColumn: weekly_recommendations.week_end
+	toColumn: LocalDateTable_b03f4c9e-8f21-4897-bd72-83ccdf6ae734.Date
+

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "14987c61aca75dbb100c",
+  "position": {
+    "x": 840,
+    "y": 104,
+    "width": 186,
+    "height": 96,
+    "z": 4000,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "funnel_kpis"
+                    }
+                  },
+                  "Property": "Closed Won"
+                }
+              },
+              "queryRef": "funnel_kpis.Closed Won",
+              "nativeQueryRef": "Closed Won"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "funnel_kpis"
+                  }
+                },
+                "Property": "Closed Won"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cf8d5181244c957edf99",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "funnel_kpis"
+              }
+            },
+            "Property": "Closed Won"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

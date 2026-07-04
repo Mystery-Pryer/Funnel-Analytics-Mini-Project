@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "69fdd91f00eb1b58326a",
+  "position": {
+    "x": 436,
+    "y": 104,
+    "width": 186,
+    "height": 96,
+    "z": 2000,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "funnel_kpis"
+                    }
+                  },
+                  "Property": "Demos Scheduled"
+                }
+              },
+              "queryRef": "funnel_kpis.Demos Scheduled",
+              "nativeQueryRef": "Demos Scheduled"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "funnel_kpis"
+                  }
+                },
+                "Property": "Demos Scheduled"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4cfb1caa64f8082d719a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "funnel_kpis"
+              }
+            },
+            "Property": "Demos Scheduled"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

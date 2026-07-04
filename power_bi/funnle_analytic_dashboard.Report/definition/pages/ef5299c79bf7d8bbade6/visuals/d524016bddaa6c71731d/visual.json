@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "d524016bddaa6c71731d",
+  "position": {
+    "x": 638,
+    "y": 104,
+    "width": 186,
+    "height": 96,
+    "z": 3000,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "funnel_kpis"
+                    }
+                  },
+                  "Property": "Demos Completed"
+                }
+              },
+              "queryRef": "funnel_kpis.Demos Completed",
+              "nativeQueryRef": "Demos Completed"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "funnel_kpis"
+                  }
+                },
+                "Property": "Demos Completed"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "072d06fab2eaadf083f5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "funnel_kpis"
+              }
+            },
+            "Property": "Demos Completed"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

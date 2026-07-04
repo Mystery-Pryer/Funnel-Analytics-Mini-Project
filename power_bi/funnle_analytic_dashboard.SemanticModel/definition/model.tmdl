@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dq_issue_register","funnel_kpis","weekly_recommendations"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dq_issue_register
+ref table funnel_kpis
+ref table weekly_recommendations
+ref table DateTableTemplate_14a08ffd-c787-4b78-b96c-01d18baa0b9b
+ref table LocalDateTable_e84207ee-01c7-4527-b3cf-4d9219efb263
+ref table LocalDateTable_b03f4c9e-8f21-4897-bd72-83ccdf6ae734
+
+ref cultureInfo en-US
+

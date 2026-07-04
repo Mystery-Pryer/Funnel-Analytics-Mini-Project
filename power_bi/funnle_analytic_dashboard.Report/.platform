@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "funnle_analytic_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "652a8c37-ffa8-4258-ae5a-42a54dc0c3db"
+  }
+}
