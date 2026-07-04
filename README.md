@@ -60,6 +60,37 @@ Visitor -> Conversation -> Demo -> Close
 
 `intent_score` is a synthetic page-based score used to flag high-intent visitors before checking whether a sales conversation occurred. It is not a machine learning model; it is a transparent simulation rule for this portfolio dataset. More detail is available in the [data dictionary](docs/data_dictionary.md).
 
+## Synthetic Intent Score Logic
+
+The project simulates buying intent from website behavior before checking whether sales follow-up happened.
+
+The scoring pattern is:
+
+```text
+page viewed -> base intent score -> random variation -> final intent_score
+```
+
+Example scoring logic:
+
+| Visitor behavior | Intent idea |
+|---|---|
+| Homepage visit | Low general interest |
+| Docs or FAQ page | Research intent |
+| Case studies page | Looking for proof or examples |
+| Pricing page | High commercial intent |
+| Demo page | Very high demo intent |
+| Product/AI-agent page | High product interest |
+
+After assigning the page-based base score, the generator adds random variation so visitors on the same page do not all receive the exact same score. The final score is kept between 1 and 100.
+
+In preprocessing, visitors are flagged as high-intent when:
+
+```text
+intent_score >= 75
+```
+
+Conversation records are intentionally kept separate from `intent_score`. The score estimates interest before follow-up, while a conversation record shows that follow-up actually happened. This lets the project identify high-intent visitors who did not receive a sales conversation.
+
 ## Data Quality Dimensions
 
 This project includes checks for:
