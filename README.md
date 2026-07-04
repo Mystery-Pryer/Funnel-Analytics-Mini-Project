@@ -171,14 +171,25 @@ The Power BI dashboard was built manually from the Python-generated output files
 - `data/outputs/dq_issue_register.csv`
 - `data/outputs/weekly_recommendations.csv`
 
-Recommended dashboard artifact locations:
+Dashboard artifacts are stored in:
 
 ```text
-powerbi/Funnel_Analytics_Dashboard.pbix
-docs/images/dashboard_overview.png
+power_bi/
 ```
 
-The screenshot belongs in `docs/images/` because it is documentation evidence. The `.pbix` belongs in `powerbi/` because it is the editable dashboard source file.
+Key files:
+
+- `power_bi/funnle_analytic_dashboard.pbix`
+- `power_bi/funnle_analytic_dashboard.pbip`
+- `power_bi/funnle_analytic_dashboard.Report/`
+- `power_bi/funnle_analytic_dashboard.SemanticModel/`
+- `power_bi/dashboard.png`
+
+Dashboard preview:
+
+![Power BI Funnel Dashboard](power_bi/dashboard.png)
+
+The `.pbix` file is the editable Power BI Desktop artifact. The `.pbip`, `.Report`, and `.SemanticModel` files provide a source-control-friendly Power BI project structure.
 
 The dashboard design is documented in [docs/dashboard_wireframe.md](docs/dashboard_wireframe.md).
 
@@ -277,8 +288,8 @@ This repository is a strong match for a Data Analytics / AI Agent Intern applica
 
 Next recommended polish items:
 
-1. Add the local Power BI `.pbix` file to `powerbi/Funnel_Analytics_Dashboard.pbix`.
-2. Add the dashboard screenshot to `docs/images/dashboard_overview.png`.
+1. Optionally move the dashboard screenshot to `docs/images/dashboard_overview.png` later.
+2. Optionally rename the Power BI artifacts to a cleaner portfolio naming convention later.
 3. Run the SQL scripts in a SQL Server tool and save a result screenshot.
 
 ## Status
