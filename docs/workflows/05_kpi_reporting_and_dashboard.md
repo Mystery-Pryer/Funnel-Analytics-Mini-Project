@@ -1,10 +1,10 @@
-# Workflow 05: KPI Reporting and Dashboard
+# Workflow 05: KPI Reporting, Dashboard, and Automation Handoff
 
 ## Purpose
 
-This note explains how the project turns cleaned evidence into business-facing metrics and dashboard planning.
+This note explains how the project turns cleaned evidence into business-facing metrics, dashboard planning, and automation-ready follow-up actions.
 
-The goal is not only to show numbers. The goal is to show whether the funnel is working and whether the data behind the funnel can be trusted.
+The goal is not only to show numbers. The goal is to show whether the funnel is working, whether the data behind the funnel can be trusted, and what action the team should take next.
 
 ## Important lineage note
 
@@ -23,10 +23,12 @@ build_funnel_kpis()
 
 The SQL KPI files are still useful, but they are companion investigation and validation scripts. They help practice and validate the logic in SQL Server style.
 
-## Main result-producing file
+## Main result-producing files
 
 ```text
 scripts/preprocess_funnel_data.py
+scripts/generate_followup_alerts.py
+scripts/generate_ai_agent_tasks.py
 ```
 
 ## Main SQL validation files
@@ -44,6 +46,8 @@ Use `sql/05_reconcile_python_outputs.sql` when you want SQL to mirror the exact 
 data/outputs/funnel_kpis.csv
 data/outputs/weekly_recommendations.csv
 data/outputs/dq_issue_register.csv
+data/outputs/followup_alerts.csv
+data/outputs/ai_agent_tasks.csv
 ```
 
 ## Main dashboard planning file
@@ -106,7 +110,7 @@ A SQL query must use the same rules if it wants to reproduce the saved KPI outpu
 
 ## Dashboard design
 
-The planned dashboard should include:
+The dashboard includes:
 
 - Top KPI row.
 - Funnel view.
@@ -127,6 +131,23 @@ data/outputs/weekly_recommendations.csv
 ```
 
 Do not start with all raw tables. The output files are already easier to visualize.
+
+## Automation handoff
+
+The dashboard identifies business risks. The automation scripts turn those risks into reviewable outputs:
+
+```text
+data/outputs/followup_alerts.csv
+data/outputs/ai_agent_tasks.csv
+```
+
+This follows the pattern:
+
+```text
+Dashboard insight -> alert/task queue -> human review -> sales follow-up action
+```
+
+The current automation is local and lightweight. In production, the same logic could connect to a CRM, workflow automation tool, Slack/email, or an LLM-powered agent.
 
 ## Recommended first dashboard page
 
@@ -183,7 +204,7 @@ A beginner may create a beautiful dashboard before checking if the data is relia
 A better approach is:
 
 ```text
-DQ checks first -> KPI calculation second -> dashboard third
+DQ checks first -> KPI calculation second -> dashboard third -> automation handoff fourth
 ```
 
 ## Interview explanation
@@ -191,5 +212,5 @@ DQ checks first -> KPI calculation second -> dashboard third
 Use this explanation:
 
 ```text
-The saved KPI CSV is produced by the Python preprocessing script. SQL is used as a companion validation layer to test the same funnel logic and business rules. The dashboard should start from the output files first because those files already apply the current project cleaning and KPI rules.
+The saved KPI CSV is produced by the Python preprocessing script. SQL is used as a companion validation layer to test the same funnel logic and business rules. The dashboard starts from output files because those files already apply the project cleaning and KPI rules. The automation layer then turns weekly recommendations into alerts and AI-agent task queue outputs for review.
 ```
