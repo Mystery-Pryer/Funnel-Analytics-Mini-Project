@@ -14,7 +14,7 @@ Sales and growth teams rely on funnel dashboards to answer revenue questions:
 - Where do high-intent visitors drop off?
 - Are demos and closed-won revenue being reported accurately?
 - Can an A/B test be trusted if the underlying tracking data is messy?
-- Can analytics findings be turned into a simple operational follow-up alert?
+- Can analytics findings be turned into a simple operational follow-up alert or AI-agent task queue?
 
 This project investigates those questions from a Data Quality / Data Wrangling Analyst point of view. The core mindset is:
 
@@ -145,12 +145,12 @@ These results come from the current generated synthetic dataset in `data/outputs
 6. Calculate funnel KPIs and A/B experiment metrics.
 7. Create stakeholder-ready findings and weekly recommendations.
 8. Build a Power BI dashboard from the generated CSV outputs.
-9. Generate a lightweight follow-up alert output from the weekly recommendations.
+9. Generate follow-up alerts and an AI-agent task queue prototype from the weekly recommendations.
 10. Document talking points for internship interviews.
 
 ## Workflow Documentation
 
-For a deeper explanation of how the project moves from raw CSVs to profiling, cleaning, SQL checks, KPI outputs, and dashboard planning, see:
+For a deeper explanation of how the project moves from raw CSVs to profiling, cleaning, SQL checks, KPI outputs, dashboarding, and automation, see:
 
 - [Result lineage](docs/result_lineage.md)
 - [End-to-end workflow](docs/end_to_end_workflow.md)
@@ -193,9 +193,9 @@ The `.pbix` file is the editable Power BI Desktop artifact. The `.pbip`, `.Repor
 
 The dashboard design is documented in [docs/dashboard_wireframe.md](docs/dashboard_wireframe.md).
 
-## Automation Demo
+## Automation and AI-Agent Task Queue Demo
 
-The automation demo turns the weekly recommendation output into an operational follow-up alert.
+The automation layer turns weekly recommendation output into operational review files.
 
 Input:
 
@@ -203,25 +203,29 @@ Input:
 data/outputs/weekly_recommendations.csv
 ```
 
-Script:
+Scripts:
 
 ```text
 scripts/generate_followup_alerts.py
+scripts/generate_ai_agent_tasks.py
 ```
 
-Output:
+Outputs:
 
 ```text
 data/outputs/followup_alerts.csv
+data/outputs/ai_agent_tasks.csv
 ```
 
-Business rule:
+Business rules:
 
 ```text
 high_intent_no_followup > 0
+
+demos > 0 and wins == 0
 ```
 
-Business meaning: high-intent visitors with no conversation may represent missed sales follow-up. The automation converts that analytics finding into a simple alert/recommendation file for weekly review.
+Business meaning: high-intent visitors with no conversation may represent missed sales follow-up. Demo weeks with no wins may need conversion or no-show review. The automation converts those findings into alert and task-queue files for weekly review.
 
 ## How To Run
 
@@ -243,10 +247,11 @@ Clean and profile the data:
 python scripts/preprocess_funnel_data.py
 ```
 
-Generate follow-up alerts:
+Generate automation outputs:
 
 ```bash
 python scripts/generate_followup_alerts.py
+python scripts/generate_ai_agent_tasks.py
 ```
 
 Review generated outputs:
@@ -256,6 +261,7 @@ Review generated outputs:
 - `data/outputs/funnel_kpis.csv`
 - `data/outputs/weekly_recommendations.csv`
 - `data/outputs/followup_alerts.csv`
+- `data/outputs/ai_agent_tasks.csv`
 
 ## What This Project Demonstrates
 
@@ -267,8 +273,8 @@ This project demonstrates portfolio-ready practice in:
 - Translating data defects into business risks
 - Calculating funnel metrics
 - Building a Power BI dashboard from generated analytics outputs
-- Creating a lightweight automation prototype from analytics findings
-- Preparing dashboard requirements
+- Creating lightweight automation outputs from analytics findings
+- Prototyping an AI-agent task queue for future workflow integration
 - Using AI prompts as analysis support, not as a replacement for validation
 - Explaining findings in a revenue-focused way
 
@@ -276,7 +282,7 @@ This project demonstrates portfolio-ready practice in:
 
 **Question:** Why did you add the automation demo?
 
-**Strong answer:** I added it to show that the project does not stop at dashboard reporting. The dashboard identifies a business risk: high-intent visitors with no follow-up. The automation turns that finding into an alert file that a team could review before a weekly pipeline meeting. It is intentionally lightweight for a portfolio project, but it shows how analytics can support action.
+**Strong answer:** I added it to show that the project does not stop at dashboard reporting. The dashboard identifies business risks such as high-intent visitors with no follow-up and demo weeks with no wins. The automation turns those findings into alert and task-queue files that a team could review before a weekly pipeline meeting. It is intentionally lightweight for a portfolio project, but it shows how analytics can support action and future AI-agent workflows.
 
 **Question:** Why did you include both a Power BI file and a dashboard screenshot?
 
@@ -284,14 +290,14 @@ This project demonstrates portfolio-ready practice in:
 
 ## Portfolio Review Status
 
-This repository is a strong match for a Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, Power BI dashboarding, lightweight automation, and AI-assisted analysis prompts.
+This repository is submission-ready as a portfolio project for a Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, Power BI dashboarding, lightweight automation, and AI-agent task queue thinking.
 
-Next recommended polish items:
+Optional polish items:
 
-1. Optionally move the dashboard screenshot to `docs/images/dashboard_overview.png` later.
-2. Optionally rename the Power BI artifacts to a cleaner portfolio naming convention later.
+1. Rename the Power BI artifacts from `funnle_analytic_dashboard` to `funnel_analytics_dashboard` later.
+2. Move the dashboard screenshot to `docs/images/dashboard_overview.png` later.
 3. Run the SQL scripts in a SQL Server tool and save a result screenshot.
 
 ## Status
 
-In Progress / Portfolio project
+Submission-ready portfolio project
