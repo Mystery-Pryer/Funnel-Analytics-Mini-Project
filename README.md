@@ -146,7 +146,7 @@ These results come from the current generated synthetic dataset in `data/outputs
 7. Create stakeholder-ready findings and weekly recommendations.
 8. Build a Power BI dashboard from the generated CSV outputs.
 9. Generate follow-up alerts and an AI-agent task queue prototype from the weekly recommendations.
-10. Document talking points for internship interviews.
+10. Document the workflow, result lineage, and dashboard design.
 
 ## Workflow Documentation
 
@@ -160,7 +160,6 @@ For a deeper explanation of how the project moves from raw CSVs to profiling, cl
 - [SQL data quality investigation](docs/workflows/04_sql_data_quality_investigation.md)
 - [KPI reporting and dashboard](docs/workflows/05_kpi_reporting_and_dashboard.md)
 - [Automation demo](docs/automation_demo.md)
-- [Job alignment note](docs/job_alignment_data_analytics_ai_intern.md)
 
 SQL reconciliation for the Python-generated outputs is available in [`sql/05_reconcile_python_outputs.sql`](sql/05_reconcile_python_outputs.sql).
 
@@ -266,7 +265,7 @@ Review generated outputs:
 
 ## What This Project Demonstrates
 
-This project demonstrates portfolio-ready practice in:
+This project demonstrates practice in:
 
 - Building synthetic business data safely
 - Data profiling and cleaning with pandas
@@ -279,26 +278,9 @@ This project demonstrates portfolio-ready practice in:
 - Using AI prompts as analysis support, not as a replacement for validation
 - Explaining findings in a revenue-focused way
 
-## Interview Framing
+## Limitations and Future Improvements
 
-**Question:** Why did you add the automation demo?
-
-**Strong answer:** I added it to show that the project does not stop at dashboard reporting. The dashboard identifies business risks such as high-intent visitors with no follow-up and demo weeks with no wins. The automation turns those findings into alert and task-queue files that a team could review before a weekly pipeline meeting. It is intentionally lightweight for a portfolio project, but it shows how analytics can support action and future AI-agent workflows.
-
-**Question:** Why did you include both a Power BI file and a dashboard screenshot?
-
-**Strong answer:** The `.pbix` is the working Power BI artifact, but GitHub cannot preview it directly. The screenshot lets reviewers immediately see the reporting layer, while the `.pbix` allows deeper inspection if someone wants to open the dashboard in Power BI Desktop.
-
-## Portfolio Review Status
-
-This repository is submission-ready as a portfolio project for a Data Analytics / AI Agent Intern application because it mirrors a Visitor -> Conversation -> Demo -> Close funnel and connects SQL, pandas, data quality checks, KPI reporting, Power BI dashboarding, lightweight automation, and AI-agent task queue thinking.
-
-Optional polish items:
-
-1. Rename the Power BI artifacts from `funnle_analytic_dashboard` to `funnel_analytics_dashboard` later.
-2. Move the dashboard screenshot to `docs/images/dashboard_overview.png` later.
-3. Run the SQL scripts in a SQL Server tool and save a result screenshot.
-
-## Status
-
-Submission-ready portfolio project
+- The dataset is synthetic and designed for portfolio demonstration, not production decision-making.
+- The automation scripts create local CSV outputs and do not currently send tasks to a CRM or workflow tool.
+- A production version could connect the task queue to HubSpot, Pipedrive, Slack/email, Zapier, Make, n8n, or an LLM workflow.
+- A future version could add predictive lead scoring, transcript analysis, or deployed dashboard refresh automation.
