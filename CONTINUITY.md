@@ -85,3 +85,8 @@ Do not claim completion when required outputs exist only locally, validation fai
 ## Clean-machine test
 
 Periodically clone the repository into an empty directory, install dependencies from committed instructions, regenerate the synthetic data and outputs, and compare results with documented lineage. Record missing dependencies, hidden manual steps, path assumptions, Power BI limitations, and non-reproducible outputs as continuity defects.
+
+
+## Coordinated DQE safeguards
+
+Read `governance/managed_repository_scope.md` and `governance/promotion_manifest_standard.md`. Safety, privacy, authorization, and non-destructive constraints always govern. Current explicit user intent governs intended changes; verified remote state governs facts and progress. For dirty checkouts, leave existing files untouched and use an isolated worktree when safe. Never reset, rebase, force-push, auto-stash, overwrite, discard, or silently merge work.
