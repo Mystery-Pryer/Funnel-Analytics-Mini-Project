@@ -77,13 +77,20 @@ def rebuilt(tmp_path_factory):
     return workspace
 
 
+def normalise_line_endings(raw: bytes) -> bytes:
+    """Compare content, not the platform's line ending convention."""
+    return raw.replace(b"\r\n", b"\n")
+
+
 def test_rebuild_is_byte_identical_to_committed_outputs(rebuilt):
     """The committed outputs are exactly what the pipeline produces today."""
     for name in OUTPUT_FILES:
-        committed = (OUTPUT_DIR / name).read_bytes()
+        committed = normalise_line_endings((OUTPUT_DIR / name).read_bytes())
         rebuilt_file = rebuilt / "data" / "outputs" / name
         assert rebuilt_file.exists(), f"{name} was not produced by the pipeline"
-        assert rebuilt_file.read_bytes() == committed, f"{name} differs from a fresh run"
+        assert normalise_line_endings(rebuilt_file.read_bytes()) == committed, (
+            f"{name} differs from a fresh run"
+        )
 
 
 def test_run_metadata_records_the_run(tmp_path_factory):
