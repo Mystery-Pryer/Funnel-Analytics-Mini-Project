@@ -90,3 +90,29 @@ Periodically clone the repository into an empty directory, install dependencies 
 ## Coordinated DQE safeguards
 
 Read `governance/managed_repository_scope.md` and `governance/promotion_manifest_standard.md`. Safety, privacy, authorization, and non-destructive constraints always govern. Current explicit user intent governs intended changes; verified remote state governs facts and progress. For dirty checkouts, leave existing files untouched and use an isolated worktree when safe. Never reset, rebase, force-push, auto-stash, overwrite, discard, or silently merge work.
+
+## Current project state
+
+Verified on the working tree against the committed outputs.
+
+| Item | State |
+|---|---|
+| Reporting cutoff | `2026-04-30` |
+| Generator seed | 42 |
+| Pipeline | `scripts/generate_funnel_data.py` -> `preprocess_funnel_data.py` -> alerts, tasks, dashboard render |
+| Outputs | 13 files in `data/outputs/`, all regenerated and committed |
+| Headline funnel | 642 visitors, 302 conversations, 124 demos scheduled, 81 completed, 26 closed won (22 with a usable value), 204,000 clean won revenue |
+| Data quality register | 15 checks, every one of them firing |
+| SQL layer | Executed against SQL Server Express; the reconciliation matches the Python outputs on all KPIs, all issue counts, the weekly totals, and the lead source table |
+| Tests | `python -m pytest tests -q` rebuilds the pipeline in a temporary folder and compares it with the committed outputs |
+| Dashboard | Power BI project `power_bi/funnel_analytic_dashboard.pbip`; the preview image is generated from `data/outputs/` |
+
+## Exact next actions
+
+1. Open the `.pbip` project in Power BI Desktop and save it back as a `.pbix` for reviewers without Power BI Desktop.
+2. Add a significance test or a power calculation to the A/B readout.
+3. Add a scheduled refresh so the dashboard is not refreshed by hand.
+4. Post the follow-up alerts into a real workflow tool.
+
+Until then, treat the dashboard as a `.pbip` project and the A/B result as
+descriptive only.

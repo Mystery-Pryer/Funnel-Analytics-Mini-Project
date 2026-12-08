@@ -1,78 +1,115 @@
 # Dashboard Wireframe
 
+The dashboard as built. The interactive version is the Power BI project in
+`power_bi/`; the preview image `power_bi/dashboard.png` is rendered from the
+same output files by `scripts/render_dashboard_preview.py`.
+
 ## Page Title
 
+```text
 SaaS Funnel Quality & Revenue Dashboard
+Visitor -> Conversation -> Demo -> Close | reporting cutoff 2026-04-30
+```
 
 ## Top KPI Row
 
-- Visitors
-- Visitor-to-conversation rate
-- Conversation-to-demo rate
-- Demo completion rate
-- Closed-won deals
-- Clean won revenue
+Six cards, all driven by `data/outputs/funnel_kpis.csv`:
 
-## Funnel View
+| Card | Value |
+|---|---:|
+| Visitors | 642 |
+| Conversations | 302 |
+| Demos Scheduled | 124 |
+| Demos Completed | 81 |
+| Closed Won | 26 |
+| Clean Revenue | $204K |
 
-Visual: horizontal or vertical funnel.
+## Funnel Progression
 
-Stages:
+Horizontal bar chart, one bar per funnel stage:
 
 ```text
-Visitors -> Conversations -> Demos Scheduled -> Demos Completed -> Closed Won
+Visitors -> Conversations -> Demos scheduled -> Demos completed -> Closed won
 ```
 
-## Data Quality Health Panel
+Source: `funnel_kpis.csv`, first five metrics.
 
-Show issue counts by dimension:
+## Weekly Follow-Up Gap
 
-- Completeness
-- Validity
-- Conformity
-- Referential integrity
-- Uniqueness
-- Timeliness
-- Consistency
+Column chart of `high_intent_no_followup` per week, from
+`weekly_recommendations.csv`.
+
+This is the operational question behind the whole project: which weeks did
+sales leave revenue-ready visitors without a conversation.
+
+## Data Quality Issues
+
+Horizontal bar chart of the ten largest issues by row count, from
+`dq_issue_register.csv`.
+
+## Weekly Recommendations
+
+Table, sorted by week:
+
+| Column | Source |
+|---|---|
+| Week | `visit_week` |
+| High-intent no follow-up | `high_intent_no_followup` |
+| Demos | `demos` |
+| Wins | `wins` |
+| Revenue | `revenue` |
 
 ## Lead Source Performance
 
-Table:
+Table, from `lead_source_performance.csv`:
 
-- Lead source
-- Visitors
-- Conversations
-- Demos
-- Closed won deals
-- Won revenue
-- Conversion rate
-
-## High-Intent Follow-Up Gap
-
-Table:
-
-- Week
-- High-intent visitors
-- Visitors with conversation
-- High-intent visitors without follow-up
-- Recommended action
+| Column | Source |
+|---|---|
+| Lead source | `lead_source` |
+| Visitors | `visitors` |
+| Conversations | `visitors_with_conversation` |
+| Demos | `visitors_with_demo` |
+| Won | `closed_won_deals` |
+| Revenue | `won_revenue` |
+| Conv. rate | `visitor_to_conversation_rate` |
 
 ## A/B Experiment Readout
 
-Table:
+Table, from `experiment_readout.csv`:
 
-- Variant
-- Assigned visitors
-- Conversation rate
-- Demo rate
-- Win rate
-- Revenue per assigned visitor
-- Excluded invalid assignment count
+| Column | Source |
+|---|---|
+| Variant | `variant` |
+| Assigned | `assigned_visitors` |
+| Conversations | `visitors_with_conversation` |
+| Demos | `visitors_with_demo` |
+| Won | `closed_won_deals` |
+| Revenue | `won_revenue` |
+| Win rate | `win_rate` |
 
-## Recommendation Box
+## Data Quality Issue Register
 
-Use the weekly output to write one short recommendation:
+Table with the issue, its dimension, and the number of rows affected, from
+`dq_issue_register.csv`.
+
+## Recommendation Text
+
+Each week carries one recommended action, for example:
 
 ```text
-Prioritize same-week follow-up for high-intent visitors before increasing paid traffic spend.
+Prioritize same-week follow-up for high-intent visitors before adding more paid traffic.
 ```
+
+The rule behind it is in `scripts/preprocess_funnel_data.py`:
+`high_intent_no_followup > 5` picks the follow-up message, otherwise the
+message is about demo and revenue value completeness.
+
+## Rules the Dashboard Follows
+
+- Every figure comes from a file in `data/outputs/`. Nothing is typed in.
+- A win is any closed-won deal. Revenue only counts the deals that also carry
+  a usable value, which is why `Closed Won` (26) and `Clean Revenue` (204K)
+  are different numbers.
+- The reporting cutoff is `2026-04-30`. Future-dated records are excluded
+  from every view and counted as a defect.
+- The weekly table is sorted by week, not by the recommendation text.

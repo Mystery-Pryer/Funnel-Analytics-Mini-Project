@@ -1,0 +1,118 @@
+table experiment_readout
+	lineageTag: 5180c538-bd9f-b67f-2713-730c6409a611
+
+	column variant
+		dataType: string
+		lineageTag: aa7ac8cd-5e0a-6993-a177-746279cc00d2
+		summarizeBy: none
+		sourceColumn: variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column assigned_visitors
+		dataType: int64
+		formatString: 0
+		lineageTag: 81cb16dc-4d0c-7f74-1988-8e6e4a817cf5
+		summarizeBy: sum
+		sourceColumn: assigned_visitors
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitors_with_conversation
+		dataType: int64
+		formatString: 0
+		lineageTag: 3da23fb6-ddd3-e580-2e64-60b8921b0697
+		summarizeBy: sum
+		sourceColumn: visitors_with_conversation
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitors_with_demo
+		dataType: int64
+		formatString: 0
+		lineageTag: ccd484d1-5bea-d2e4-5d54-f98ec5b5b962
+		summarizeBy: sum
+		sourceColumn: visitors_with_demo
+
+		annotation SummarizationSetBy = Automatic
+
+	column closed_won_deals
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bb097b8-5881-f6aa-ce21-318632c8dfe4
+		summarizeBy: sum
+		sourceColumn: closed_won_deals
+
+		annotation SummarizationSetBy = Automatic
+
+	column won_revenue
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 849ba643-4703-49cc-01e0-ac8a73647fbd
+		summarizeBy: sum
+		sourceColumn: won_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversation_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 925aef86-df55-c9b0-e8f4-b07de001a106
+		summarizeBy: none
+		sourceColumn: conversation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column demo_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4c1630e9-bbbc-1d7d-c785-faff77abee85
+		summarizeBy: none
+		sourceColumn: demo_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column win_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: cdea7c7b-5ac1-ca1e-5032-7fd4cc70a3ea
+		summarizeBy: none
+		sourceColumn: win_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_per_assigned_visitor
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: de03bcb2-6ee5-91b7-5b66-cba81bdd3e6d
+		summarizeBy: sum
+		sourceColumn: revenue_per_assigned_visitor
+
+		annotation SummarizationSetBy = Automatic
+
+	column excluded_assignments
+		dataType: int64
+		formatString: 0
+		lineageTag: fd832aee-3d66-5a10-8ad9-508eb535220d
+		summarizeBy: sum
+		sourceColumn: excluded_assignments
+
+		annotation SummarizationSetBy = Automatic
+
+partition experiment_readout = m
+		mode: import
+		source =
+			let
+                Probe = "experiment_readout.csv",
+                Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+                Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+                Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+                Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+                #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+                #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"variant", type text}, {"assigned_visitors", Int64.Type}, {"visitors_with_conversation", Int64.Type}, {"visitors_with_demo", Int64.Type}, {"closed_won_deals", Int64.Type}, {"won_revenue", type number}, {"conversation_rate", type number}, {"demo_rate", type number}, {"win_rate", type number}, {"revenue_per_assigned_visitor", type number}, {"excluded_assignments", Int64.Type}}),
+            in
+                #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

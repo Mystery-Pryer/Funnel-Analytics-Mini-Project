@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b2c3d4e5f60718293a40",
+  "position": {
+    "x": 660,
+    "y": 720,
+    "width": 588,
+    "height": 280,
+    "z": 10003,
+    "tabOrder": 10003
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "variant"
+                }
+              },
+              "queryRef": "experiment_readout.variant",
+              "nativeQueryRef": "variant"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "assigned_visitors"
+                }
+              },
+              "queryRef": "experiment_readout.assigned_visitors",
+              "nativeQueryRef": "assigned_visitors"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "visitors_with_conversation"
+                }
+              },
+              "queryRef": "experiment_readout.visitors_with_conversation",
+              "nativeQueryRef": "visitors_with_conversation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "visitors_with_demo"
+                }
+              },
+              "queryRef": "experiment_readout.visitors_with_demo",
+              "nativeQueryRef": "visitors_with_demo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "closed_won_deals"
+                }
+              },
+              "queryRef": "experiment_readout.closed_won_deals",
+              "nativeQueryRef": "closed_won_deals"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "won_revenue"
+                }
+              },
+              "queryRef": "experiment_readout.won_revenue",
+              "nativeQueryRef": "won_revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "win_rate"
+                }
+              },
+              "queryRef": "experiment_readout.win_rate",
+              "nativeQueryRef": "win_rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experiment_readout"
+                    }
+                  },
+                  "Property": "revenue_per_assigned_visitor"
+                }
+              },
+              "queryRef": "experiment_readout.revenue_per_assigned_visitor",
+              "nativeQueryRef": "revenue_per_assigned_visitor"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'A/B Experiment Readout'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

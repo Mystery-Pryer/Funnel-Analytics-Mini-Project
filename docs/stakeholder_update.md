@@ -16,6 +16,22 @@ This week I reviewed the synthetic SaaS funnel data across visitor, conversation
 4. Some closed-won deals have missing or invalid deal values.
 5. High-intent visitors without follow-up represent a possible revenue opportunity.
 
+## Numbers Behind This Update
+
+Reporting cutoff `2026-04-30`.
+
+| Measure | Value |
+|---|---:|
+| Visitors in the reporting period | 642 |
+| Visitors with a conversation | 302 |
+| Demos scheduled | 124 |
+| Demos completed | 81 |
+| Closed-won deals | 26 |
+| Closed-won deals with a usable value | 22 |
+| Clean won revenue | 204,000 |
+| High-intent visitors with no conversation | 82 |
+| Rows in the data quality issue register | 15 checks, all of them firing |
+
 ## Business Risk
 
 The biggest risk is not just dirty data. The business risk is that leadership could make budget or sales decisions from funnel metrics that overcount demos, understate revenue, or miss high-intent visitors who should have received follow-up.

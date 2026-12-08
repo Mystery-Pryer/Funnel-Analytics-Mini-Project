@@ -1,143 +1,52 @@
 # SaaS Funnel Data Quality & Analytics Mini Project
 
-## Business Context
+A portfolio project that treats a messy sales-funnel dataset as a data quality
+problem, not a reporting problem.
 
-This portfolio project simulates a SaaS sales funnel where website visitors can start a conversation, schedule a demo, and eventually become closed-won customers.
+**Data Quality Engineer | AI Evaluator | Annotation Specialist | Data Analyst**
 
-The project uses synthetic data only. It is not real company data and does not contain credentials, private customer records, or production exports.
+The synthetic dataset models a SaaS funnel where website visitors start a
+conversation, book a demo, and sometimes become closed-won customers. The
+project profiles the raw data, defines the reporting rules once, and then
+proves that a second, independent implementation of the same rules (SQL
+Server) produces the same numbers.
 
-## Problem Statement
+All data is synthetic. No company data, credentials, or production exports
+are included.
 
-Sales and growth teams rely on funnel dashboards to answer revenue questions:
+![Funnel quality and revenue dashboard](power_bi/dashboard.png)
 
-- Which lead sources create qualified pipeline?
-- Where do high-intent visitors drop off?
-- Are demos and closed-won revenue being reported accurately?
-- Can an A/B test be trusted if the underlying tracking data is messy?
-- Can analytics findings be turned into a simple operational follow-up alert or AI-agent task queue?
+## The problem
 
-This project investigates those questions from a Data Quality / Data Wrangling Analyst point of view. The core mindset is:
+Growth and sales teams report on the funnel every week. When the underlying
+tracking data is inconsistent, the numbers look precise but are wrong:
+
+- Which lead sources actually create closed-won revenue?
+- Where do high-intent visitors silently drop off?
+- Are demo and revenue figures inflated by duplicated records?
+- Can an A/B result be trusted when 36 of 360 assignments are invalid?
+
+The investigation frame used throughout the project:
 
 ```text
 rule -> scope -> defect -> SQL evidence -> interpretation -> business risk -> validation needed
 ```
 
-## Tools Used
+## Reporting rules (defined once, used everywhere)
 
-- Python
-- pandas
-- NumPy
-- SQL Server / T-SQL
-- Power BI
-- CSV files
-- Markdown documentation
-- Git and GitHub
+| Rule | Decision | Why |
+|---|---|---|
+| Reporting cutoff | `2026-04-30` | Visits run 1 Jan - 31 Mar; conversations lag up to 96 h and demos up to 12 days, so legitimate activity completes in late April. |
+| Duplicate demos | One row per `demo_id`, first occurrence kept | `demo_id` is the business key of one demo event. |
+| Future records | Excluded from KPIs, still counted as a defect | A record dated after the cutoff has not happened yet. |
+| Conformity | Tested on the raw source value | Testing the cleaned value always returns zero defects and hides the source problem. |
+| Case sensitivity | Exact match for statuses, lead sources, and countries | `QUALIFIED` is a different source value from `Qualified`, and the difference is the defect. |
+| Funnel population | One shared reporting frame | KPI, weekly trend, issue register, lead source, and experiment outputs all read the same population, so no two views can disagree. |
 
-## Dataset Summary
+## Headline results
 
-The synthetic dataset represents a SaaS funnel with these CSV tables:
-
-- `visitors`
-- `conversations`
-- `demos`
-- `deals`
-- `experiments`
-- `sales_reps`
-- `lead_sources`
-
-Raw CSVs are generated in `data/raw/`. Cleaned CSVs and analysis outputs are generated in `data/clean/` and `data/outputs/`.
-
-## Funnel Stages
-
-```text
-Visitor -> Conversation -> Demo -> Close
-```
-
-- Visitor: a website session with source, country, device, page viewed, and intent score.
-- Conversation: a chat or sales follow-up with status and qualification flag.
-- Demo: a scheduled product demo with completion/no-show status.
-- Close: a sales deal with status and deal value.
-
-`intent_score` is a synthetic page-based score used to flag high-intent visitors before checking whether a sales conversation occurred. It is not a machine learning model; it is a transparent simulation rule for this portfolio dataset. More detail is available in the [data dictionary](docs/data_dictionary.md).
-
-## Synthetic Intent Score Logic
-
-The project simulates buying intent from website behavior before checking whether sales follow-up happened.
-
-The scoring pattern is:
-
-```text
-page viewed -> base intent score -> random variation -> final intent_score
-```
-
-Example scoring logic:
-
-| Visitor behavior | Intent idea |
-|---|---|
-| Homepage visit | Low general interest |
-| Docs or FAQ page | Research intent |
-| Case studies page | Looking for proof or examples |
-| Pricing page | High commercial intent |
-| Demo page | Very high demo intent |
-| Product/AI-agent page | High product interest |
-
-After assigning the page-based base score, the generator adds random variation so visitors on the same page do not all receive the exact same score. The final score is kept between 1 and 100.
-
-In preprocessing, visitors are flagged as high-intent when:
-
-```text
-intent_score >= 75
-```
-
-Conversation records are intentionally kept separate from `intent_score`. The score estimates interest before follow-up, while a conversation record shows that follow-up actually happened. This lets the project identify high-intent visitors who did not receive a sales conversation.
-
-## Data Quality Dimensions
-
-This project includes checks for:
-
-- Completeness
-- Validity
-- Conformity and standardization
-- Referential integrity
-- Uniqueness
-- Timeliness
-- Consistency
-
-## Intentional Data Quality Problems
-
-The synthetic data includes realistic issues such as:
-
-- Missing `visitor_id` in downstream tables
-- Conversations with no matching visitor
-- Demos scheduled before conversations
-- Inconsistent demo statuses such as `Completed`, `completed`, `done`, `No Show`, `no_show`, and `missed`
-- Duplicate demo records
-- Null or negative deal values
-- Invalid or blank country values
-- Inconsistent lead source casing
-- Future dates
-- Experiment variants outside A/B
-- Contradictions between `no_show_flag` and `demo_status`
-- Deals closed before demo dates
-- High-intent visitors with no follow-up conversation
-- Non-approved conversation statuses
-
-## Key KPIs
-
-- Visitor count
-- Visitor-to-conversation rate
-- Conversation-to-demo rate
-- Demo completion rate
-- Demo-to-close-won rate
-- Closed-won deals
-- Clean won revenue
-- Revenue by lead source
-- High-intent visitors without follow-up
-- A/B test demo and win rates
-
-## Current Generated Findings
-
-These results come from the current generated synthetic dataset in `data/outputs/`.
+Reporting cutoff `2026-04-30`. Every number below is reproduced by both the
+Python pipeline and the SQL Server validation layer.
 
 ### Funnel snapshot
 
@@ -145,121 +54,92 @@ These results come from the current generated synthetic dataset in `data/outputs
 |---|---:|
 | Valid visitors | 642 |
 | Visitors with conversation | 302 |
-| Visitors with demo scheduled | 125 |
-| Visitors with demo completed | 80 |
-| Closed-won deals | 27 |
+| Visitors with demo scheduled | 124 |
+| Visitors with demo completed | 81 |
+| Closed-won deals | 26 |
+| Closed-won deals with a valid value | 22 |
 | Clean won revenue | 204,000 |
 | Visitor-to-conversation rate | 47.04% |
-| Conversation-to-demo rate | 41.39% |
-| Demo completion rate | 64.00% |
-| Demo-to-close-won rate | 33.75% |
+| Conversation-to-demo rate | 41.06% |
+| Demo completion rate | 65.32% |
+| Demo-to-close-won rate | 32.10% |
 
-### Top data quality / business issues
+### Data quality issue register
 
-| Issue | Count | Why it matters |
+15 checks, every one of them detecting a real defect class in the data.
+
+| Issue | Rows | Business risk |
 |---|---:|---|
-| High-intent visitors with no conversation | 82 | Possible missed revenue-ready visitors. |
-| Future visitor or demo dates | 28 | Current-period dashboard may include activity that has not happened yet. |
-| Missing `visitor_id` in downstream tables | 23 | Later funnel events cannot be tied back to visitor source, intent, or experiment. |
-| Invalid or blank country | 12 | Regional performance and routing analysis may be misleading. |
-| Duplicate demo records | 10 | Demo counts and conversion rates may be inflated. |
-| Closed-won deals with null or negative value | 9 | Revenue reporting may be understated, overstated, or hard to reconcile. |
-| Experiment variants outside A/B | 9 | A/B test readout may include invalid treatment groups. |
+| High-intent visitors with no conversation | 82 | Revenue-ready visitors that sales never followed up with. |
+| Missing `visitor_id` in downstream tables | 23 | Funnel events cannot be tied back to visitor source or intent. |
+| `no_show_flag` contradicts `demo_status` | 22 | No-show reporting depends on which field is trusted. |
+| Non-standard lead source labels | 20 | Revenue splits into duplicate groups, so budget comparison fails. |
+| Future visitor or demo dates | 17 | Dashboards can include activity that has not happened yet. |
+| Invalid or blank country | 12 | Regional performance and routing are misleading. |
+| Non-approved conversation status values | 12 | Qualification rates shift when teams label the same state differently. |
+| Non-standard demo status values | 12 | Completed-demo counts split across several labels for one meaning. |
+| Downstream records with no matching visitor | 12 | Sales activity counted without a real visitor journey. |
+| Experiment variants outside A/B | 9 | The experiment readout includes invalid treatment groups. |
+| Duplicate demo records | 8 | Demo counts and demo conversion rates are inflated. |
+| Demo scheduled before its conversation | 6 | Funnel sequence and sales cycle time become unreliable. |
+| Deal closed before its demo date | 6 | Won revenue cannot be explained through the expected journey. |
+| Closed-won deals with null or negative value | 5 | Revenue is understated or overstated and cannot be reconciled. |
+| `qualified_flag` contradicts `conversation_status` | 3 | Qualified visitor counts differ depending on the source field. |
 
-## Project Workflow
+### Lead source performance
 
-1. Generate synthetic raw funnel data with Python.
-2. Profile raw data for missing, invalid, duplicated, and inconsistent records.
-3. Clean and standardize common fields with pandas.
-4. Create the saved CSV outputs in `data/clean/` and `data/outputs/` with Python.
-5. Use SQL scripts as a companion investigation and validation layer.
-6. Calculate funnel KPIs and A/B experiment metrics.
-7. Create stakeholder-ready findings and weekly recommendations.
-8. Build a Power BI dashboard from the generated CSV outputs.
-9. Generate follow-up alerts and an AI-agent task queue prototype from the weekly recommendations.
-10. Document the workflow, result lineage, and dashboard design.
+| Lead source | Visitors | Conversations | Demos | Won | Won revenue | Conv. rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Organic Search | 172 | 76 | 32 | 6 | 43,200 | 44.2% |
+| Paid Search | 108 | 48 | 15 | 2 | 12,000 | 44.4% |
+| Referral | 101 | 54 | 24 | 6 | 28,800 | 53.5% |
+| Direct | 94 | 45 | 24 | 7 | 72,000 | 47.9% |
+| Webinar | 94 | 48 | 19 | 2 | 36,000 | 51.1% |
+| LinkedIn Ads | 73 | 31 | 10 | 3 | 12,000 | 42.5% |
 
-## Workflow Documentation
+### A/B experiment readout
 
-For a deeper explanation of how the project moves from raw CSVs to profiling, cleaning, SQL checks, KPI outputs, dashboarding, and automation, see:
+| Variant | Assigned | Conversations | Demos | Won | Won revenue | Win rate | Excluded assignments |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 175 | 77 | 35 | 7 | 48,000 | 4.00% | 6 |
+| B | 167 | 82 | 34 | 11 | 98,400 | 6.59% | 3 |
 
-- [Data dictionary](docs/data_dictionary.md)
-- [Result lineage](docs/result_lineage.md)
-- [End-to-end workflow](docs/end_to_end_workflow.md)
-- [Data generation](docs/workflows/01_data_generation.md)
-- [EDA and profiling](docs/workflows/02_eda_and_profiling.md)
-- [Cleaning and transformation](docs/workflows/03_cleaning_and_transformation.md)
-- [SQL data quality investigation](docs/workflows/04_sql_data_quality_investigation.md)
-- [KPI reporting and dashboard](docs/workflows/05_kpi_reporting_and_dashboard.md)
-- [Automation demo](docs/automation_demo.md)
+The readout is reported with a caveat on purpose: variant B looks roughly
+1.6 times better on win rate, but with 342 usable assignments, 18 excluded
+rows, and no significance test, the honest statement is that the experiment is
+underpowered, not that B won. `data/outputs/experiment_assignment_audit.csv`
+accounts for every one of the 360 assignment rows.
 
-SQL reconciliation for the Python-generated outputs is available in [`sql/05_reconcile_python_outputs.sql`](sql/05_reconcile_python_outputs.sql).
-
-## Power BI Dashboard
-
-The Power BI dashboard was built manually from the Python-generated output files:
-
-- `data/outputs/funnel_kpis.csv`
-- `data/outputs/dq_issue_register.csv`
-- `data/outputs/weekly_recommendations.csv`
-
-Dashboard artifacts are stored in:
+## What is in the repository
 
 ```text
-power_bi/
+scripts/      Python pipeline: generate, clean, score, alert, render, validate
+sql/          T-SQL validation layer (schema, loader, 14 checks, KPIs, experiment, reconciliation)
+data/raw/     synthetic source data (generated, committed)
+data/clean/   cleaned tables (generated)
+data/outputs/ analysis outputs (generated)
+power_bi/     Power BI project and the rendered dashboard preview
+tests/        pytest checks for reproducibility and internal consistency
+docs/         data dictionary, lineage, rules, workflows, interview notes
+governance/   repository scope and promotion manifest
 ```
 
-Key files:
+### Generated outputs
 
-- `power_bi/funnle_analytic_dashboard.pbix`
-- `power_bi/funnle_analytic_dashboard.pbip`
-- `power_bi/funnle_analytic_dashboard.Report/`
-- `power_bi/funnle_analytic_dashboard.SemanticModel/`
-- `power_bi/dashboard.png`
+| File | Contents |
+|---|---|
+| `data/outputs/funnel_kpis.csv` | The 11 headline funnel metrics and rates. |
+| `data/outputs/dq_issue_register.csv` | 15 issues with dimension, affected table, count, business risk, and the validation still needed. |
+| `data/outputs/weekly_recommendations.csv` | Weekly funnel counts plus a recommended action per week. |
+| `data/outputs/lead_source_performance.csv` | Visitors, conversations, demos, wins, revenue, and rates per lead source. |
+| `data/outputs/experiment_readout.csv` | A/B variant performance with excluded assignment counts. |
+| `data/outputs/experiment_assignment_audit.csv` | Every experiment assignment row accounted for: used, invalid variant, missing visitor, outside the window. |
+| `data/outputs/data_profile_summary.csv` | Column-level profile of every raw table. |
+| `data/outputs/run_metadata.csv` | Cutoff, row counts, seed, and library versions of the run that produced the outputs. |
+| `data/outputs/followup_alerts.csv` | Weeks that need a sales follow-up review. |
+| `data/outputs/ai_agent_tasks.csv` | The same findings expressed as a task queue. |
 
-Dashboard preview:
-
-![Power BI Funnel Dashboard](power_bi/dashboard.png)
-
-The `.pbix` file is the editable Power BI Desktop artifact. The `.pbip`, `.Report`, and `.SemanticModel` files provide a source-control-friendly Power BI project structure.
-
-The dashboard design is documented in [docs/dashboard_wireframe.md](docs/dashboard_wireframe.md).
-
-## Automation and AI-Agent Task Queue Demo
-
-The automation layer turns weekly recommendation output into operational review files.
-
-Input:
-
-```text
-data/outputs/weekly_recommendations.csv
-```
-
-Scripts:
-
-```text
-scripts/generate_followup_alerts.py
-scripts/generate_ai_agent_tasks.py
-```
-
-Outputs:
-
-```text
-data/outputs/followup_alerts.csv
-data/outputs/ai_agent_tasks.csv
-```
-
-Business rules:
-
-```text
-high_intent_no_followup > 0
-
-demos > 0 and wins == 0
-```
-
-Business meaning: high-intent visitors with no conversation may represent missed sales follow-up. Demo weeks with no wins may need conversion or no-show review. The automation converts those findings into alert and task-queue files for weekly review.
-
-## How To Run
+## How to run it
 
 Install dependencies:
 
@@ -267,52 +147,125 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Generate raw synthetic data:
+Regenerate everything from the raw data:
 
 ```bash
 python scripts/generate_funnel_data.py
-```
-
-Clean and profile the data:
-
-```bash
 python scripts/preprocess_funnel_data.py
-```
-
-Generate automation outputs:
-
-```bash
 python scripts/generate_followup_alerts.py
 python scripts/generate_ai_agent_tasks.py
+python scripts/render_dashboard_preview.py
 ```
 
-Review generated outputs:
+Run the consistency tests:
 
-- `data/outputs/data_profile_summary.csv`
-- `data/outputs/dq_issue_register.csv`
-- `data/outputs/funnel_kpis.csv`
-- `data/outputs/weekly_recommendations.csv`
-- `data/outputs/followup_alerts.csv`
-- `data/outputs/ai_agent_tasks.csv`
+```bash
+python -m pytest tests -q
+```
 
-## What This Project Demonstrates
+The tests regenerate the pipeline in a temporary folder and check that the
+results are reproducible, that the funnel stages are properly nested, that the
+weekly trend reconciles with the headline KPI, and that the issue register
+detects every injected defect class.
 
-This project demonstrates practice in:
+### SQL validation layer
 
-- Building synthetic business data safely
-- Data profiling and cleaning with pandas
-- Writing SQL Server / T-SQL data quality checks
-- Translating data defects into business risks
-- Calculating funnel metrics
-- Building a Power BI dashboard from generated analytics outputs
-- Creating lightweight automation outputs from analytics findings
-- Prototyping an AI-agent task queue for future workflow integration
-- Using AI prompts as analysis support, not as a replacement for validation
-- Explaining findings in a revenue-focused way
+The SQL scripts are a genuine second implementation of the reporting rules,
+not decoration. They run against SQL Server and reconcile with the Python
+outputs.
 
-## Limitations and Future Improvements
+```bash
+powershell -ExecutionPolicy Bypass -File sql/run_sql_layer.ps1
+```
 
-- The dataset is synthetic and designed for portfolio demonstration, not production decision-making.
-- The automation scripts create local CSV outputs and do not currently send tasks to a CRM or workflow tool.
-- A production version could connect the task queue to HubSpot, Pipedrive, Slack/email, Zapier, Make, n8n, or an LLM workflow.
-- A future version could add predictive lead scoring, transcript analysis, or deployed dashboard refresh automation.
+The wrapper finds the repository, creates the database if needed, builds the
+tables, loads `data/raw/*.csv`, and prints the reconciliation report. It
+expects a local SQL Server Express instance at `localhost\SQLEXPRESS` and
+uses the `sqlcmd` command line tool.
+
+| Script | Purpose |
+|---|---|
+| `sql/01_create_tables.sql` | Schema for the seven source tables. |
+| `sql/06_load_csvs.sql` | Loads the raw CSVs through staging tables so headers, booleans, and Windows line endings are handled correctly. |
+| `sql/02_data_quality_checks.sql` | 14 data quality checks, each with rule, scope, defect, risk, and validation. |
+| `sql/03_funnel_kpis.sql` | The funnel KPIs from the same reporting rules. |
+| `sql/04_experiment_analysis.sql` | The A/B readout. |
+| `sql/05_reconcile_python_outputs.sql` | Reproduces the Python KPI, issue, and weekly numbers in SQL. |
+
+## Dashboard
+
+The interactive dashboard is the Power BI project in `power_bi/`:
+
+- `power_bi/funnel_analytic_dashboard.pbip` - the project file to open in
+  Power BI Desktop (File > Open)
+- `power_bi/funnel_analytic_dashboard.Report/` - report definition
+- `power_bi/funnel_analytic_dashboard.SemanticModel/` - model definition
+- `power_bi/dashboard.png` - the preview image at the top of this page
+
+The model reads the CSVs in `data/outputs/`. The data folder is resolved
+through an `OutputFolder` parameter that falls back to the repository layout,
+so the project opens without editing a hardcoded path.
+
+`power_bi/dashboard.png` is generated by `scripts/render_dashboard_preview.py`
+directly from `data/outputs/`, so the image can never disagree with the
+pipeline. It shows the KPI cards, the funnel, the weekly follow-up gap, the
+issue counts, and the lead source, experiment, and issue-register tables.
+
+## Automation layer
+
+The weekly output feeds two lightweight automation scripts:
+
+```text
+data/outputs/weekly_recommendations.csv
+        |
+        +-> scripts/generate_followup_alerts.py  -> data/outputs/followup_alerts.csv
+        +-> scripts/generate_ai_agent_tasks.py   -> data/outputs/ai_agent_tasks.csv
+```
+
+Business rules:
+
+```text
+high_intent_no_followup > 0        -> follow-up review
+demos > 0 and wins == 0             -> demo conversion or no-show review
+```
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Data dictionary](docs/data_dictionary.md) | Every table, column, and the synthetic generation logic. |
+| [Result lineage](docs/result_lineage.md) | Which script produced which number, and where Python and SQL agree. |
+| [DQ rules](docs/dq_rules.md) | Each rule, scope, defect definition, risk, and validation step. |
+| [End-to-end workflow](docs/end_to_end_workflow.md) | The full path from raw CSVs to the dashboard. |
+| [Workflows 01-06](docs/workflows/) | Data generation, profiling, cleaning, SQL investigation, KPI reporting, interview defence. |
+| [Dashboard wireframe](docs/dashboard_wireframe.md) | The dashboard as built. |
+| [Stakeholder update](docs/stakeholder_update.md) | The findings written for a non-technical audience. |
+| [Interview talking points](docs/interview_talking_points.md) | How to talk about the project in an interview. |
+| [Automation demo](docs/automation_demo.md) | The alert and task-queue output explained. |
+| [Repository review](docs/repository_review_report.md) | An honest self-review of what is strong and what is still missing. |
+| [Continuity](CONTINUITY.md) | Where the project stands and what the next step is. |
+
+## What this project demonstrates
+
+- Profiling and cleaning messy data with pandas, and writing the rules down.
+- Writing SQL Server checks that mean the same thing as the Python rules.
+- Translating a data defect into a business risk and a validation step.
+- Building a dashboard from generated outputs, with no manual copying.
+- Keeping the numbers honest: duplicated records, future dates, and
+  contradictory flags are removed from the funnel and counted as defects.
+- Turning analysis findings into operational follow-up files.
+- Using AI prompts as analysis support, not as a substitute for validation.
+
+## Limitations
+
+- The dataset is synthetic and built for portfolio demonstration, not for
+  production decisions.
+- The automation scripts write local CSV files; they do not post to a CRM,
+  ticketing system, or messaging tool.
+- The A/B result is not a significance test, and the project says so.
+- The SQL layer covers the KPI, issue, and weekly outputs. It is a companion
+  check, not a second full platform.
+
+## License
+
+MIT - see [LICENSE](LICENSE).

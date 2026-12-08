@@ -1,0 +1,3 @@
+variant,assigned_visitors,visitors_with_conversation,visitors_with_demo,closed_won_deals,won_revenue,conversation_rate,demo_rate,win_rate,revenue_per_assigned_visitor,excluded_assignments
+A,175,77,35,7,48000.0,0.44,0.2,0.04,274.29,6
+B,167,82,34,11,98400.0,0.491,0.2036,0.0659,589.22,3

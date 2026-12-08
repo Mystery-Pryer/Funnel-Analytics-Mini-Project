@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "artifacts": [
+    {
+      "report": {
+        "path": "funnel_analytic_dashboard.Report"
+      }
+    },
+    {
+      "semanticModel": {
+        "path": "funnel_analytic_dashboard.SemanticModel"
+      }
+    }
+  ],
+  "settings": {
+    "enableAutoRecovery": true
+  }
+}

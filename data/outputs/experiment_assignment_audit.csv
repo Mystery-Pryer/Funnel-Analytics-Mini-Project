@@ -1,0 +1,5 @@
+stage,assignment_rows,explanation
+Used in the A/B readout,342,Valid A or B variant for a visitor inside the reporting window.
+"Excluded, variant outside A/B",9,"The variant value is not A or B, so the row cannot be read as a treatment group."
+"Excluded, missing visitor_id",5,Without a visitor_id the assignment cannot be joined to any funnel outcome.
+"Excluded, visitor outside the reporting window",4,"The visitor has no row inside the reporting window, so no outcome can be measured."

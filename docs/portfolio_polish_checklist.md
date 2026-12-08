@@ -1,12 +1,63 @@
 # Portfolio Polish Checklist
 
-- [ ] Run `python scripts/generate_funnel_data.py`.
-- [ ] Run `python scripts/preprocess_funnel_data.py`.
-- [ ] Open `data/outputs/dq_issue_register.csv` and identify the top 3 issues.
-- [ ] Add screenshots of CSV outputs or dashboard mockups if publishing.
-- [ ] Confirm README does not claim real company data.
-- [ ] Confirm no credentials or `.env` files are committed.
-- [ ] Add a short LinkedIn/GitHub project summary.
-- [ ] Add a dashboard screenshot if built in Power BI, Tableau, Looker Studio, or Excel.
-- [ ] Practice a 60-second interview explanation.
-- [ ] Practice one deeper example using rule -> evidence -> business risk.
+The state of the project as committed. Anything still open is written as an
+open item rather than ticked.
+
+## Data and pipeline
+
+- [x] `python scripts/generate_funnel_data.py` runs from a fixed seed.
+- [x] `python scripts/preprocess_funnel_data.py` produces the clean and output files.
+- [x] `python scripts/generate_followup_alerts.py` and `python scripts/generate_ai_agent_tasks.py` run.
+- [x] `python scripts/render_dashboard_preview.py` regenerates the dashboard image from the outputs.
+- [x] `python -m pytest tests -q` passes, and the tests rebuild the pipeline and compare it with the committed outputs.
+- [x] `data/outputs/run_metadata.csv` records the cutoff, row counts, seed, and library versions of each run.
+
+## Data quality
+
+- [x] The issue register has 15 live checks and no check that always returns zero.
+- [x] Every check states the rule, the scope, the defect, the evidence, the business risk, and the validation still needed.
+- [x] The rule frame is applied in the Python code, in the SQL, and in `docs/dq_rules.md`.
+- [x] Duplicate demos are removed using `demo_id`, and the removed rows are counted as a defect.
+- [x] Future-dated records are excluded from the reporting population and counted as a timeliness defect.
+
+## SQL validation layer
+
+- [x] `sql/01_create_tables.sql` builds the schema.
+- [x] `sql/06_load_csvs.sql` loads the raw CSVs and handles headers, booleans, and Windows line endings.
+- [x] `sql/02_data_quality_checks.sql` runs 14 checks.
+- [x] `sql/03_funnel_kpis.sql`, `sql/04_experiment_analysis.sql`, and `sql/05_reconcile_python_outputs.sql` reproduce the Python numbers.
+- [x] `sql/run_sql_layer.ps1` runs the layer end to end and prints the reconciliation report.
+- [x] The reconciliation currently matches on all eleven KPIs, all fifteen issue counts, the weekly totals, and the lead source table.
+
+## Dashboard
+
+- [x] The data sources resolve without a hardcoded path from another machine.
+- [x] The weekly table is sorted by week.
+- [x] The lead source and A/B experiment tables are on the dashboard.
+- [x] `power_bi/dashboard.png` is generated from `data/outputs/`, so it cannot disagree with the pipeline.
+- [ ] Save the Power BI project back as a `.pbix` for reviewers who do not have Power BI Desktop. The `.pbip` project is the source of truth.
+
+## Documentation
+
+- [x] The README states the reporting rules before the numbers.
+- [x] Every KPI in the README has an output file behind it.
+- [x] `docs/result_lineage.md` lists every output file and the script that produces it.
+- [x] `docs/repository_review_report.md` is an honest review, not a list of claims.
+- [x] `docs/dashboard_wireframe.md` describes the dashboard as built.
+- [x] `docs/interview_talking_points.md` mentions the dashboard, the SQL layer, and the automation.
+
+## Publishing
+
+- [x] The README does not claim real company data.
+- [x] No credentials, `.env` files, or private paths are committed.
+- [x] The repository has a licence, a description, and topics.
+- [x] CI runs on pushes and pull requests and does not depend on a private repository.
+- [ ] Add a short LinkedIn or GitHub project summary when the project is published.
+- [ ] Practice the 60-second explanation and one deeper rule-to-evidence-to-risk example.
+
+## Open items worth doing next
+
+- Save the `.pbix` export of the dashboard.
+- Add a significance test, or state the power calculation, for the A/B readout.
+- Add a scheduled refresh so the dashboard is not refreshed by hand.
+- Post the follow-up alerts into a real workflow tool.

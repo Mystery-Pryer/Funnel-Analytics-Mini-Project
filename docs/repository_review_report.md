@@ -1,121 +1,96 @@
 # Repository Review Report
 
-## Verdict
+An honest review of this repository, written to be useful to a reviewer rather
+than flattering. It lists what is strong, what was wrong and has been fixed,
+and what is still not there.
 
-This repository is a strong beginner portfolio project for a Data Quality / Data Wrangling Analyst. It matches a funnel analytics internship because it models:
+Reviewed: the repository as committed on `main`.
 
-```text
-Visitor -> Conversation -> Demo -> Close
-```
+## What the project actually does
 
-The project is strongest where it connects dirty data to business risk.
+It takes a messy synthetic SaaS funnel dataset, defines the reporting rules
+once, applies them in Python, applies the same rules again in SQL Server, and
+checks that the two implementations agree. It then turns the findings into a
+dashboard, weekly recommendations, follow-up alerts, and a task queue.
 
-## Strong evidence already in the repo
+The interesting part is not the funnel arithmetic. It is that every number on
+the dashboard can be traced back to a rule, and every rule can be checked
+against the data that was actually loaded.
 
-- Synthetic SaaS funnel dataset.
-- Python generator for raw data.
-- pandas preprocessing script for cleaning and profiling.
-- SQL data quality checks.
-- SQL funnel KPI queries.
-- SQL Server-compatible A/B experiment analysis.
-- Dashboard wireframe.
-- Stakeholder update.
-- Interview talking points.
-- AI-assisted analysis prompts.
-- Cover letter draft.
+## Strong points
 
-## Current generated findings
+**The rule frame is applied consistently.** Every issue is described as rule,
+scope, defect, evidence, interpretation, business risk, and validation needed.
+That structure appears in the code, the SQL, and the documentation, and it is
+what makes the project reviewable.
 
-| Finding | Value |
-|---|---:|
-| Valid visitors | 642 |
-| Visitors with conversation | 302 |
-| Visitors with demo scheduled | 125 |
-| Visitors with demo completed | 80 |
-| Closed-won deals | 27 |
-| Clean won revenue | 204,000 |
-| Visitor-to-conversation rate | 47.04% |
-| Conversation-to-demo rate | 41.39% |
-| Demo completion rate | 64.00% |
-| Demo-to-close-won rate | 33.75% |
+**Reproducibility is real, not claimed.** The pipeline is seeded, the outputs
+are committed, and `tests/test_pipeline.py` rebuilds the whole thing in a
+temporary folder and compares it byte for byte with what is in the repository.
+If the outputs drift from the code, the tests fail.
 
-## Top issues worth reporting
+**The SQL layer is executed, not theoretical.** The scripts run against SQL
+Server Express, load the raw CSVs through staging tables, and print a
+reconciliation report. The current run matches the Python outputs exactly on
+all eleven KPIs, all fifteen issue counts, the weekly totals, and the lead
+source table.
 
-| Issue | Count | Business risk |
-|---|---:|---|
-| High-intent visitors with no conversation | 82 | Possible missed revenue-ready visitors. |
-| Future visitor or demo dates | 28 | Current-period reports may include future activity. |
-| Missing visitor_id in downstream tables | 23 | Attribution breaks across funnel stages. |
-| Invalid or blank country | 12 | Regional analysis may be misleading. |
-| Duplicate demo records | 10 | Demo counts and conversion rates may be inflated. |
-| Closed-won deals with null or negative value | 9 | Revenue reporting may be unreliable. |
-| Experiment variants outside A/B | 9 | Experiment readout may include invalid groups. |
+**Raw evidence is preserved.** The clean files keep the raw columns next to
+the standardised ones, so a reviewer can check a cleaning decision without
+re-running anything.
 
-## Changes applied during review
+**Defects are reported where they are found.** Counts are measured on the
+source tables, not on the reporting population, so a record that is excluded
+from the KPI is still counted as a defect.
 
-### README
+## What was wrong and has been fixed
 
-Added a generated findings section so recruiters can see the strongest numbers quickly.
+| Problem | Fix |
+|---|---|
+| Duplicate demos were deleted by every matching column, so both copies of each pair were removed. | Deduplication now uses `demo_id`, the business key, keeping the first occurrence. |
+| The SQL mirror repeated the same bug, so it reconciled against an error instead of catching it. | The SQL now deduplicates on `demo_id` as well, and the two layers are checked against each other. |
+| Future visits were excluded from the KPI but future demos were not, so 11 of 80 completed demos had not happened yet. | One reporting frame now applies the cutoff to every table. |
+| The weekly output applied none of the cleaning rules, so it disagreed with the KPI on the same dashboard screen. | The weekly, KPI, issue register, lead source, and experiment outputs all read the same frame. |
+| Five of the ten registered checks never fired, and one check was permanently zero. | The register now has 15 live checks, each one detecting a real defect class. |
+| Two SQL checks compared case-insensitively and flagged nothing on casing-only defects. | Comparisons are explicitly case-sensitive, matching the Python behaviour. |
+| The dashboard data sources pointed at another person's hardcoded drive path, so nobody else could open it. | The project resolves the data folder through a parameter with repository-relative fallbacks. |
+| The weekly table was sorted by the recommendation text, so the weeks appeared out of order. | The table is sorted by week. |
+| The dashboard image, the self-review, and the README claimed things the repository contradicted. | All three now match the code. |
+| Two KPIs in the README had no output behind them: revenue by lead source and A/B win rates. | Both exist now, as `lead_source_performance.csv` and `experiment_readout.csv`. |
+| The public CI workflow called a reusable workflow in a private repository, so it could not run for anyone else. | The checks are inlined in the public repository. |
 
-### `sql/01_create_tables.sql`
+## What is still weak
 
-Updated the table definitions to better match SQL Server:
+- **The A/B result is not a significance test.** With 342 usable assignments
+  the experiment is underpowered, and the project says so instead of claiming
+  a winner.
+- **The SQL layer covers the KPI, issue, weekly, and lead source outputs.** It
+  is a companion check, not a second platform.
+- **The automation writes local CSV files.** Nothing is posted to a CRM, a
+  ticketing system, or a messaging tool.
+- **The dataset is synthetic.** It is good for demonstrating the method and
+  useless for a business decision.
+- **The Power BI project is text-sourced.** The `.pbip` is the source of
+  truth; the model definitions live in the repository, but the report has not
+  been saved back as a `.pbix` in this revision.
+- **There is no alerting or refresh schedule.** The dashboard is refreshed by
+  hand.
 
-- `DATETIME2(0)` instead of generic timestamp style.
-- `BIT` for boolean flags.
-- `NVARCHAR` for text fields.
-- `dbo.` schema names.
+## What a reviewer should check first
 
-### `sql/02_data_quality_checks.sql`
+1. `scripts/preprocess_funnel_data.py`, function `build_reporting_frame()`.
+   This is where the reporting rules actually live.
+2. `data/outputs/dq_issue_register.csv`. Every claim in the README about
+   defects comes from this file.
+3. `tests/test_pipeline.py`. It rebuilds the project and checks that the
+   committed numbers are the numbers the code produces.
+4. `sql/05_reconcile_python_outputs.sql` together with
+   `sql/run_sql_layer.ps1`. This is the independent check on the Python
+   layer.
 
-Polished the checks for SQL Server and clearer investigation language.
+## Bottom line
 
-### `sql/03_funnel_kpis.sql`
-
-Improved the KPI logic by aggregating to one row per visitor before calculating rates. This reduces the risk of inflated counts from one-to-many joins.
-
-### `sql/04_experiment_analysis.sql`
-
-Updated the experiment analysis to SQL Server / T-SQL style and one-row-per-visitor logic. It now filters valid A/B assignments, compares funnel outcomes by variant, and includes a second query for records that should be reviewed before trusting experiment results.
-
-## Remaining polish items
-
-1. Add one dashboard screenshot.
-2. Run the SQL scripts in SQL Server or DBeaver and save a screenshot.
-3. Personalize the cover letter before applying.
-4. Add a small automation demo later.
-5. Add an API practice file later if time allows.
-
-## Fit for the target role
-
-The project is not perfect, but it is relevant and strong for an intern application.
-
-Fully demonstrated:
-
-- Funnel analytics thinking.
-- SQL checks.
-- Python and pandas cleaning.
-- KPI reporting.
-- Stakeholder communication.
-- Data quality investigation.
-- Descriptive A/B experiment comparison.
-
-Partially demonstrated:
-
-- Dashboarding, because there is a wireframe but no screenshot yet.
-- A/B testing, because the project compares variants but does not test statistical significance.
-- AI automation, because prompts exist but no working workflow exists yet.
-
-Missing:
-
-- Working automation demo.
-- Basic API practice.
-- BI dashboard screenshot.
-
-## Final recommendation
-
-Show this project as a synthetic portfolio case study. Do not call it professional SaaS experience. The strongest pitch is:
-
-```text
-I built a synthetic SaaS funnel data quality project to investigate whether Visitor -> Conversation -> Demo -> Close metrics can be trusted.
-```
+The project is strongest where it is hardest to fake: the outputs are
+reproducible, the rules are written down, and a second implementation agrees
+with the first. It is weakest where a portfolio project is usually weakest,
+which is that the data is synthetic and the automation stops at a local file.

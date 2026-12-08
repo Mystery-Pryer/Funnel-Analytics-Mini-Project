@@ -1,0 +1,14 @@
+setting,value
+as_of_date,2026-04-30
+raw_visitors,650
+raw_conversations,316
+raw_demos,150
+raw_deals,82
+raw_experiments,360
+reporting_visitors,642
+reporting_conversations,302
+reporting_demos,127
+reporting_deals,73
+generator_seed,42
+pandas_version,3.1.1
+numpy_version,2.5.4

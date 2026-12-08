@@ -181,11 +181,17 @@ Bottom section:
 ```text
 Valid visitors: 642
 Visitors with conversation: 302
-Demos scheduled: 125
-Demos completed: 80
-Closed-won deals: 27
+Demos scheduled: 124
+Demos completed: 81
+Closed-won deals: 26
+Closed-won deals with valid value: 22
 Clean won revenue: 204,000
 ```
+
+The two closed-won numbers are reported separately on purpose. A win is any
+closed-won deal; revenue only counts the deals that also carry a usable
+value. Reporting one number without the other was the mistake that made the
+earlier version of this project ambiguous.
 
 ## Main business finding
 

@@ -8,16 +8,24 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["dq_issue_register","funnel_kpis","weekly_recommendations"]
+annotation PBI_QueryOrder = ["dq_issue_register","funnel_kpis","weekly_recommendations","lead_source_performance","experiment_readout"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table dq_issue_register
 ref table funnel_kpis
 ref table weekly_recommendations
+ref table lead_source_performance
+ref table experiment_readout
+ref table lead_source_performance
+ref table experiment_readout
 ref table DateTableTemplate_14a08ffd-c787-4b78-b96c-01d18baa0b9b
 ref table LocalDateTable_e84207ee-01c7-4527-b3cf-4d9219efb263
 ref table LocalDateTable_b03f4c9e-8f21-4897-bd72-83ccdf6ae734
 
 ref cultureInfo en-US
 
+
+expression OutputFolder = "../../data/outputs" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression OutputFolder = "../../data/outputs" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

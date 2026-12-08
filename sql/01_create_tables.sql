@@ -4,8 +4,9 @@ Create SQL Server tables for the synthetic SaaS funnel project.
 Notes:
 - This script is written for SQL Server / T-SQL.
 - It does not create or drop a database.
-- Load CSV files from data/raw or data/clean after creating the tables.
+- Load CSV files from data/raw after creating the tables.
 - Text columns use NVARCHAR so the project can safely handle multilingual values later.
+- Run sql/06_load_csvs.sql afterwards to load data/raw into these tables.
 */
 
 IF OBJECT_ID(N'dbo.deals', N'U') IS NOT NULL DROP TABLE dbo.deals;

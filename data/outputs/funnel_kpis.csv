@@ -1,11 +1,12 @@
 metric,value
 Visitors,642.0
 Visitors with conversation,302.0
-Visitors with demo scheduled,125.0
-Visitors with demo completed,80.0
-Closed won deals,27.0
+Visitors with demo scheduled,124.0
+Visitors with demo completed,81.0
+Closed won deals,26.0
+Closed won deals with valid value,22.0
 Clean won revenue,204000.0
 Visitor to conversation rate,0.4704
-Conversation to demo rate,0.4139
-Demo completion rate,0.64
-Demo to close won rate,0.3375
+Conversation to demo rate,0.4106
+Demo completion rate,0.6532
+Demo to close won rate,0.321

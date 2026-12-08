@@ -132,7 +132,7 @@
                     "Entity": "weekly_recommendations"
                   }
                 },
-                "Property": "recommendation"
+                "Property": "Week Axis"
               }
             },
             "direction": "Ascending"

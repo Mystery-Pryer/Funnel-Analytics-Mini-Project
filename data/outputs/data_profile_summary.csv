@@ -11,6 +11,7 @@ visitors_clean,lead_source_clean,650,0,0.0,6
 visitors_clean,country_clean,650,12,1.85,6
 visitors_clean,is_future_visit,650,0,0.0,2
 visitors_clean,is_high_intent,650,0,0.0,2
+visitors_clean,is_valid_lead_source,650,0,0.0,2
 conversations_clean,conversation_id,316,0,0.0,316
 conversations_clean,visitor_id,316,8,2.53,308
 conversations_clean,conversation_started_at,316,0,0.0,316
@@ -19,6 +20,9 @@ conversations_clean,conversation_status,316,0,0.0,8
 conversations_clean,qualified_flag,316,0,0.0,2
 conversations_clean,conversation_status_clean,316,0,0.0,5
 conversations_clean,qualified_flag_clean,316,0,0.0,2
+conversations_clean,is_future_conversation,316,0,0.0,1
+conversations_clean,is_approved_status,316,0,0.0,2
+conversations_clean,flag_status_contradiction,316,0,0.0,2
 demos_clean,demo_id,150,0,0.0,142
 demos_clean,visitor_id,150,6,4.0,133
 demos_clean,demo_scheduled_at,150,0,0.0,143
@@ -28,13 +32,17 @@ demos_clean,no_show_flag,150,0,0.0,2
 demos_clean,demo_status_clean,150,0,0.0,3
 demos_clean,no_show_flag_clean,150,0,0.0,2
 demos_clean,is_future_demo,150,0,0.0,2
+demos_clean,is_approved_status,150,0,0.0,2
 demos_clean,is_duplicate_demo_record,150,0,0.0,2
+demos_clean,no_show_status_contradiction,150,0,0.0,2
 deals_clean,deal_id,82,0,0.0,82
 deals_clean,visitor_id,82,4,4.88,78
 deals_clean,close_date,82,0,0.0,59
 deals_clean,deal_status,82,0,0.0,3
 deals_clean,deal_value,82,4,4.88,10
 deals_clean,revenue_value_clean,82,0,0.0,7
+deals_clean,is_future_deal,82,0,0.0,2
+deals_clean,has_invalid_value,82,0,0.0,2
 experiments_clean,experiment_id,360,0,0.0,360
 experiments_clean,visitor_id,360,5,1.39,355
 experiments_clean,variant,360,1,0.28,4

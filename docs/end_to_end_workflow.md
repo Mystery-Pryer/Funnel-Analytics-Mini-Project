@@ -12,9 +12,13 @@ How did the project get from raw CSV files to data quality findings, funnel KPIs
 
 ## Most important clarification
 
-The current saved output files in `data/outputs/` are produced by Python, not by SQL.
+The committed output files in `data/outputs/` are produced by Python.
 
-The SQL files are companion investigation and validation scripts. They help test the same business rules in SQL Server style, but they are not the current producer of the committed output CSV files.
+The SQL files are a companion investigation and validation layer. They
+implement the same reporting rules in SQL Server style, and they are actually
+executed: `sql/run_sql_layer.ps1` loads the raw CSVs and prints a
+reconciliation report that currently matches the Python outputs on every
+figure.
 
 For exact file-by-file lineage, see:
 
@@ -38,12 +42,19 @@ scripts/preprocess_funnel_data.py
         +--> data/outputs/dq_issue_register.csv
         +--> data/outputs/funnel_kpis.csv
         +--> data/outputs/weekly_recommendations.csv
+        +--> data/outputs/lead_source_performance.csv
+        +--> data/outputs/experiment_readout.csv
+        +--> data/outputs/experiment_assignment_audit.csv
+        +--> data/outputs/run_metadata.csv
                     |
                     +--> scripts/generate_followup_alerts.py
                     |       +--> data/outputs/followup_alerts.csv
                     |
                     +--> scripts/generate_ai_agent_tasks.py
-                            +--> data/outputs/ai_agent_tasks.csv
+                    |       +--> data/outputs/ai_agent_tasks.csv
+                    |
+                    +--> scripts/render_dashboard_preview.py
+                            +--> power_bi/dashboard.png
 ```
 
 ## Supporting SQL workflow
@@ -52,7 +63,7 @@ scripts/preprocess_funnel_data.py
 sql/01_create_tables.sql
         |
         v
-SQL Server tables loaded from CSV
+sql/06_load_csvs.sql   (loads data/raw/*.csv into the tables)
         |
         +--> sql/02_data_quality_checks.sql
         +--> sql/03_funnel_kpis.sql
@@ -60,7 +71,10 @@ SQL Server tables loaded from CSV
         +--> sql/05_reconcile_python_outputs.sql
 ```
 
-Use the SQL files to investigate, validate, and practice the same business rules. Use `sql/05_reconcile_python_outputs.sql` when you want SQL to mirror the Python output logic more closely.
+Use the SQL files to investigate, validate, and practice the same business
+rules. `sql/05_reconcile_python_outputs.sql` is the SQL version of the Python
+output logic, and `sql/run_sql_layer.ps1` runs the whole layer and prints the
+comparison.
 
 ## 1. Data acquisition / data creation
 

@@ -2,7 +2,7 @@
   "version": "4.0",
   "datasetReference": {
     "byPath": {
-      "path": "../funnle_analytic_dashboard.SemanticModel"
+      "path": "../funnel_analytic_dashboard.SemanticModel"
     }
   }
 }

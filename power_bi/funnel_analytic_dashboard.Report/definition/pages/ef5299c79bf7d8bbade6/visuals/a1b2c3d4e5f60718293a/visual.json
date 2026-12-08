@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "a1b2c3d4e5f60718293a",
+  "position": {
+    "x": 32,
+    "y": 720,
+    "width": 604,
+    "height": 280,
+    "z": 10002,
+    "tabOrder": 10002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "lead_source"
+                }
+              },
+              "queryRef": "lead_source_performance.lead_source",
+              "nativeQueryRef": "lead_source"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "visitors"
+                }
+              },
+              "queryRef": "lead_source_performance.visitors",
+              "nativeQueryRef": "visitors"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "visitors_with_conversation"
+                }
+              },
+              "queryRef": "lead_source_performance.visitors_with_conversation",
+              "nativeQueryRef": "visitors_with_conversation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "visitors_with_demo"
+                }
+              },
+              "queryRef": "lead_source_performance.visitors_with_demo",
+              "nativeQueryRef": "visitors_with_demo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "closed_won_deals"
+                }
+              },
+              "queryRef": "lead_source_performance.closed_won_deals",
+              "nativeQueryRef": "closed_won_deals"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "won_revenue"
+                }
+              },
+              "queryRef": "lead_source_performance.won_revenue",
+              "nativeQueryRef": "won_revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "visitor_to_conversation_rate"
+                }
+              },
+              "queryRef": "lead_source_performance.visitor_to_conversation_rate",
+              "nativeQueryRef": "visitor_to_conversation_rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "lead_source_performance"
+                    }
+                  },
+                  "Property": "demo_to_close_won_rate"
+                }
+              },
+              "queryRef": "lead_source_performance.demo_to_close_won_rate",
+              "nativeQueryRef": "demo_to_close_won_rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lead Source Performance'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

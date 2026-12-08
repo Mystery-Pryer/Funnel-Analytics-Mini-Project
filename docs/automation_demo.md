@@ -63,6 +63,9 @@ This file prepares a simple task queue that could later be connected to a workfl
 | `outreach_followup` | `high_intent_no_followup > 0` | Prepare a follow-up queue for high-intent visitors without a conversation. |
 | `demo_conversion_review` | `demos > 0` and `wins == 0` | Review demo outcomes and identify next-step gaps. |
 
+`wins` counts every closed-won deal for the week. Revenue is a separate
+column, because a closed-won deal can still carry an unusable value.
+
 ## Priority Logic
 
 ```text
