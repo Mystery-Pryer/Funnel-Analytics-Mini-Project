@@ -70,9 +70,12 @@ from the KPI is still counted as a defect.
   ticketing system, or a messaging tool.
 - **The dataset is synthetic.** It is good for demonstrating the method and
   useless for a business decision.
-- **The Power BI project is text-sourced.** The `.pbip` is the source of
-  truth; the model definitions live in the repository, but the report has not
-  been saved back as a `.pbix` in this revision.
+- **The Power BI project is text-sourced and engine-validated.** The `.pbip`
+  is the source of truth, and a ready-to-open `.pbit` template ships with it.
+  The model and the report were parsed by the real Power BI engine, which
+  caught and fixed three defects that would have stopped the project opening
+  for anyone. It has not been saved back as a data-bearing `.pbix`, because
+  that step needs one click in the Power BI Desktop interface.
 - **There is no alerting or refresh schedule.** The dashboard is refreshed by
   hand.
 

@@ -132,20 +132,19 @@ table weekly_recommendations
 	partition weekly_recommendations = m
 		mode: import
 		source =
-			let
-                Probe = "weekly_recommendations.csv",
-                Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
-                Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
-                Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
-                Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
-                #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-                #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"visit_week", type text}, {"visitors", Int64.Type}, {"high_intent_visitors", Int64.Type}, {"high_intent_with_conversation", Int64.Type}, {"high_intent_no_followup", Int64.Type}, {"conversations", Int64.Type}, {"demos", Int64.Type}, {"wins", Int64.Type}, {"revenue", Int64.Type}, {"recommendation", type text}}),
-                #"Split Column by Delimiter" = Table.SplitColumn(#"Changed Type", "visit_week", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"visit_week.1", "visit_week.2"}),
-                #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"visit_week.1", type date}, {"visit_week.2", type date}}),
-                #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"visit_week.1", "week_start"}, {"visit_week.2", "week_end"}})
-            in
-                #"Renamed Columns"
-
+				let
+				    Probe = "weekly_recommendations.csv",
+				    Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+				    Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+				    Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+				    Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"visit_week", type text}, {"visitors", Int64.Type}, {"high_intent_visitors", Int64.Type}, {"high_intent_with_conversation", Int64.Type}, {"high_intent_no_followup", Int64.Type}, {"conversations", Int64.Type}, {"demos", Int64.Type}, {"wins", Int64.Type}, {"revenue", Int64.Type}, {"recommendation", type text}}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Changed Type", "visit_week", Splitter.SplitTextByDelimiter("/", QuoteStyle.Csv), {"visit_week.1", "visit_week.2"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"visit_week.1", type date}, {"visit_week.2", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"visit_week.1", "week_start"}, {"visit_week.2", "week_end"}})
+				in
+				    #"Renamed Columns"
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table

@@ -53,17 +53,16 @@ table dq_issue_register
 	partition dq_issue_register = m
 		mode: import
 		source =
-			let
-                Probe = "dq_issue_register.csv",
-                Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
-                Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
-                Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
-                Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
-                #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-                #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"issue_name", type text}, {"dimension", type text}, {"affected_table", type text}, {"issue_count", Int64.Type}, {"business_risk", type text}, {"validation_needed", type text}}),
-            in
-                #"Changed Type"
-
+				let
+				    Probe = "dq_issue_register.csv",
+				    Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+				    Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+				    Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+				    Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"issue_name", type text}, {"dimension", type text}, {"affected_table", type text}, {"issue_count", Int64.Type}, {"business_risk", type text}, {"validation_needed", type text}}),
+				in
+				    #"Changed Type"
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table

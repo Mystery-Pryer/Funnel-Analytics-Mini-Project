@@ -35,7 +35,9 @@ open item rather than ticked.
 - [x] The weekly table is sorted by week.
 - [x] The lead source and A/B experiment tables are on the dashboard.
 - [x] `power_bi/dashboard.png` is generated from `data/outputs/`, so it cannot disagree with the pipeline.
-- [ ] Save the Power BI project back as a `.pbix` for reviewers who do not have Power BI Desktop. The `.pbip` project is the source of truth.
+- [x] The model and the report are validated against the real Power BI engine, not only by eye.
+- [x] `power_bi/funnel_analytic_dashboard.pbit` opens in Power BI Desktop and refreshes the data from the repository.
+- [ ] Save the project back as a `.pbix` for reviewers who prefer a file with the data already inside it. The `.pbit` template covers the same ground with one refresh.
 
 ## Documentation
 

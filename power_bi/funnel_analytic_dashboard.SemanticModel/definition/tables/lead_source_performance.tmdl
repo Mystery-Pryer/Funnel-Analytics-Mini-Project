@@ -72,20 +72,19 @@ table lead_source_performance
 
 		annotation SummarizationSetBy = Automatic
 
-partition lead_source_performance = m
+	partition lead_source_performance = m
 		mode: import
 		source =
-			let
-                Probe = "lead_source_performance.csv",
-                Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
-                Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
-                Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
-                Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
-                #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-                #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"lead_source", type text}, {"visitors", Int64.Type}, {"visitors_with_conversation", Int64.Type}, {"visitors_with_demo", Int64.Type}, {"closed_won_deals", Int64.Type}, {"won_revenue", type number}, {"visitor_to_conversation_rate", type number}, {"demo_to_close_won_rate", type number}}),
-            in
-                #"Changed Type"
-
+				let
+				    Probe = "lead_source_performance.csv",
+				    Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+				    Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+				    Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+				    Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"lead_source", type text}, {"visitors", Int64.Type}, {"visitors_with_conversation", Int64.Type}, {"visitors_with_demo", Int64.Type}, {"closed_won_deals", Int64.Type}, {"won_revenue", type number}, {"visitor_to_conversation_rate", type number}, {"demo_to_close_won_rate", type number}}),
+				in
+				    #"Changed Type"
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table

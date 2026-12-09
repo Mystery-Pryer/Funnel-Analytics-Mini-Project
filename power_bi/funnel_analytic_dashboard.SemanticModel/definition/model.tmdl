@@ -28,4 +28,3 @@ ref cultureInfo en-US
 
 expression OutputFolder = "../../data/outputs" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
-expression OutputFolder = "../../data/outputs" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

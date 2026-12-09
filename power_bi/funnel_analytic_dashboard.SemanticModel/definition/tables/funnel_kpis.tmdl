@@ -95,30 +95,29 @@ table funnel_kpis
 	partition funnel_kpis = m
 		mode: import
 		source =
-			let
-                Probe = "funnel_kpis.csv",
-                Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
-                Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
-                Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
-                Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
-                #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-                #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"metric", type text}, {"value", type number}}),
-                #"Added Custom" = Table.AddColumn(#"Changed Type", "metric_sort", each if [metric] = "Visitors" then 1
-				else if [metric] = "Visitors with conversation" then 2
-				else if [metric] = "Visitors with demo scheduled" then 3
-				else if [metric] = "Visitors with demo completed" then 4
-				else if [metric] = "Closed won deals" then 5
-				else if [metric] = "Closed won deals with valid value" then 6
-				else if [metric] = "Clean won revenue" then 7
-				else if [metric] = "Visitor to conversation rate" then 8
-				else if [metric] = "Conversation to demo rate" then 9
-				else if [metric] = "Demo completion rate" then 10
-				else if [metric] = "Demo to close won rate" then 11
-				else 99),
-#"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"metric_sort", Int64.Type}})
-            in
-                #"Changed Type1"
-
+				let
+				    Probe = "funnel_kpis.csv",
+				    Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+				    Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+				    Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+				    Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"metric", type text}, {"value", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "metric_sort", each if [metric] = "Visitors" then 1
+				    else if [metric] = "Visitors with conversation" then 2
+				    else if [metric] = "Visitors with demo scheduled" then 3
+				    else if [metric] = "Visitors with demo completed" then 4
+				    else if [metric] = "Closed won deals" then 5
+				    else if [metric] = "Closed won deals with valid value" then 6
+				    else if [metric] = "Clean won revenue" then 7
+				    else if [metric] = "Visitor to conversation rate" then 8
+				    else if [metric] = "Conversation to demo rate" then 9
+				    else if [metric] = "Demo completion rate" then 10
+				    else if [metric] = "Demo to close won rate" then 11
+				    else 99),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"metric_sort", Int64.Type}})
+				in
+				    #"Changed Type1"
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table

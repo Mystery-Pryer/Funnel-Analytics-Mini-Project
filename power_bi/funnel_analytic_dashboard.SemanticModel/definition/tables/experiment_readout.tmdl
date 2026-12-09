@@ -99,20 +99,19 @@ table experiment_readout
 
 		annotation SummarizationSetBy = Automatic
 
-partition experiment_readout = m
+	partition experiment_readout = m
 		mode: import
 		source =
-			let
-                Probe = "experiment_readout.csv",
-                Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
-                Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
-                Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
-                Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
-                #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-                #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"variant", type text}, {"assigned_visitors", Int64.Type}, {"visitors_with_conversation", Int64.Type}, {"visitors_with_demo", Int64.Type}, {"closed_won_deals", Int64.Type}, {"won_revenue", type number}, {"conversation_rate", type number}, {"demo_rate", type number}, {"win_rate", type number}, {"revenue_per_assigned_visitor", type number}, {"excluded_assignments", Int64.Type}}),
-            in
-                #"Changed Type"
-
+				let
+				    Probe = "experiment_readout.csv",
+				    Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+				    Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+				    Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+				    Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"variant", type text}, {"assigned_visitors", Int64.Type}, {"visitors_with_conversation", Int64.Type}, {"visitors_with_demo", Int64.Type}, {"closed_won_deals", Int64.Type}, {"won_revenue", type number}, {"conversation_rate", type number}, {"demo_rate", type number}, {"win_rate", type number}, {"revenue_per_assigned_visitor", type number}, {"excluded_assignments", Int64.Type}}),
+				in
+				    #"Changed Type"
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
