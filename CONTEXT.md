@@ -27,6 +27,8 @@ T-SQL, described in [sql/CONTEXT.md](sql/CONTEXT.md).
 scripts/generate_funnel_data.py      -> data/raw/*.csv
 scripts/preprocess_funnel_data.py     -> data/clean/*.csv
                                       -> data/outputs/*.csv
+scripts/analyze_segments.py           -> data/outputs/segment_funnel_performance.csv
+                                      -> data/outputs/weekly_funnel_trend.csv
 scripts/generate_followup_alerts.py   -> data/outputs/followup_alerts.csv
 scripts/generate_ai_agent_tasks.py    -> data/outputs/ai_agent_tasks.csv
 scripts/render_dashboard_preview.py   -> power_bi/dashboard.png

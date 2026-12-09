@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5e1a7c94b0d34f86a2c5",
+  "position": {
+    "x": 32,
+    "y": 1016,
+    "width": 604,
+    "height": 300,
+    "z": 10003,
+    "tabOrder": 10003
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "segment_type"
+                }
+              },
+              "queryRef": "segment_funnel_performance.segment_type",
+              "nativeQueryRef": "segment_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "segment_value"
+                }
+              },
+              "queryRef": "segment_funnel_performance.segment_value",
+              "nativeQueryRef": "segment_value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "visitors"
+                }
+              },
+              "queryRef": "segment_funnel_performance.visitors",
+              "nativeQueryRef": "visitors"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "visitors_with_conversation"
+                }
+              },
+              "queryRef": "segment_funnel_performance.visitors_with_conversation",
+              "nativeQueryRef": "visitors_with_conversation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "visitor_to_conversation_rate"
+                }
+              },
+              "queryRef": "segment_funnel_performance.visitor_to_conversation_rate",
+              "nativeQueryRef": "visitor_to_conversation_rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "closed_won_deals"
+                }
+              },
+              "queryRef": "segment_funnel_performance.closed_won_deals",
+              "nativeQueryRef": "closed_won_deals"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "won_revenue"
+                }
+              },
+              "queryRef": "segment_funnel_performance.won_revenue",
+              "nativeQueryRef": "won_revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "segment_funnel_performance"
+                    }
+                  },
+                  "Property": "revenue_per_visitor"
+                }
+              },
+              "queryRef": "segment_funnel_performance.revenue_per_visitor",
+              "nativeQueryRef": "revenue_per_visitor"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segment Performance'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

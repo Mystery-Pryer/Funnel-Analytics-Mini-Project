@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "7c3b19e6d05a4f82b614",
+  "position": {
+    "x": 660,
+    "y": 1016,
+    "width": 588,
+    "height": 300,
+    "z": 10004,
+    "tabOrder": 10004
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_funnel_trend"
+                    }
+                  },
+                  "Property": "visit_week"
+                }
+              },
+              "queryRef": "weekly_funnel_trend.visit_week",
+              "nativeQueryRef": "visit_week",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_funnel_trend"
+                        }
+                      },
+                      "Property": "revenue"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_funnel_trend.revenue)",
+              "nativeQueryRef": "Sum of revenue"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_funnel_trend"
+                        }
+                      },
+                      "Property": "visitors"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_funnel_trend.visitors)",
+              "nativeQueryRef": "Sum of visitors"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_funnel_trend"
+                        }
+                      },
+                      "Property": "wins"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_funnel_trend.wins)",
+              "nativeQueryRef": "Sum of wins"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "weekly_funnel_trend"
+                        }
+                      },
+                      "Property": "high_intent_no_followup"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(weekly_funnel_trend.high_intent_no_followup)",
+              "nativeQueryRef": "Sum of high_intent_no_followup"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_funnel_trend"
+                  }
+                },
+                "Property": "visit_week"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Weekly Revenue by Week'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,20 @@
+segment_type,segment_value,visitors,visitors_with_conversation,visitors_with_demo,closed_won_deals,won_revenue,visitor_to_conversation_rate,demo_to_close_won_rate,revenue_per_visitor
+country,United States,265,125,58,13,97200.0,0.4717,0.2241,366.79
+country,Germany,62,23,10,4,38400.0,0.371,0.4,619.35
+country,United Kingdom,102,50,21,2,30000.0,0.4902,0.0952,294.12
+country,India,76,40,15,2,19200.0,0.5263,0.1333,252.63
+country,Canada,55,25,11,3,14400.0,0.4545,0.2727,261.82
+country,United Arab Emirates,70,33,7,2,4800.0,0.4714,0.2857,68.57
+country,Unknown or invalid,12,6,2,0,0.0,0.5,0.0,0.0
+device_type,Desktop,404,177,66,13,117600.0,0.4381,0.197,291.09
+device_type,Mobile,200,107,49,11,69600.0,0.535,0.2245,348.0
+device_type,Tablet,38,18,9,2,16800.0,0.4737,0.2222,442.11
+intent_band,Medium intent (50-74),268,149,67,16,150000.0,0.556,0.2388,559.7
+intent_band,High intent (75-100),197,115,47,9,49200.0,0.5838,0.1915,249.75
+intent_band,Low intent (1-49),177,38,10,1,4800.0,0.2147,0.1,27.12
+page_viewed,/demo,149,85,38,7,69600.0,0.5705,0.1842,467.11
+page_viewed,/pricing,143,75,36,8,55200.0,0.5245,0.2222,386.01
+page_viewed,/case-studies,71,36,16,6,45600.0,0.507,0.375,642.25
+page_viewed,/ai-agent-builder,115,64,22,4,21600.0,0.5565,0.1818,187.83
+page_viewed,/,115,21,5,1,12000.0,0.1826,0.2,104.35
+page_viewed,/docs,49,21,7,0,0.0,0.4286,0.0,0.0

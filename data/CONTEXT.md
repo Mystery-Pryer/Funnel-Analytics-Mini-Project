@@ -20,9 +20,10 @@ Do NOT load: all three layers at once. Load the layer the task is about.
    `*_clean` columns and quality flags beside them, so the raw value survives as
    evidence of what was changed. Every added column is listed in the
    [data dictionary](../docs/data_dictionary.md).
-3. `outputs/` is what we report. Ten files: the profile, the issue register, the
-   KPIs, the weekly recommendations, the lead source table, the experiment readout
-   and its audit, the run metadata, the follow-up alerts and the task queue.
+3. `outputs/` is what we report. Twelve files: the profile, the issue register,
+   the KPIs, the weekly recommendations, the lead source table, the experiment
+   readout and its audit, the segment performance table, the weekly trend, the
+   run metadata, the follow-up alerts and the task queue.
 
 ## Outputs
 

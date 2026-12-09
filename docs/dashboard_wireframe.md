@@ -73,6 +73,47 @@ Table, from `lead_source_performance.csv`:
 | Revenue | `won_revenue` |
 | Conv. rate | `visitor_to_conversation_rate` |
 
+## Conversion Rate by Segment
+
+Horizontal bar chart of the visitor-to-conversation rate for every segment in
+`segment_funnel_performance.csv`, split into the two cuts that carry the
+business meaning: the intent band and the landing page.
+
+The intent band is the sharpest cut in the data. High-intent visitors convert
+at 58.4%, medium at 55.6%, and low intent at 21.5%.
+
+## Weekly Conversion Trend
+
+Line chart from `weekly_funnel_trend.csv`, one line per stage:
+
+```text
+visitor to conversation
+demo to closed won
+```
+
+The visitor-to-conversation rate stayed between 37% and 57% across the 14
+weeks, while revenue moved sharply week to week. That is the difference
+between a traffic problem and a conversion-timing problem.
+
+## Weekly Revenue by Week
+
+Column chart of `revenue` by `visit_week` from `weekly_funnel_trend.csv`.
+
+## Segment Performance
+
+Table, from `segment_funnel_performance.csv`:
+
+| Column | Source |
+|---|---|
+| Segment type | `segment_type` |
+| Segment | `segment_value` |
+| Visitors | `visitors` |
+| Conversations | `visitors_with_conversation` |
+| Conv. rate | `visitor_to_conversation_rate` |
+| Won | `closed_won_deals` |
+| Revenue | `won_revenue` |
+| Revenue per visitor | `revenue_per_visitor` |
+
 ## A/B Experiment Readout
 
 Table, from `experiment_readout.csv`:
@@ -113,3 +154,5 @@ message is about demo and revenue value completeness.
 - The reporting cutoff is `2026-04-30`. Future-dated records are excluded
   from every view and counted as a defect.
 - The weekly table is sorted by week, not by the recommendation text.
+- The segment views add back up to the same 642 visitors and the same 204,000
+  of revenue as the KPI view, because they read the same reporting frame.

@@ -14,6 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -24,6 +25,7 @@ RAW_DIR = REPO_ROOT / "data" / "raw"
 PIPELINE_SCRIPTS = [
     "generate_funnel_data.py",
     "preprocess_funnel_data.py",
+    "analyze_segments.py",
     "generate_followup_alerts.py",
     "generate_ai_agent_tasks.py",
 ]
@@ -36,6 +38,8 @@ OUTPUT_FILES = [
     "experiment_readout.csv",
     "experiment_assignment_audit.csv",
     "data_profile_summary.csv",
+    "segment_funnel_performance.csv",
+    "weekly_funnel_trend.csv",
     "followup_alerts.csv",
     "ai_agent_tasks.csv",
 ]
@@ -262,6 +266,81 @@ def test_reporting_cutoff_is_applied_to_the_kpi_population(pipeline):
     visitors = module.read_table("visitors")
     future_visitors = int((pd.to_datetime(visitors["visit_date"]) > module.AS_OF_DATE).sum())
     assert values["Visitors"] == len(visitors) - future_visitors
+
+
+def test_segment_analysis_partitions_the_reporting_population():
+    """Every segment view must describe the same population as the KPIs."""
+    kpis = load_output("funnel_kpis.csv")
+    segments = load_output("segment_funnel_performance.csv")
+    values = dict(zip(kpis["metric"], kpis["value"]))
+
+    expected = {
+        "visitors": values["Visitors"],
+        "visitors_with_conversation": values["Visitors with conversation"],
+        "visitors_with_demo": values["Visitors with demo scheduled"],
+        "closed_won_deals": values["Closed won deals"],
+        "won_revenue": values["Clean won revenue"],
+    }
+
+    assert set(segments["segment_type"]) == {
+        "device_type",
+        "page_viewed",
+        "intent_band",
+        "country",
+    }
+    for segment_type, group in segments.groupby("segment_type"):
+        for column, want in expected.items():
+            assert group[column].sum() == want, f"{segment_type}.{column}"
+
+
+def test_segment_rates_agree_with_the_counts_in_the_same_row():
+    segments = load_output("segment_funnel_performance.csv")
+    for row in segments.itertuples():
+        if row.visitors:
+            assert row.visitor_to_conversation_rate == pytest.approx(
+                round(row.visitors_with_conversation / row.visitors, 4), rel=1e-9
+            )
+        if row.visitors_with_demo:
+            assert row.demo_to_close_won_rate == pytest.approx(
+                round(row.closed_won_deals / row.visitors_with_demo, 4), rel=1e-9
+            )
+
+
+def test_weekly_trend_reconciles_with_the_headline_kpis():
+    kpis = load_output("funnel_kpis.csv")
+    trend = load_output("weekly_funnel_trend.csv")
+    values = dict(zip(kpis["metric"], kpis["value"]))
+
+    assert trend["visitors"].sum() == values["Visitors"]
+    assert trend["conversations"].sum() == values["Visitors with conversation"]
+    assert trend["demos"].sum() == values["Visitors with demo scheduled"]
+    assert trend["wins"].sum() == values["Closed won deals"]
+    assert trend["revenue"].sum() == values["Clean won revenue"]
+
+    weekly = load_output("weekly_recommendations.csv")
+    assert list(trend["visit_week"]) == list(weekly["visit_week"])
+
+
+def test_weekly_change_columns_are_defined_only_where_they_mean_something():
+    """A percent change from zero is undefined, not infinite."""
+    trend = load_output("weekly_funnel_trend.csv")
+
+    # the first week has no previous week
+    assert pd.isna(trend["visitors_change_pct"].iloc[0])
+    assert pd.isna(trend["revenue_change_pct"].iloc[0])
+
+    # every later week has a visitor count, so the visitor change is defined
+    later = trend.iloc[1:]
+    assert later["visitors_change_pct"].notna().all()
+    assert later["visitors_change_pct"].map(np.isfinite).all()
+
+    # a revenue change is only defined when the previous week had revenue
+    previous_revenue = trend["revenue"].shift(1)
+    undefined = previous_revenue.eq(0) | previous_revenue.isna()
+    assert trend.loc[undefined, "revenue_change_pct"].isna().all()
+    defined = ~undefined
+    assert trend.loc[defined, "revenue_change_pct"].notna().all()
+    assert trend.loc[defined, "revenue_change_pct"].map(np.isfinite).all()
 
 
 def test_experiment_readout_excludes_invalid_assignments():

@@ -110,6 +110,49 @@ rows, and no significance test, the honest statement is that the experiment is
 underpowered, not that B won. `data/outputs/experiment_assignment_audit.csv`
 accounts for every one of the 360 assignment rows.
 
+### Segment and trend analysis
+
+The headline KPIs say what happened. The segment and trend layer says who and
+when. Both views are built from the same reporting frame, so each one describes
+the same 642 visitors and the same 204,000 of clean revenue.
+
+**By intent band**
+
+| Intent band | Visitors | Conversation rate | Won | Revenue | Revenue per visitor |
+|---|---:|---:|---:|---:|---:|
+| High (75-100) | 197 | 58.4% | 9 | 49,200 | $250 |
+| Medium (50-74) | 268 | 55.6% | 16 | 150,000 | $560 |
+| Low (1-49) | 177 | 21.5% | 1 | 4,800 | $27 |
+
+The intent score is the strongest signal in the data: high-intent visitors
+convert 2.7 times better than low-intent ones. The commercially interesting
+part is the opposite of the intuition: the medium band produces three times
+the revenue per visitor, because it is both large and converts well.
+
+**By landing page**
+
+| Landing page | Visitors | Conversation rate | Won | Revenue per visitor |
+|---|---:|---:|---:|---:|
+| `/demo` | 149 | 57.1% | 7 | $467 |
+| `/ai-agent-builder` | 115 | 55.7% | 4 | $188 |
+| `/pricing` | 143 | 52.5% | 8 | $386 |
+| `/case-studies` | 71 | 50.7% | 6 | $642 |
+| `/docs` | 49 | 42.9% | 0 | $0 |
+| `/` (homepage) | 115 | 18.3% | 1 | $104 |
+
+Two findings a business would act on. The homepage is the weakest entry point
+in the funnel: it converts at 18.3% against 57.1% for `/demo`. And
+`/case-studies` has the best revenue per visitor of any page ($642) on only 71
+visitors, which makes it the clearest candidate for more traffic.
+
+**Week over week**
+
+Across the 14 reporting weeks the visitor-to-conversation rate stayed inside a
+37% to 57% band, so the top of the funnel was stable. Revenue was not: three
+weeks fell by more than half against the previous week, one week closed with
+no revenue at all, and five weeks grew. That pattern says the problem is not
+traffic volume, it is how much of the traffic converts late in the month.
+
 ## Tools Used
 
 | Tool | What it is used for |
@@ -120,8 +163,8 @@ accounts for every one of the 360 assignment rows.
 | pytest | Rebuilds the pipeline and checks the committed outputs. |
 | SQL Server 2022 Express | The validation layer: schema, loader, checks, reconciliation. |
 | T-SQL | The same reporting rules written a second time. |
-| Power BI Desktop | The dashboard project and the shipped template. |
-| pbi-tools | Compiles the Power BI project and validates the model against the real Power BI engine. |
+| Power BI Desktop | The dashboard project and the rendered preview. |
+| pbi-tools | Validates the model against the real Power BI engine (the TMDL parser). |
 | matplotlib | Renders the dashboard preview image from the output files. |
 | Git and GitHub | Version control and CI. |
 
@@ -130,7 +173,7 @@ accounts for every one of the 360 assignment rows.
 ```text
 AGENTS.md      entry point for an agent: where am I, where do I go
 CONTEXT.md     the pipeline in one screen, and the check table
-scripts/      Python pipeline: generate, clean, score, alert, render, validate
+scripts/      Python pipeline: generate, clean, analyze, score, alert, render, validate
 sql/          T-SQL validation layer (schema, loader, 15 checks, KPIs, experiment, reconciliation)
 data/raw/     synthetic source data (generated, committed)
 data/clean/   cleaned tables (generated)
@@ -155,6 +198,8 @@ link and every named input path still resolves, and CI runs it.
 | `data/outputs/lead_source_performance.csv` | Visitors, conversations, demos, wins, revenue, and rates per lead source. |
 | `data/outputs/experiment_readout.csv` | A/B variant performance with excluded assignment counts. |
 | `data/outputs/experiment_assignment_audit.csv` | Every experiment assignment row accounted for: used, invalid variant, missing visitor, outside the window. |
+| `data/outputs/segment_funnel_performance.csv` | Funnel performance and revenue by device, landing page, intent band, and country. |
+| `data/outputs/weekly_funnel_trend.csv` | Weekly counts, stage conversion rates, and the week-over-week change. |
 | `data/outputs/data_profile_summary.csv` | Column-level profile of every raw table. |
 | `data/outputs/run_metadata.csv` | Cutoff, row counts, seed, and library versions of the run that produced the outputs. |
 | `data/outputs/followup_alerts.csv` | Weeks that need a sales follow-up review. |
@@ -173,6 +218,7 @@ Regenerate everything from the raw data:
 ```bash
 python scripts/generate_funnel_data.py
 python scripts/preprocess_funnel_data.py
+python scripts/analyze_segments.py
 python scripts/generate_followup_alerts.py
 python scripts/generate_ai_agent_tasks.py
 python scripts/render_dashboard_preview.py
@@ -220,28 +266,29 @@ where the local alias is not resolving.
 
 The interactive dashboard is the Power BI project in `power_bi/`:
 
-- `power_bi/funnel_analytic_dashboard.pbit` - ready to open. Double-click it
-  in Power BI Desktop and it loads the report and refreshes the data from
-  `data/outputs/`.
 - `power_bi/funnel_analytic_dashboard.pbip` - the project file, and the source
   of truth for the report and the model
-- `power_bi/funnel_analytic_dashboard.Report/` - report definition
-- `power_bi/funnel_analytic_dashboard.SemanticModel/` - model definition
+- `power_bi/funnel_analytic_dashboard.Report/` - report definition, 17 visuals
+- `power_bi/funnel_analytic_dashboard.SemanticModel/` - model definition, 7 tables
 - `power_bi/dashboard.png` - the preview image at the top of this page
 
-The model reads the CSVs in `data/outputs/`. The data folder is resolved
-through an `OutputFolder` parameter that falls back to the repository layout,
-so the project opens without editing a hardcoded path. The shipped `.pbit`
-carries the same model without the parameter prompt, so it opens and refreshes
-without any input.
+Open the project folder in Power BI Desktop and refresh. The model reads the
+CSVs in `data/outputs/`, and the data folder is resolved through an
+`OutputFolder` parameter that falls back to the repository layout, so the
+project opens without editing a hardcoded path.
 
-The model and the report were validated against the real Power BI engine
-(the TMDL parser and the Power BI packaging libraries), not only by eye.
+The model and the report were validated against the real Power BI engine (the
+TMDL parser), not only by eye. The repository does not ship a `.pbit` template:
+the packaging tool available here cannot write a template that current Power BI
+Desktop builds open, and shipping a file that errors on double-click is worse
+than not shipping it. The project folder and the generated preview are the
+deliverables.
 
 `power_bi/dashboard.png` is generated by `scripts/render_dashboard_preview.py`
 directly from `data/outputs/`, so the image can never disagree with the
 pipeline. It shows the KPI cards, the funnel, the weekly follow-up gap, the
-issue counts, and the lead source, experiment, and issue-register tables.
+issue counts, the segment conversion rates, the weekly conversion trend, and
+the lead source, experiment, and issue-register tables.
 
 ## Automation layer
 
@@ -280,6 +327,8 @@ demos > 0 and wins == 0             -> demo conversion or no-show review
 ## What this project demonstrates
 
 - Profiling and cleaning messy data with pandas, and writing the rules down.
+- Turning the headline KPIs into segment and trend analysis that says who
+  converts and when, not only how much.
 - Writing SQL Server checks that mean the same thing as the Python rules.
 - Translating a data defect into a business risk and a validation step.
 - Building a dashboard from generated outputs, with no manual copying.
@@ -297,6 +346,8 @@ demos > 0 and wins == 0             -> demo conversion or no-show review
 - The A/B result is not a significance test, and the project says so.
 - The SQL layer covers the KPI, issue, weekly, and lead-source outputs. It is a
   companion check, not a second full platform.
+- The segment and trend layer covers the same visitors as the KPIs, but it does
+  not test statistical significance either.
 
 ## License
 

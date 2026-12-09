@@ -1,0 +1,107 @@
+table segment_funnel_performance
+	lineageTag: 3b7c1d84-5f42-4a96-8d17-2c9e0b4f7a31
+
+	column segment_type
+		dataType: string
+		lineageTag: 6f0a92c5-1d84-4b73-8e25-9a4c7b1d0e62
+		summarizeBy: none
+		sourceColumn: segment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_value
+		dataType: string
+		lineageTag: 8d24e5b1-7c60-4f39-bd18-3e5a9c2f7b04
+		summarizeBy: none
+		sourceColumn: segment_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitors
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a76b8d4-9c15-4e03-8f72-5d1b6a3e9c48
+		summarizeBy: sum
+		sourceColumn: visitors
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitors_with_conversation
+		dataType: int64
+		formatString: 0
+		lineageTag: c93f1a76-2e58-4d10-9b64-7c0d5e8a2f31
+		summarizeBy: sum
+		sourceColumn: visitors_with_conversation
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitors_with_demo
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e08d3b9-7c26-4a95-8d13-2f6b9e0c5a7d
+		summarizeBy: sum
+		sourceColumn: visitors_with_demo
+
+		annotation SummarizationSetBy = Automatic
+
+	column closed_won_deals
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b52c8e1-4d93-4f60-a2c7-0e9b3d6f8a15
+		summarizeBy: sum
+		sourceColumn: closed_won_deals
+
+		annotation SummarizationSetBy = Automatic
+
+	column won_revenue
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 1d69f4a8-6c25-4b83-97e0-8a2f5c1b6d34
+		summarizeBy: sum
+		sourceColumn: won_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitor_to_conversation_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5c38a7e2-0b94-4d71-8e26-7f0b3c9d5e18
+		summarizeBy: none
+		sourceColumn: visitor_to_conversation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column demo_to_close_won_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9a14d7f3-8b62-4c05-9d37-2e6a1f8b4c70
+		summarizeBy: none
+		sourceColumn: demo_to_close_won_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_per_visitor
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 3b96e0d5-7a41-4c28-b5f9-6d0c8e2a1b47
+		summarizeBy: none
+		sourceColumn: revenue_per_visitor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition segment_funnel_performance = m
+		mode: import
+		source =
+				let
+				    Probe = "segment_funnel_performance.csv",
+				    Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+				    Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+				    Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+				    Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"segment_type", type text}, {"segment_value", type text}, {"visitors", Int64.Type}, {"visitors_with_conversation", Int64.Type}, {"visitors_with_demo", Int64.Type}, {"closed_won_deals", Int64.Type}, {"won_revenue", type number}, {"visitor_to_conversation_rate", type number}, {"demo_to_close_won_rate", type number}, {"revenue_per_visitor", type number}}),
+				in
+				    #"Changed Type"
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

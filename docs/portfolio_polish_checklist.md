@@ -7,6 +7,7 @@ open item rather than ticked.
 
 - [x] `python scripts/generate_funnel_data.py` runs from a fixed seed.
 - [x] `python scripts/preprocess_funnel_data.py` produces the clean and output files.
+- [x] `python scripts/analyze_segments.py` produces the segment and weekly trend analysis.
 - [x] `python scripts/generate_followup_alerts.py` and `python scripts/generate_ai_agent_tasks.py` run.
 - [x] `python scripts/render_dashboard_preview.py` regenerates the dashboard image from the outputs.
 - [x] `python -m pytest tests -q` passes, and the tests rebuild the pipeline and compare it with the committed outputs.
@@ -29,15 +30,25 @@ open item rather than ticked.
 - [x] `sql/run_sql_layer.ps1` runs the layer end to end and prints the reconciliation report.
 - [x] The reconciliation currently matches on all eleven KPIs, all fifteen issue counts, the weekly totals, and the lead source table.
 
+## Analysis layer
+
+- [x] `scripts/analyze_segments.py` answers who converts and when, not only how much.
+- [x] The segment output covers device, landing page, intent band, and country.
+- [x] Every segment view adds back up to the same visitors and the same revenue as the KPIs.
+- [x] The weekly trend carries the stage conversion rates and the week-over-week change.
+- [x] A percent change is left empty where it is undefined, instead of being written as zero or infinity.
+- [x] The README reports the findings in plain words, not only the tables.
+
 ## Dashboard
 
 - [x] The data sources resolve without a hardcoded path from another machine.
 - [x] The weekly table is sorted by week.
 - [x] The lead source and A/B experiment tables are on the dashboard.
+- [x] The segment performance table and the weekly conversion trend are on the dashboard.
 - [x] `power_bi/dashboard.png` is generated from `data/outputs/`, so it cannot disagree with the pipeline.
 - [x] The model and the report are validated against the real Power BI engine, not only by eye.
-- [x] `power_bi/funnel_analytic_dashboard.pbit` opens in Power BI Desktop and refreshes the data from the repository.
-- [ ] Save the project back as a `.pbix` for reviewers who prefer a file with the data already inside it. The `.pbit` template covers the same ground with one refresh.
+- [ ] Open the project in Power BI Desktop and refresh it, then save it back as a `.pbix` for reviewers who prefer a file with the data already inside it.
+- [x] The `.pbit` template was removed: the packaging tool available here cannot write a template that current Power BI Desktop builds open, and the project folder plus the generated preview cover the same ground.
 
 ## Documentation
 
@@ -59,7 +70,7 @@ open item rather than ticked.
 
 ## Open items worth doing next
 
-- Save the `.pbix` export of the dashboard.
+- Open the project in Power BI Desktop, refresh it, and save the `.pbix` export.
 - Add a significance test, or state the power calculation, for the A/B readout.
 - Add a scheduled refresh so the dashboard is not refreshed by hand.
 - Post the follow-up alerts into a real workflow tool.

@@ -33,6 +33,10 @@ scripts/preprocess_funnel_data.py
         +--> data/outputs/experiment_assignment_audit.csv
         +--> data/outputs/run_metadata.csv
                     |
+                    +--> scripts/analyze_segments.py
+                    |       +--> data/outputs/segment_funnel_performance.csv
+                    |       +--> data/outputs/weekly_funnel_trend.csv
+                    |
                     +--> scripts/generate_followup_alerts.py
                     |       +--> data/outputs/followup_alerts.csv
                     |
@@ -83,6 +87,8 @@ sql/05_reconcile_python_outputs.sql   -> compares SQL with the Python outputs
 | `data/outputs/experiment_readout.csv` | `scripts/preprocess_funnel_data.py` | `build_experiment_readout()` |
 | `data/outputs/experiment_assignment_audit.csv` | `scripts/preprocess_funnel_data.py` | `build_experiment_assignment_audit()` |
 | `data/outputs/run_metadata.csv` | `scripts/preprocess_funnel_data.py` | `build_run_metadata()` |
+| `data/outputs/segment_funnel_performance.csv` | `scripts/analyze_segments.py` | `build_segment_funnel_performance()` |
+| `data/outputs/weekly_funnel_trend.csv` | `scripts/analyze_segments.py` | `build_weekly_funnel_trend()` |
 | `data/outputs/followup_alerts.csv` | `scripts/generate_followup_alerts.py` | `build_followup_alerts()` |
 | `data/outputs/ai_agent_tasks.csv` | `scripts/generate_ai_agent_tasks.py` | `build_tasks()` |
 | `power_bi/dashboard.png` | `scripts/render_dashboard_preview.py` | `main()` |
@@ -101,6 +107,8 @@ data/outputs/dq_issue_register.csv
 data/outputs/weekly_recommendations.csv
 data/outputs/lead_source_performance.csv
 data/outputs/experiment_readout.csv
+data/outputs/segment_funnel_performance.csv
+data/outputs/weekly_funnel_trend.csv
 ```
 
 Automation outputs are generated from `weekly_recommendations.csv`:

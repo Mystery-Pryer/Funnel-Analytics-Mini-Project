@@ -310,3 +310,43 @@ audited back to the raw experiment table.
 
 Records the reporting cutoff, the reporting window, and the row counts of each
 input, so any output can be traced back to the run that produced it.
+
+### segment_funnel_performance.csv
+
+| Column | Meaning |
+|---|---|
+| segment_type | Which cut is being shown: device_type, page_viewed, intent_band, or country |
+| segment_value | The member of that group |
+| visitors | Reporting visitors in the group |
+| visitors_with_conversation | Of those, how many had a conversation |
+| visitors_with_demo | Of those, how many had a demo scheduled |
+| closed_won_deals | Closed-won deals in the group |
+| won_revenue | Clean revenue from the group |
+| visitor_to_conversation_rate | Conversation rate inside the group |
+| demo_to_close_won_rate | Close rate from demo to won inside the group |
+| revenue_per_visitor | Clean revenue divided by visitors |
+
+Every segment type describes the same population: the visitors, conversations,
+demos, wins, and revenue add up to the headline KPI values in each cut.
+
+### weekly_funnel_trend.csv
+
+| Column | Meaning |
+|---|---|
+| visit_week | The week the visitors belong to |
+| visitors | Visitors counted that week |
+| visitors_change_pct | Change against the previous week, empty in the first week |
+| conversations | Conversations linked to counted visitors |
+| visitor_to_conversation_rate | Conversation rate that week |
+| demos | Demos counted that week |
+| conversation_to_demo_rate | Demo rate that week |
+| wins | Closed-won deals that week |
+| demo_to_close_won_rate | Close rate that week |
+| revenue | Clean revenue that week |
+| revenue_change_pct | Change against the previous week, empty when the previous week had no revenue |
+| high_intent_no_followup | High-intent visitors with no conversation that week |
+| high_intent_gap_rate | Share of that week's visitors with no conversation |
+
+A percent change is left empty when it is undefined: the first week has no
+previous week, and a week that follows a zero-revenue week has no base to
+compare against.

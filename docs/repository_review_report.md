@@ -71,11 +71,16 @@ from the KPI is still counted as a defect.
 - **The dataset is synthetic.** It is good for demonstrating the method and
   useless for a business decision.
 - **The Power BI project is text-sourced and engine-validated.** The `.pbip`
-  is the source of truth, and a ready-to-open `.pbit` template ships with it.
-  The model and the report were parsed by the real Power BI engine, which
-  caught and fixed three defects that would have stopped the project opening
-  for anyone. It has not been saved back as a data-bearing `.pbix`, because
+  is the source of truth, and the model and the report were parsed by the real
+  Power BI engine, which caught and fixed three defects that would have stopped
+  the project opening for anyone. A `.pbit` template is not shipped: the
+  packaging tool available here cannot write a template that current Power BI
+  Desktop builds open, and a file that errors on double-click is worse than no
+  file. It has not been saved back as a data-bearing `.pbix` either, because
   that step needs one click in the Power BI Desktop interface.
+- **The segment and trend layer is descriptive.** It shows which segments
+  convert and how revenue moved week to week, but it does not test why, and it
+  does not carry the A/B caveats into every view.
 - **There is no alerting or refresh schedule.** The dashboard is refreshed by
   hand.
 
@@ -85,9 +90,12 @@ from the KPI is still counted as a defect.
    This is where the reporting rules actually live.
 2. `data/outputs/dq_issue_register.csv`. Every claim in the README about
    defects comes from this file.
-3. `tests/test_pipeline.py`. It rebuilds the project and checks that the
+3. `data/outputs/segment_funnel_performance.csv` and
+   `data/outputs/weekly_funnel_trend.csv`. These are the analyst layer, and
+   they add back up to the same visitors and revenue as the KPIs.
+4. `tests/test_pipeline.py`. It rebuilds the project and checks that the
    committed numbers are the numbers the code produces.
-4. `sql/05_reconcile_python_outputs.sql` together with
+5. `sql/05_reconcile_python_outputs.sql` together with
    `sql/run_sql_layer.ps1`. This is the independent check on the Python
    layer.
 

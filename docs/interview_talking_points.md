@@ -21,8 +21,8 @@ SQL Server produces the same numbers.
   experiment variants, future dates, and bad revenue values.
 - A pandas preprocessing script that defines the reporting rules once and
   builds one shared reporting frame, so the KPI, the weekly trend, the issue
-  register, the lead source table, and the experiment readout can never
-  disagree with each other.
+  register, the lead source table, the segment analysis, and the experiment
+  readout can never disagree with each other.
 - A 15-row data quality issue register where every defect carries its
   dimension, business risk, and the validation still needed.
 - A test suite that rebuilds the whole pipeline in a temporary folder and
@@ -36,10 +36,21 @@ SQL Server produces the same numbers.
 - A reconciliation script that reproduces the Python KPIs, issue counts,
   weekly totals, and lead source table. It currently matches on every figure.
 
+**Analysis layer**
+
+- A segment analysis that cuts the funnel by device, landing page, intent band,
+  and country, so the project answers who converts and when, not only how much.
+- A weekly trend with stage conversion rates and the week-over-week change,
+  where a change from zero is left undefined instead of written as infinity.
+- The finding I would lead with: high-intent visitors convert at 58.4% against
+  21.5% for low intent, but the medium band earns three times the revenue per
+  visitor, because it is both large and converts well.
+
 **Output and presentation**
 
 - A Power BI project with the funnel, the follow-up gap, the issue counts,
-  the lead source table, and the A/B readout.
+  the lead source table, the segment table, the weekly conversion trend, and
+  the A/B readout.
 - A dashboard image that is generated from the output files, so it cannot
   drift from the pipeline.
 - Follow-up alerts and an AI-agent task queue built from the weekly
@@ -89,5 +100,7 @@ pandas evidence before using it in a business setting.
   assignments the experiment is underpowered, and I show the excluded rows
   rather than hiding them.
 - The automation writes local files. Nothing is wired to a CRM yet.
+- The segment views are descriptive too: they show where the money came from,
+  they do not prove why.
 - Every number in the README can be traced to a file in `data/outputs/`, and
   every file to the script that produced it.

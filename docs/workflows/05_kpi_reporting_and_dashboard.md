@@ -48,7 +48,31 @@ data/outputs/weekly_recommendations.csv
 data/outputs/dq_issue_register.csv
 data/outputs/followup_alerts.csv
 data/outputs/ai_agent_tasks.csv
+data/outputs/segment_funnel_performance.csv
+data/outputs/weekly_funnel_trend.csv
 ```
+
+## From KPIs to analysis
+
+The KPI file answers how much. It does not answer who or when, and a business
+question such as "which campaign should get more budget?" needs both.
+
+`scripts/analyze_segments.py` closes that gap. It imports the cleaning rules
+and the reporting frame from the preprocessing script, so it cannot drift from
+the KPI file, and it writes two outputs:
+
+| Output | What it answers |
+|---|---|
+| `segment_funnel_performance.csv` | Which segments convert: device, landing page, intent band, country. |
+| `weekly_funnel_trend.csv` | When the funnel moves: weekly counts, stage conversion rates, week-over-week change. |
+
+Two rules make the analysis usable rather than decorative:
+
+- Every segment view adds back up to the same visitors, conversations, demos,
+  wins, and revenue as the KPI file. A cut that does not add up is a wrong cut.
+- A percent change is left empty where it is undefined: no previous week, or
+  a previous week with zero revenue. Writing zero or infinity there would turn
+  a missing comparison into a false trend line.
 
 ## Main dashboard planning file
 

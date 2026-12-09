@@ -47,6 +47,10 @@ scripts/preprocess_funnel_data.py
         +--> data/outputs/experiment_assignment_audit.csv
         +--> data/outputs/run_metadata.csv
                     |
+                    +--> scripts/analyze_segments.py
+                    |       +--> data/outputs/segment_funnel_performance.csv
+                    |       +--> data/outputs/weekly_funnel_trend.csv
+                    |
                     +--> scripts/generate_followup_alerts.py
                     |       +--> data/outputs/followup_alerts.csv
                     |
@@ -293,7 +297,32 @@ data/outputs/weekly_recommendations.csv
 
 These files support the Power BI dashboard and weekly business review.
 
-## 9. Dashboard layer
+## 9. Segment and trend analysis layer
+
+The KPI layer answers "how much". The analysis layer answers "who" and
+"when". It runs in:
+
+```text
+scripts/analyze_segments.py
+```
+
+The script imports the cleaning rules and the reporting frame from
+`preprocess_funnel_data.py` instead of reimplementing them, so the analysis
+describes exactly the same population as the headline KPIs.
+
+Outputs:
+
+```text
+data/outputs/segment_funnel_performance.csv
+data/outputs/weekly_funnel_trend.csv
+```
+
+The segment output cuts the funnel by device, landing page, intent band, and
+country. The trend output gives the weekly counts, the stage conversion rates,
+and the week-over-week change, with the change left empty where it is
+undefined rather than being written as zero.
+
+## 10. Dashboard layer
 
 The Power BI dashboard uses the generated output files first:
 
@@ -309,7 +338,7 @@ The dashboard is stored in:
 power_bi/
 ```
 
-## 10. Automation layer
+## 11. Automation layer
 
 The automation layer turns weekly recommendations into operational review files:
 

@@ -145,7 +145,7 @@ I implemented the same rules twice, in pandas and in T-SQL, and wrote a reconcil
 Answer:
 
 ```text
-Power BI is the reporting surface: the model reads the generated output files and holds 14 visuals across the funnel, the issue register, the lead-source table, and the A/B readout. It does not calculate anything. Every number on the canvas comes from the outputs, so the Power BI layer and the SQL layer cannot drift apart. I validated the model with the real Power BI engine rather than assuming it was valid, and the project ships an openable template so a reviewer can open it without installing anything.
+Power BI is the reporting surface: the model reads the generated output files and holds 17 visuals across the funnel, the issue register, the lead-source table, the segment performance table, the weekly conversion trend, and the A/B readout. It does not calculate anything. Every number on the canvas comes from the outputs, so the Power BI layer and the SQL layer cannot drift apart. I validated the model with the real Power BI engine rather than assuming it was valid, and I checked the rendered preview against the output files so the image a reviewer sees cannot disagree with the pipeline.
 ```
 
 ## Final interview rule

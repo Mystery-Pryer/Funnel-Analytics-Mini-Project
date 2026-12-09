@@ -20,11 +20,14 @@ Do NOT load: the SQL layer, the Power BI project, or the outputs of an earlier r
    next to the clean value, builds the one shared reporting frame, and writes the
    profile, the issue register, the KPIs, the weekly recommendations, the lead
    source table and the experiment readout.
-3. `generate_followup_alerts.py` and `generate_ai_agent_tasks.py` turn the weekly
+3. `analyze_segments.py` imports the same cleaning rules and reporting frame and
+   adds the analyst layer: funnel performance by device, landing page, intent band
+   and country, plus the weekly trend with the week-over-week change.
+4. `generate_followup_alerts.py` and `generate_ai_agent_tasks.py` turn the weekly
    recommendations into an alert list and a task queue.
-4. `render_dashboard_preview.py` draws `power_bi/dashboard.png` from the output
+5. `render_dashboard_preview.py` draws `power_bi/dashboard.png` from the output
    CSVs, so the image cannot drift from the numbers.
-5. `validate_repository.py` checks the repository itself and writes the quality
+6. `validate_repository.py` checks the repository itself and writes the quality
    summary to `artifacts/`.
 
 ## Outputs

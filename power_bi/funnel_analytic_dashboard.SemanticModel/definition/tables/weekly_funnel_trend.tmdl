@@ -1,0 +1,135 @@
+table weekly_funnel_trend
+	lineageTag: e7d13b60-4c58-4a29-9f03-6b1e8d4c2a75
+
+	column visit_week
+		dataType: string
+		lineageTag: 3f96c2a7-8d41-4e15-b760-5a2c9e0b3d84
+		summarizeBy: none
+		sourceColumn: visit_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitors
+		dataType: int64
+		formatString: 0
+		lineageTag: c204e8b9-5a73-4d86-9c12-8f4b0e6d3a59
+		summarizeBy: sum
+		sourceColumn: visitors
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitors_change_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6e18d4a2-0b95-4c37-8d70-1a5f9c3e7b28
+		summarizeBy: none
+		sourceColumn: visitors_change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversations
+		dataType: int64
+		formatString: 0
+		lineageTag: b82f0c73-9e26-4d51-a8c4-7b3d6e1f5a90
+		summarizeBy: sum
+		sourceColumn: conversations
+
+		annotation SummarizationSetBy = Automatic
+
+	column visitor_to_conversation_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4a57e9d1-2c68-4f30-b954-8e1a7d5c3b62
+		summarizeBy: none
+		sourceColumn: visitor_to_conversation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column demos
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d93b6e8-5f24-4a47-9c81-6e2b7d0f4a13
+		summarizeBy: sum
+		sourceColumn: demos
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversation_to_demo_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7c26a8f4-0b13-4d95-8e47-3a9c1f6d2b85
+		summarizeBy: none
+		sourceColumn: conversation_to_demo_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column wins
+		dataType: int64
+		formatString: 0
+		lineageTag: e510c7b9-3a86-4d20-8f63-9c4b1e7a5d38
+		summarizeBy: sum
+		sourceColumn: wins
+
+		annotation SummarizationSetBy = Automatic
+
+	column demo_to_close_won_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1b7d3f60-5c92-4e48-a015-2d8e6c4b9f73
+		summarizeBy: none
+		sourceColumn: demo_to_close_won_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 8f42a1c5-0b79-4d36-95e8-6c3b7d2a0e49
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_change_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2d69e4b8-7c05-4a91-bd37-0f8e2a6c5d14
+		summarizeBy: none
+		sourceColumn: revenue_change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_intent_no_followup
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a38c7e2-9d14-4b60-8f25-3c9a1e7d6b80
+		summarizeBy: sum
+		sourceColumn: high_intent_no_followup
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_intent_gap_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9b04e7d6-1c38-4a52-8e90-7d2b5f3a1c67
+		summarizeBy: none
+		sourceColumn: high_intent_gap_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition weekly_funnel_trend = m
+		mode: import
+		source =
+				let
+				    Probe = "weekly_funnel_trend.csv",
+				    Candidates = { OutputFolder, "../../data/outputs", "../data/outputs", "data/outputs" },
+				    Folder = List.First(List.Transform(Candidates, each try (if File.Exists(_ & "/" & Probe) then _ else null) otherwise null)),
+				    Path = if Folder = null then Error.Error("data/outputs folder not found. Set the OutputFolder parameter to the folder that holds the CSV files.") else Folder,
+				    Source = Csv.Document(File.Contents(Path & "/" & Probe),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"visit_week", type text}, {"visitors", Int64.Type}, {"visitors_change_pct", type number}, {"conversations", Int64.Type}, {"visitor_to_conversation_rate", type number}, {"demos", Int64.Type}, {"conversation_to_demo_rate", type number}, {"wins", Int64.Type}, {"demo_to_close_won_rate", type number}, {"revenue", type number}, {"revenue_change_pct", type number}, {"high_intent_no_followup", Int64.Type}, {"high_intent_gap_rate", type number}}),
+				in
+				    #"Changed Type"
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "2f8d64b7a1c34e907d56",
+  "position": {
+    "x": 32,
+    "y": 1332,
+    "width": 1216,
+    "height": 260,
+    "z": 10005,
+    "tabOrder": 10005
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_funnel_trend"
+                    }
+                  },
+                  "Property": "visit_week"
+                }
+              },
+              "queryRef": "weekly_funnel_trend.visit_week",
+              "nativeQueryRef": "visit_week",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_funnel_trend"
+                    }
+                  },
+                  "Property": "visitor_to_conversation_rate"
+                }
+              },
+              "queryRef": "weekly_funnel_trend.visitor_to_conversation_rate",
+              "nativeQueryRef": "visitor_to_conversation_rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_funnel_trend"
+                    }
+                  },
+                  "Property": "conversation_to_demo_rate"
+                }
+              },
+              "queryRef": "weekly_funnel_trend.conversation_to_demo_rate",
+              "nativeQueryRef": "conversation_to_demo_rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "weekly_funnel_trend"
+                    }
+                  },
+                  "Property": "demo_to_close_won_rate"
+                }
+              },
+              "queryRef": "weekly_funnel_trend.demo_to_close_won_rate",
+              "nativeQueryRef": "demo_to_close_won_rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "weekly_funnel_trend"
+                  }
+                },
+                "Property": "visit_week"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Weekly Conversion Trend'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
