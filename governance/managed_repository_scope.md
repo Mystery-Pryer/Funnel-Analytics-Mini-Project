@@ -1,6 +1,8 @@
 # Managed Repository Scope
 
-Managed DQE repositories: `Career-Operations`, `Data-Quality`, `Data-Quality-Portfolio`, `Funnel-Analytics-Mini-Project`, `peptide-systems-lab`, `repo-automation`, and `awesome-data-quality`.
+Managed DQE repositories: `Career-Operations`, `Data-Quality`, `Data-Quality-Portfolio`, `SaaS-Funnel-Data-Quality-Analytics`, `peptide-systems-lab`, `repo-automation`, and `awesome-data-quality`.
+
+The funnel project was published as `Funnel-Analytics-Mini-Project` and renamed to `SaaS-Funnel-Data-Quality-Analytics` once the analysis layer landed. GitHub keeps the old URL as a redirect, so older links still resolve.
 
 Reference/upstream repositories: `awesome`, `fg-data-profiling`, and `pandas_dq`. Do not apply DQE policies, automation, formatting, or commits to them unless the user explicitly changes their classification.
 
