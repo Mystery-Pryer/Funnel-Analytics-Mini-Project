@@ -24,7 +24,7 @@ open item rather than ticked.
 
 - [x] `sql/01_create_tables.sql` builds the schema.
 - [x] `sql/06_load_csvs.sql` loads the raw CSVs and handles headers, booleans, and Windows line endings.
-- [x] `sql/02_data_quality_checks.sql` runs 14 checks.
+- [x] `sql/02_data_quality_checks.sql` runs 15 checks.
 - [x] `sql/03_funnel_kpis.sql`, `sql/04_experiment_analysis.sql`, and `sql/05_reconcile_python_outputs.sql` reproduce the Python numbers.
 - [x] `sql/run_sql_layer.ps1` runs the layer end to end and prints the reconciliation report.
 - [x] The reconciliation currently matches on all eleven KPIs, all fifteen issue counts, the weekly totals, and the lead source table.

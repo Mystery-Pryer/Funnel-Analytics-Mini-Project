@@ -310,3 +310,24 @@ WHERE v.intent_score >= 75
         AND TRY_CONVERT(DATETIME2(0), c.conversation_started_at) <= @as_of_date
   )
 ORDER BY v.intent_score DESC;
+
+-- Case 015: Country must use an approved value
+-- Business rule: country must use one of the approved country names.
+-- Scope / population: all visitor records.
+-- Defect definition: country is null, blank, or outside the approved list.
+-- Note: the comparison is case sensitive, so a differently cased country
+-- name is a defect like any other non-standard label.
+-- Business risk: regional performance and routing analysis may be misleading.
+-- Validation needed: confirm the approved country list and where the source form validates it.
+SELECT
+    country,
+    COUNT(*) AS invalid_country_count
+FROM dbo.visitors
+WHERE country IS NULL
+   OR LTRIM(RTRIM(country)) = N''
+   OR LTRIM(RTRIM(country)) COLLATE Latin1_General_CS_AS NOT IN (
+       N'United States', N'United Kingdom', N'United Arab Emirates',
+       N'India', N'Canada', N'Germany'
+   )
+GROUP BY country
+ORDER BY invalid_country_count DESC;

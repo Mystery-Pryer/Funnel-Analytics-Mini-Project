@@ -9,7 +9,7 @@ The goal is to sound honest, clear, and confident without overclaiming.
 ## Short project pitch
 
 ```text
-I built a synthetic SaaS funnel data quality project to investigate whether Visitor -> Conversation -> Demo -> Close metrics can be trusted. I generated realistic dirty data, cleaned and profiled it with pandas, wrote SQL checks, calculated funnel KPIs, and documented business risks and recommendations.
+I built a synthetic SaaS funnel data quality project to investigate whether Visitor -> Conversation -> Demo -> Close metrics can be trusted. I generated realistic dirty data, cleaned and profiled it with pandas, implemented the same business rules again in SQL and ran them in SQL Server to confirm both versions agree, then turned the results into a Power BI dashboard and an alert queue for high-intent visitors with no follow-up.
 ```
 
 ## What problem does the project solve?
@@ -52,7 +52,7 @@ Python generated the synthetic data and then pandas cleaned and profiled it. The
 ## Strong answer: What did SQL do?
 
 ```text
-SQL was used to turn business rules into evidence. I wrote checks for missing visitor IDs, orphan records, non-standard statuses, bad date sequences, duplicate demos, invalid experiment variants, and revenue value issues. I also wrote SQL KPI queries using a one-row-per-visitor pattern to reduce inflated counts from joins.
+SQL is my independent second implementation of the same business rules. I wrote 15 data quality checks, the KPI queries, the lead-source performance query, and the experiment readout in T-SQL, then actually ran them in SQL Server 2022 Express through a loader script that pulls the raw CSVs into staging tables. The script prints a reconciliation report, and it matches the Python outputs on every figure: the same 642 visitors, the same 26 closed-won deals, the same 15 issue counts. I did that on purpose, because a rule implemented in one language is a rule nobody has checked. The checks are also case-sensitive, since conformity has to be tested on the raw source value, not on the standardised value.
 ```
 
 ## Strong answer: What is the most important finding?
@@ -64,7 +64,7 @@ The strongest business finding is that 82 high-intent visitors had no conversati
 ## Strong answer: What would you improve next?
 
 ```text
-I would add a Power BI dashboard screenshot, run the SQL scripts in SQL Server and capture result evidence, and build a small automation demo for alerting when high-intent visitors have no follow-up. I would also add basic statistical testing for the A/B experiment later.
+The dashboard, the executed SQL layer, and the alerting demo are already built and in the repository. What I would add next is statistical significance testing for the A/B experiment, because the readout is descriptive only and the two variants do not have equal exposure after invalid assignments are removed. After that I would move the alerting step from local CSV output to a real channel such as a CRM or Slack, and I would add a second reporting period so the funnel can be compared week over week instead of only inside one window.
 ```
 
 ## How to avoid overclaiming
@@ -130,6 +130,22 @@ Answer:
 
 ```text
 Descriptive analysis compares observed rates between A and B. Statistical significance testing checks whether the difference is likely meaningful rather than random. This project currently does descriptive comparison only.
+```
+
+### 6. How do you know the Python and SQL results are actually right?
+
+Answer:
+
+```text
+I implemented the same rules twice, in pandas and in T-SQL, and wrote a reconciliation script that compares the two outputs figure by figure. It currently reports a match on all KPI values, all 15 issue counts, the weekly totals, and the lead-source breakdown. If one implementation had a bug, the two would disagree and I would see it immediately instead of shipping a wrong number. I also keep the raw dirty columns so I can always go back and check what the source actually said.
+```
+
+### 7. What did Power BI actually do in this project, and what did it not do?
+
+Answer:
+
+```text
+Power BI is the reporting surface: the model reads the generated output files and holds 14 visuals across the funnel, the issue register, the lead-source table, and the A/B readout. It does not calculate anything. Every number on the canvas comes from the outputs, so the Power BI layer and the SQL layer cannot drift apart. I validated the model with the real Power BI engine rather than assuming it was valid, and the project ships an openable template so a reviewer can open it without installing anything.
 ```
 
 ## Final interview rule

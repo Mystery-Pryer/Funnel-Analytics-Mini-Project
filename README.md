@@ -110,11 +110,28 @@ rows, and no significance test, the honest statement is that the experiment is
 underpowered, not that B won. `data/outputs/experiment_assignment_audit.csv`
 accounts for every one of the 360 assignment rows.
 
+## Tools Used
+
+| Tool | What it is used for |
+|---|---|
+| Python 3.12+ | The whole pipeline: generation, cleaning, outputs, tests. |
+| pandas | Cleaning, aggregation, and the shared reporting frame. |
+| NumPy | Reproducible generation and array handling. |
+| pytest | Rebuilds the pipeline and checks the committed outputs. |
+| SQL Server 2022 Express | The validation layer: schema, loader, checks, reconciliation. |
+| T-SQL | The same reporting rules written a second time. |
+| Power BI Desktop | The dashboard project and the shipped template. |
+| pbi-tools | Compiles the Power BI project and validates the model against the real Power BI engine. |
+| matplotlib | Renders the dashboard preview image from the output files. |
+| Git and GitHub | Version control and CI. |
+
 ## What is in the repository
 
 ```text
+AGENTS.md      entry point for an agent: where am I, where do I go
+CONTEXT.md     the pipeline in one screen, and the check table
 scripts/      Python pipeline: generate, clean, score, alert, render, validate
-sql/          T-SQL validation layer (schema, loader, 14 checks, KPIs, experiment, reconciliation)
+sql/          T-SQL validation layer (schema, loader, 15 checks, KPIs, experiment, reconciliation)
 data/raw/     synthetic source data (generated, committed)
 data/clean/   cleaned tables (generated)
 data/outputs/ analysis outputs (generated)
@@ -123,6 +140,10 @@ tests/        pytest checks for reproducibility and internal consistency
 docs/         data dictionary, lineage, rules, workflows, interview notes
 governance/   repository scope and promotion manifest
 ```
+
+Each working folder carries its own `CONTEXT.md` contract: what it reads, what it
+writes, and how it is checked. `scripts/check_workspace_links.py` proves that every
+link and every named input path still resolves, and CI runs it.
 
 ### Generated outputs
 
@@ -181,13 +202,16 @@ powershell -ExecutionPolicy Bypass -File sql/run_sql_layer.ps1
 The wrapper finds the repository, creates the database if needed, builds the
 tables, loads `data/raw/*.csv`, and prints the reconciliation report. It
 expects a local SQL Server Express instance at `localhost\SQLEXPRESS` and
-uses the `sqlcmd` command line tool.
+uses the `sqlcmd` command line tool. If the `localhost` alias times out, the
+script falls back automatically to the instance's named pipe
+(`\\.\pipe\MSSQL$SQLEXPRESS\sql\query`), so the same command works on machines
+where the local alias is not resolving.
 
 | Script | Purpose |
 |---|---|
 | `sql/01_create_tables.sql` | Schema for the seven source tables. |
 | `sql/06_load_csvs.sql` | Loads the raw CSVs through staging tables so headers, booleans, and Windows line endings are handled correctly. |
-| `sql/02_data_quality_checks.sql` | 14 data quality checks, each with rule, scope, defect, risk, and validation. |
+| `sql/02_data_quality_checks.sql` | 15 data quality checks, each with rule, scope, defect, risk, and validation. |
 | `sql/03_funnel_kpis.sql` | The funnel KPIs from the same reporting rules. |
 | `sql/04_experiment_analysis.sql` | The A/B readout. |
 | `sql/05_reconcile_python_outputs.sql` | Reproduces the Python KPI, issue, and weekly numbers in SQL. |
@@ -271,8 +295,8 @@ demos > 0 and wins == 0             -> demo conversion or no-show review
 - The automation scripts write local CSV files; they do not post to a CRM,
   ticketing system, or messaging tool.
 - The A/B result is not a significance test, and the project says so.
-- The SQL layer covers the KPI, issue, and weekly outputs. It is a companion
-  check, not a second full platform.
+- The SQL layer covers the KPI, issue, weekly, and lead-source outputs. It is a
+  companion check, not a second full platform.
 
 ## License
 

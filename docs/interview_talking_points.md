@@ -31,7 +31,7 @@ SQL Server produces the same numbers.
 **SQL validation layer**
 
 - A schema, a CSV loader that handles headers, booleans, and Windows line
-  endings, and 14 data quality checks.
+  endings, and 15 data quality checks.
 - The same reporting rules rewritten in T-SQL.
 - A reconciliation script that reproduces the Python KPIs, issue counts,
   weekly totals, and lead source table. It currently matches on every figure.

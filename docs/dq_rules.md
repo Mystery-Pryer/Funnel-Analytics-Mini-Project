@@ -52,7 +52,7 @@ Defect: `country` is null, blank, or outside the approved list.
 
 | Evidence | Rows |
 |---|---:|
-| `sql/02_data_quality_checks.sql` Case 002 (validity section) | 12 |
+| `sql/02_data_quality_checks.sql` Case 015 | 12 |
 
 Business risk: regional performance and routing analysis may be misleading.
 

@@ -51,6 +51,9 @@ jobs:
       - name: Validate repository structure and files
         run: python scripts/validate_repository.py
 
+      - name: Check that every link and contract input resolves
+        run: python scripts/check_workspace_links.py
+
       - name: Rebuild the pipeline and compare with the committed outputs
         run: python -m pytest tests -q
 

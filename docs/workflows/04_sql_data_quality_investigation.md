@@ -12,11 +12,29 @@ In this project, SQL is not only used to query data. It is used to investigate w
 sql/02_data_quality_checks.sql
 ```
 
-## Supporting file
+## Supporting files
 
 ```text
 sql/01_create_tables.sql
+sql/06_load_csvs.sql
+sql/run_sql_layer.ps1
 ```
+
+The loader deserves a note. It loads each raw CSV through a staging table
+where every column is text, removes the header row explicitly, strips the
+carriage return that Windows line endings leave on the last column, and only
+then converts the values and inserts them into the typed tables. Without
+those steps a header row is loaded as data, `True` and `False` cannot go into
+a `BIT` column, and the last column of every row silently becomes null.
+
+`sql/run_sql_layer.ps1` runs the whole layer end to end: it finds the
+repository, creates the database if needed, builds the tables, loads the
+files, and prints the reconciliation report against the Python outputs.
+
+If the `localhost\SQLEXPRESS` alias does not resolve on a given machine, the
+script falls back automatically to the instance's named pipe
+(`\\.\pipe\MSSQL$SQLEXPRESS\sql\query`) and prints the connection string it
+actually used. The reconciliation still runs the same way either way.
 
 ## Investigation frame
 
@@ -76,18 +94,34 @@ What must be confirmed with a stakeholder or source-system owner.
 
 ## Main SQL cases
 
-The project checks:
+The project checks fifteen things:
 
 - Missing `visitor_id` in downstream events.
-- Orphan conversations.
+- Orphan conversations, demos, deals, and experiments.
 - Non-standard demo statuses.
 - Non-approved conversation statuses.
-- Demo scheduled before conversation.
+- Non-standard lead source labels.
+- Duplicate demo records by `demo_id`.
 - `no_show_flag` contradictions.
+- `qualified_flag` contradictions.
+- Demo scheduled before conversation.
+- Close date before demo date.
+- Future dates across visits, conversations, demos, and deals.
 - Closed-won deals with missing or invalid value.
 - Invalid experiment variants.
 - High-intent visitors with no conversation.
-- Close date before demo date.
+- Countries outside the approved list.
+
+Two of these deserve a note.
+
+The conformity cases compare the raw value against the approved list and the
+comparison is case sensitive. `QUALIFIED` is a different source value from
+`Qualified`, and the difference is the defect, so a case-insensitive
+comparison would report zero rows and hide the problem.
+
+The duplicate demo case compares `demo_id`, not whole rows. A redundant copy
+keeps the same `demo_id`, so the first occurrence is the real event and every
+later copy is the row that has to be removed.
 
 ## Example case
 

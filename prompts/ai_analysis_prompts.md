@@ -13,7 +13,7 @@ You are helping analyze a synthetic SaaS funnel dataset. Summarize the data qual
 ```text
 Given this SQL result, write a finding using this structure:
 rule -> scope -> defect -> SQL evidence -> interpretation -> business risk -> validation needed.
-Keep the language beginner-friendly and revenue-focused.
+Keep the language plain and revenue-focused, so a non-technical stakeholder can act on it.
 ```
 
 ## Weekly Revenue Recommendation
@@ -31,5 +31,5 @@ Review this A/B experiment summary. Explain whether variant B appears better tha
 ## Interview Practice
 
 ```text
-Ask me 5 interview questions about this project for a Data Analytics & AI Agent Intern role. Focus on SQL, pandas, funnel metrics, data quality, automation, and communicating business risk.
+Ask me 5 interview questions about this project for a Data Quality Engineer, Data Analyst, AI Evaluator, or Annotation Specialist role. Focus on SQL, pandas, funnel metrics, data quality, annotation and evaluation, automation, and communicating business risk.
 ```

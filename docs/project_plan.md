@@ -36,7 +36,7 @@ revenue value problems.
 
 - Table schema
 - CSV loader with staging tables
-- 14 data quality checks
+- 15 data quality checks
 - Funnel KPI queries
 - A/B experiment analysis
 - Reconciliation script that reproduces the Python numbers

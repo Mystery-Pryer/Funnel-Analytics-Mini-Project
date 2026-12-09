@@ -192,6 +192,38 @@ conversation_status_clean = standardized reporting value
 
 This is intentional. The raw value is evidence. The clean value is what reporting should use.
 
+### Conformity is tested on the raw value
+
+Every conformity check runs against the value the source system actually
+wrote, not against the standardised column. The clean column is normalised by
+definition, so testing it would report zero defects and hide the source
+problem. Checks are also case-sensitive, because `qualified` and `QUALIFIED`
+are not the same source value.
+
+### One shared reporting frame
+
+After cleaning, `build_reporting_frame()` builds a single reporting
+population, and every output file is derived from it:
+
+```text
+1. A visitor counts only if the visit happened on or before the cutoff.
+2. A conversation, demo, or deal counts only if it happened on or before the
+   cutoff and it links to a visitor that counts.
+3. A demo counts only if it is not a redundant duplicate row.
+```
+
+The cutoff is `2026-04-30`. The generator produces visits from 1 January to
+31 March, and real funnel activity (a conversation up to 96 hours after the
+visit, a demo up to 12 days after the conversation) finishes in late April, so
+that date keeps every genuine event and drops only the deliberately future-dated
+defects. Duplicate demos are removed by `demo_id`, keeping the first
+occurrence.
+
+One frame means one population, so the dashboard, the KPI file, and the
+experiment readout cannot quietly disagree about who counts. The SQL layer
+reimplements the same frame, which is why the two implementations reconcile
+exactly.
+
 ## 6. Cleaned/enriched data layer
 
 Cleaned data lives in:
@@ -218,7 +250,18 @@ Examples of clean fields:
 - `variant_clean`
 - `is_high_intent`
 - `is_future_visit`
+- `is_future_conversation`
+- `is_future_demo`
+- `is_future_deal`
 - `is_duplicate_demo_record`
+- `is_valid_variant`
+- `is_valid_lead_source`
+- `is_approved_status`
+- `flag_status_contradiction`
+- `no_show_status_contradiction`
+- `has_invalid_value`
+
+Every column added in this layer is listed in `docs/data_dictionary.md`.
 
 ## 7. Data quality issue register
 
